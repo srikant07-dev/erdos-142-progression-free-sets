@@ -1,0 +1,192 @@
+\section{Local obstructions for triples}
+The five-term argument in \cite{Five} suggests a different construction. One can assign a score to each digit, require a signed inequality on every progression, and pass to a level set of the total score. We first quantify the obstruction to doing this for triples. Throughout Sections 11--12 the second difference is taken in endpoint, middle, endpoint order.
+
+\subsection{Sharp count of violations}
+
+In a compact abelian group with Haar probability take measurable support \(A\) of mass \(\alpha\). On it use a real score \(h\) and real representative \(g\), measurable with atomless joint law. For \(x,y,z\in A\) with \(x+z=2y\), require
+\[
+ \Delta h=h(x)+h(z)-2h(y)\ge0,\qquad
+ \Delta h=0\ \Longrightarrow\ \Delta g=0. \tag{11.1}
+\]
+Count violations by choosing \(x,y\) independently from the whole group and setting \(z=2y-x\). Their mass is at least
+\[
+                         (\alpha-1/2)_+^2. \tag{11.2}
+\]
+
+Order by \((h,g)\) lexicographically. At \(y\), let \(B_y\) consist of the points strictly below it. Every \(x\in B_y\cap(2y-B_y)\) violates (11.1). Indeed at least one score is lower, or both representatives are lower at equal score. The intersection has measure at least \((2|B_y|-1)_+\). Under unnormalized Haar measure on \(A\), the rank \(|B_y|\) is uniform on \([0,\alpha]\). For instance, for \(n+1\) independent samples from normalized \(A\) the last is uniquely largest with probability \(1/(n+1)\), giving all moments of uniform rank after scaling. Polynomial approximation determines the law. Integrating proves (11.2). This proof also works with finite tuples of real scores or representatives ordered lexicographically, with the corresponding ordered inequality and vector equality.
+
+On a finite abelian group of order \(q\), assume instead that \((h,g)\) separates points of \(A\), and write \(m=|A|\). The number of violating ordered triples is at least
+\[
+             \left\lfloor ((2m-q)_+)^2/4\right\rfloor. \tag{11.3}
+\]
+Both reflected sets avoid \(y\). At rank \(j=1,\ldots,m\) their intersection therefore has size at least \((2j-q-1)_+\), yielding (11.3) by summation. This counts modular triples with coincident endpoints too. In odd order such triples are constant and never counted as violations.
+
+\emph{Both counts are exact on initial intervals with real scores.} On the circle take \([0,\alpha)\), or in the cyclic group use the first \(m\) residues represented by \(u=i/q\). Use \(h=g=u\). The only violations are \(u_x+u_z=2u_y-1\). For each middle in the upper half the violation mass is \(2u_y-1\), or exactly \(2i-q+1\) choices on the grid. Summation attains the bounds. In particular on the circle any such rule at density \(3/5\) loses at least \(1/100\) of all ordered \((x,y)\) pairs to violations. The binary rule \(h=\lfloor2u\rfloor,\ g=2u-h\) attains the zero-violation threshold. Above it this rule can have extra violations even on unwrapped triples such as \((0.45,0.50,0.55)\).
+
+\subsection{Arbitrarily correlated prefixes with local tests}
+
+Read a base-\(q\) word from its least significant end. At depth \(j\) a node is a residue modulo \(q^j\) admitting a completion. Suppose each prefix level tests (11.1) on \emph{all modular midpoints of its occupied prefixes}. It suffices to require the test on siblings, with any separating score and representative pair specific to that parent. The children \(a+iq^j\) of \(a\) have exactly the midpoint relation modulo \(q\) in \(i\). Thus there are at most \(\lceil q/2\rceil^d\) words at depth \(d\). Equality is possible with digits \(0,\ldots,\lceil q/2\rceil-1\). Every normalized prefix lies in \([0,1/2)\), so the original binary rule works at every level.
+
+More generally, for a nonempty tree let \(n_j\) count occupied nodes. Write \(\epsilon_j\) for the mean number of violating ordered sibling triples per parent at depth \(j\), divided by \(q^2\). Equation (11.3) and concavity of the square root give
+\[
+ \frac{n_{j+1}}{q n_j}\le\frac12+\sqrt{\epsilon_j+1/(4q^2)},\qquad
+ (n_d/q^d)^{1/d}\le\frac12+\sqrt{d^{-1}\sum_{j<d}\epsilon_j+1/(4q^2)} .
+\]
+The second bound uses arithmetic--geometric means. Simultaneous extendibility of a triple to larger prefixes is a genuine extra restriction, so this argument alone does not cover tests deferred until the next digit.
+
+\subsection{Two correlated coordinates with the binary test deferred}
+
+Let \(A\subset\mathbb T^2\) be Borel with sections \(A_x\), \(s(x)=|A_x|\). Suppose each vertical section admits (11.1) with atomless pairs, so \(s(x)\le1/2\). In the first coordinate require only that the binary score \(\lfloor2x\rfloor\) has nonnegative defect on \emph{actual triples in the full set}. More generally one may take the second-coordinate relation to be
+\[
+                u+w=2v+c(x,y,z)\pmod 1
+\]
+with any prescribed measurable shift for each modular first-coordinate triple, provided the section hypothesis holds. Start with a pointwise first-coordinate requirement.
+
+Then \(|A|\le1/3\). For a high middle \(y\) and low endpoint \(x\), with \(x+z=2y\), the first score forbids all realizations. Consequently
+\[
+                         s(x)+s(y)+s(z)\le1. \tag{11.4}
+\]
+For nonempty sections \(A_x+A_z\) avoids \(2A_y+c\). Apply Kneser's circle sumset inequality \cite{Tao} to inner compact approximations, noting that doubling cannot decrease image measure since it preserves Haar preimage measure. A zero-measure section gives (11.4) directly from the other two caps.
+
+Write \(L,H\) for the mean values of \(s\) on the low and high halves. Average (11.4) first over \(x\) uniform in the low half with \(z=x,\ y=x+1/2\). This gives \(2L+H\le1\). Next take \(z=x+1/2\), and take the unique high midpoint \(y\), equal to \(x+3/4\) for \(x<1/4\) and \(x+1/4\) otherwise. This is again uniform in the high half. Hence \(L+2H\le1\), proving the claim. These particular triples live on thin sets, which explains the pointwise hypothesis.
+
+\subsection{A quantitative version}
+
+In fact if the vertical volumes are at most \(1/2\) almost everywhere and the area is \(\alpha>1/3\), the full ordered triples with \emph{negative first score defect} have mass at least
+\[
+                              (3\alpha-1)^3/54. \tag{11.5}
+\]
+Sample \(x,y,u,v\) independently by Haar probability, determine \(z,w\) by the two equations, and count only triples in the support. Thus even an almost-everywhere sign test implies the area bound.
+
+Fix a triple whose three section sizes are at most $1/2$. This holds almost surely in the averages below, since each of the three first-coordinate marginals is absolutely continuous. Put \(D=s(x)+s(y)+s(z)-1\). If \(D>0\), every section size is at least \(D\) by the other two caps. With \(t=D/2\) and \(F=1_{A_x}*1_{A_z}\), the conditional mass in the support is at least
+\[
+ \int_{A_y}\min(F(2v+c),t)\,dv
+ \ge t(s(x)+s(z)-t)-t(1-s(y))=D^2/4.
+\]
+Indeed the whole-circle bound follows from Theorem 1.1 of \cite{Tao} since doubling preserves Haar probability, and the omitted part costs at most \(t(1-s(y))\).
+
+Choose the larger of the two previous averages \(2L+H-1,L+2H-1\) of \(D\). It is at least \(T=3\alpha-1\). In that family independently shift \(y\) by uniform \(r\in[-\eta,\eta]\) and \(z\) by \(2r\), keeping \(x\) fixed, with \(\eta=T/6\le1/12\). For fixed \(r\) the mean of \(D\) drops by at most \(3|r|\). Translating a uniform half-circle by \(a\) changes its expectation of a function in \([0,1/2]\) by at most \(|a|\). The probability of moving the middle out of the high half is \(2|r|\), costing at most another \(|r|\) since \(D\le1/2\). Hence the mean of \(D_+\) restricted to high middles, counting zero otherwise, is at least \(T-2\eta\) after averaging in \(r\). This sampling law of \((x,y)\) has density at most \(1/\eta\) against Haar probability. The low endpoint and high middle guarantee a negative score defect. The conditional mass estimate and Jensen give at least \(\eta(T-2\eta)^2/4=T^3/54\) under the original law, as claimed.
+
+\subsection{Prime fibers and integer carries}
+
+Take first modulus \(q=2m+1\ge3\) and second modulus an odd prime \(p\). Use the same assumptions on subsets of \(\mathbb Z/q\times\mathbb Z/p\), with separating pairs on sections. First-digit labels must be low on \(0,\ldots,m-1\) and high on \(m+1,\ldots,2m\). Either value is allowed at \(m\), as for a normalized prefix with any fixed earlier digits. Actual base expansion \(x+qu\) modulo \(qp\) uses the shift \(c=(2y-x-z)/q\bmod p\) on representatives, so the test includes ordinary carries.
+
+Set \(s(i)=|A_i|/(p+1)\). Now \(s(i)\le1/2\) by (11.3) and (11.4) follows by Cauchy--Davenport \cite{CD}, since doubling is bijective. The following two families each contain \(m-1\) forbidden first-digit triples, written in endpoint, middle, endpoint order.
+
+\begin{itemize}
+\item Use \((t,m+1+t,t+1)\) for \(0\le t<m-1\). Each endpoint list omits one low index and the middle list omits one high index.
+\item For \(0\le u<m\), set \(z=m+1+u,\ i=m+1+2u\). If \(i=q-1\), skip it. Otherwise choose \(b\in\{0,1\}\) so \(i+b\) is odd below \(q\) or even above \(q\). Set \(x=u+b,\ y=(x+z)/2\bmod q\). For even \(m\) drop the last \(u\) to keep \(x<m\). Indeed when \(m\) is even, \(b=0\) below \(q\) and 1 thereafter. For odd \(m\), \(b=1\) below the skipped index and 0 above it. Thus \(x\) runs through distinct low indices. The sums \(i+b\) are strictly increasing and lie in an interval of width less than \(q\), so the high \(y\)'s are distinct too. Each list omits one index of its half.
+
+\end{itemize}
+
+Sum (11.4) on the two families. The six omissions cost at most 3 and the three missing copies of index \(m\) cost at most \(3/2\). This proves
+\[
+ 3\sum_i s(i)\le 2(m-1)+3+3/2=q+3/2,\qquad
+ \frac{|A|}{qp}\le \frac{(1+3/(2q))(1+1/p)}{3}.
+\]
+Thus disjoint two-digit blocks of this type, even chosen conditionally on earlier blocks, have limiting per-digit volume rate at most \(1/\sqrt3<0.58050965928\) as both moduli grow. This is below the rate in Theorem~\ref{thm:lower}. Sharpness of the two-coordinate bound is open here. Scores depending on both coordinates, cancellation among negative and positive prefix defects, and tests deferred over longer suffixes remain available. The result concerns support before choosing a layer. It gives no comparison of arbitrary integer constructions.
+
+\section{Cancellation between coordinates}\label{sec:carry}
+We drop the requirement that the signs agree coordinate by coordinate. In exchange, we impose equality of all label counts. The passage from a list of modular triples to an ordinary progression involves a separate carry correction.
+
+\subsection{Balanced lists}
+Take a measurable alphabet $A$ in the circle, with measurable labels in \(\{1,\dots,r\}\) and a real representative $g$ whose law on $A$ has no atoms. Alternatively take $A$ in a finite abelian group of odd order $q$ with $g$ injective there. A coordinate is an ordered triple \(x,y,z\in A,\ z=2y-x\). A list of coordinates is balanced when the histograms of labels on the first, middle and last entries coincide. A failure means at least one coordinate has \(\Delta g=g(x)+g(z)-2g(y)\ne0\).
+
+Write \(\alpha\) for ambient probability of $A$. Define
+\[
+ (\tau,\rho)=
+ \begin{cases}
+ (1/2,(\alpha-1/2)_+^2)&\text{on the circle},\\
+ (\lceil q/2\rceil/q,\lfloor(2|A|-q)_+^2/4\rfloor/q^2)&\text{in the finite case}.
+ \end{cases}
+\]
+\begin{proposition}
+When \(\alpha>\tau\), there is a balanced failure of length \(s\le B(r)=r2^{r-1}\), with \(B(2)\) improved to 3. Indeed one can prescribe $s$ oriented label words and the sign test \(\Delta g<0\) or \(\Delta g\ge0\) for each, with at least one negative. For $s$ independent uniform ambient pairs \((x,y)\), the chance of satisfying all these prescriptions with all three entries in $A$ is at least \((\rho/(2r^3))^s\).
+
+\end{proposition}
+This includes the binary half label and \(g(u)=2u\bmod 1\) on the circle or odd cyclic grids. The threshold is sharp there. Initial half intervals (the first \(\lceil q/2\rceil\) residues on an odd grid) have ordinary midpoint relations and affine doubled representatives.
+
+\begin{proof}
+For every real score $h$ on labels, order $A$ by the pair (score,$g$). For a middle $y$ whose strictly lower set is $D$, all \(x\in D\cap(2y-D)\) have
+\[
+ \Delta h<0\quad\text{or}\quad \Delta h=0,\ \Delta g<0.
+\]
+These events have total ambient pair probability at least \(\rho\). On the circle the lower rank is uniform on \([0,\alpha]\) under normalized $A$ by exchangeability and absence of ties, as in Section 11. Integrate \((2t-1)_+\) over that interval with unnormalized measure. In the finite case the $j$-th point in increasing order contributes at least \((2j-q-1)_+\) pairs since both reflected sets omit the middle. Summing gives the displayed floor.
+
+Group the pairs into at most \(2r^3\) classes by their ordered labels \(i,j,k\) and the bit \(b=1_{\Delta g<0}\). Discard classes of ambient mass below \(\rho/(2r^3)\). This removes strictly less than \(\rho\). For each remaining class set \(v=e_i+e_k-2e_j\) in \(\mathbb R^r\). The inequalities
+\[
+                   h\cdot v\ge b
+\]
+are infeasible, since any solution would exclude the event above on every retained class. Farkas' lemma gives a nonnegative combination of the $v$ columns summing to zero with strictly positive weight on negative-tagged classes. Normalize its coefficients to sum to one.
+
+Maximize the negative-tag weight over these normalized zero combinations and take a vertex. If its support has $t$ columns, their rank is \(t-1\). Indeed a smaller rank permits a nonzero perturbation of both signs preserving the sum and the zero combination. Since every column sums to zero, \(t\le r\). Choose \(t-1\) independent rows on these columns. The signed maximal minors span the kernel and can all be taken positive by a common sign. For \(t=1\) take the coefficient one. Each minor is at most \(2^{t-1}\) in absolute value. Expand each column as \((e_i-e_j)+(e_k-e_j)\). Each incidence minor has absolute value at most one by expansion on a column having at most one nonzero entry, or is zero because all columns sum to zero. Hence there is a positive integer combination of length at most \(t2^{t-1}\).
+
+Make an undirected edge between the two endpoint labels for each occurrence in that combination. Loops count twice. At each label the degree equals twice the number of middle occurrences. Orient an Euler circuit in each nonempty component. The two endpoint histograms now each equal the middle histogram. Reversal preserves both the tag and the class mass since \((x,y)\mapsto(2y-x,y)\) preserves measure. Independent draws in these oriented classes give the claimed product bound.
+
+For binary labels a negative-tag class of zero label defect works alone. Otherwise the combination includes a negative-tag class of nonzero defect and a class of opposite sign, with magnitudes in \(\{1,2\}\). Match them in the least positive integer ratio, of total size at most three, and orient as above. Three is necessary in general. In \(\mathbb Z/3\), label 0,1 alike and 2 differently, and take \(g=(0,2,1)\) in residue order. Nonconstant triples have label defect 1 or -2, so a balanced list containing one needs at least three. The three cyclic rotations of \((0,1,2)\) work.
+\end{proof}
+
+\subsection{Consequence for one prescribed histogram}
+
+In \(A^d\) retain \emph{all} words with one prescribed histogram of labels. Suppose every modular progression in this set becomes coordinatewise affine under $g$. Ignore empty layers. Call a label frequent when its prescribed count is at least \(B(r)\). The alphabet consisting of the frequent labels has ambient mass at most \(\tau\). Otherwise apply the theorem to this subalphabet and append constant triples of the appropriate labels to fill the histogram. The result is a forbidden progression inside the layer.
+
+At most \(K=r(B(r)-1)\) positions use other labels. Consequently the layer has ambient product measure at most
+\[
+ \sum_{i=0}^{\min(K,d)}\binom di\tau^{d-i}\le (K+1)(2d)^K\tau^d
+ \quad(d\ge1).
+\]
+Even a union of such safe layers has the same upper exponential rate for fixed $r$, since there are at most \((d+1)^r\) histograms. For growing $r$ the same conclusion holds if \(r^2 2^r\ln(2d)=o(d)\), for instance \(r\le(1-\epsilon)\log_2 d\) for fixed \(\epsilon>0\). Any deterministic additive statistic on labels is constant on each histogram, so any set selected purely by such statistics is also covered if every retained progression becomes affine.
+
+\subsection{Closing each carry with a second digit}
+Fix an odd base \(q\ge3\). Allow any subset of digits and any assignment of $r$ labels to these digits. A layer consists of \emph{all} $d$-digit words from the alphabet with prescribed counts of each label, including leading zeros when those digits are allowed. A union of layers is safe if every ordinary three-term progression of its integers becomes affine in each of the $d$ low digits of \(2x\bmod q^d\). Define
+\[
+ B=\begin{cases}5&r=2,\\ r(r+1)2^{r-2}&\text{otherwise},\end{cases}
+ \quad K=r(2B-1),\qquad \tau=\lceil q/2\rceil/q.
+\]
+The density of a safe union in \([0,q^d)\) is at most
+\[
+ 2^r\sum_{i=0}^{\min(K,d)}\binom di \tau^{d-i}
+ \le 2^r(K+1)(2d)^K\tau^d .
+\]
+In particular $B=1$ when $r=1$. To see the stronger assertion for growing $r$ we will keep the sum, which gives finer control than the last estimate.
+
+In one nonempty layer let $A$ consist of the digits whose label has prescribed count at least \(2B\). Suppose \(|A|>\lceil q/2\rceil\). Then $A$ contains two consecutive digits \(u,u+1\) in the ordinary linear ordering, since every other digit gives the maximum possible size without such a pair.
+
+For each modular midpoint \(x+z\equiv2y\bmod q\) in $A$ let \(c=(x+z-2y)/q\in\{-1,0,1\}\). Choose high digits
+\[
+ (X,Y,Z)=(h-c,h,h),\qquad h=u+1_{c>0}.
+\]
+These are in $A$ and \(X+Z-2Y=-c\). Thus the integers
+\((x+qX,y+qY,z+qZ)\) form an ordinary progression. With \(e(t)\) the unit vector of the label of $t$, the \emph{total} label discrepancy of its two positions is
+\[
+ v=e(x)+e(z)-2e(y)+c(e(u)-e(u+1)).
+\]
+In particular it equals \(f(x)+f(z)-2f(y)\) for the vector-valued function
+\[
+ f(t)=e(t)+(t/q)(e(u)-e(u+1)).
+\]
+The factor \(t/q\) is essential. A bound on the original low label discrepancy alone would ignore the high digit's cost.
+
+Put \(g(t)=2t\bmod q\) in least nonnegative representatives. It is injective because $q$ is odd. For \emph{every} vector $a$ of real coefficients on labels, order $A$ by \((a\cdot f(t),g(t))\). At the maximum $y$ there are \(|A|-1>(q-1)/2\) smaller elements. The set of smaller elements intersects its reflection in $y$ because both avoid $y$. Thus some modular triple has \(a\cdot v<0\) or \(a\cdot v=0\) and \(\Delta g<0\). Here the lexicographic ordering works for arbitrary real coefficients, including ties.
+
+Thus $a\cdot v\ge1_{\Delta g<0}$ for all triples is infeasible. As in the preceding proposition, a vertex gives $t\le r$ columns of rank $t-1$, including a negative tag. Expand each $(t-1)$-minor into terms from the two low-digit incidence columns and the correction column. Since every correction is a multiple of $e(u)-e(u+1)$, two corrections give zero. There are at most
+\[
+ 2^{t-1}+(t-1)2^{t-2}=(t+1)2^{t-2}
+\]
+remaining terms, each of absolute value at most one. The empty minor has value one. This gives at most $r(r+1)2^{r-2}$ blocks after clearing the kernel vector by minors. For two labels the single nonredundant discrepancy has magnitude at most three. A tagged zero works alone. Otherwise take a tagged nonzero and a discrepancy of opposite sign in the least positive integer ratio. The total is at most five.
+
+
+Place an undirected edge between endpoint labels for \emph{each digit position} of each selected block. The total zero discrepancy implies every degree is twice the middle count at that label. Orient along Euler circuits. We may swap the endpoints at the low position independently of the high position, because each swap preserves its endpoint sum and the low tag. The three histograms now agree and each uses at most \(2B\) of any label.
+
+Concatenate the blocks in base \(q^2\), placing a negative-tag block first at the least significant end. Fill the prescribed histogram by appending identical digits in all three words, possible by the definition of $A$ and nonemptiness of the layer. The result is an ordinary integer progression by the exact block equalities. Its lowest doubled digit has \(\Delta g<0\), regardless of all higher digits. In particular the progression is nonconstant. This contradicts safety.
+
+Consequently $|A|\le\lceil q/2\rceil$. The set of frequent labels has at most $2^r$ possible values. For each choice, at most $K$ positions use other labels. Choose those positions, allow arbitrary digits there, and bound the number of choices at every other position by $|A|$. This proves the asserted sum bound for the whole union. For $1\le K\le d$ the logarithm of its ratio to $\tau^d$ is at most
+\[
+ r\ln 2+\ln(K+1)+K\ln(2ed/K),
+\]
+by the binomial bound and monotonicity of $t\ln(2ed/t)$ on $[1,d]$. This is $o(d)$ when $r^3 2^r=o(d)$.
+
+
+For sharpness use the initial \(\lceil q/2\rceil\) digits and one label. An integer midpoint has ordinary digit midpoints at every position since the first discrepancy is a multiple of $q$ with absolute value at most \(q-1\), and one then strips off the lowest digit. Doubling incurs no carries. This construction has density exactly \(\tau^d\).
+
+The obstruction covers additive digit statistics fixed by the histogram. It applies to binary prefix labels when every allowed digit cell lies wholly within one half, so that each prefix label depends only on its leading digit. It does not automatically apply to a cell straddling a half, to a rule using a changing state, or to arbitrary subsets inside a histogram. It excludes a particular proof of affine lifting, and gives no upper bound on arbitrary progression-free sets. This concludes the proof of Theorem~\ref{thm:digits}.

@@ -1,0 +1,101 @@
+\section{What remains open}
+The results give
+\[
+ \frac15\ \le\ \liminf_{N\to\infty}\frac{\ln D_3(N)}{\ln\ln N}
+ \ \le\ \limsup_{N\to\infty}\frac{\ln D_3(N)}{\ln\ln N}\ \le\ \frac12 .
+\]
+The existence of a limit is a separate issue. In the upper argument a natural quantity to control is the sum of the actual costs $h^2/p$ over the successive restrictions. A saving of a fixed power over $M^4$, with the same preparation and radius estimates, would improve the exponent. Section 8 explains a difficulty with obtaining this from a change of moment orders alone.
+
+On the construction side, Theorem~\ref{thm:digits} restricts any rule retaining entire classes with prescribed label counts. The recursion in Theorem~\ref{thm:lower} carries a state, and the proof of Theorem~\ref{thm:digits} gives no bound for its growth. For the longer lengths the adjacent index is existential and the two-interval optimality concerns one affine lifting criterion. None of these statements determines $D_k$ to additive error $o(1)$.
+
+\appendix
+\section{Related estimates and computational evidence}
+\label{sec:checks}
+\subsection{Other constructions}
+We give the earlier estimates separately because combining coefficients from distinct constructions would give an unjustified bound. In the table the entries refer to an estimate $D_3(N)\le C\sqrt L+(B+o(1))L^{1/4}$, with $C=\sqrt{-8\ln\rho}$ at each indicated rate. An upper bound on $B$ is displayed. The supporting derivations for the first two rows are in the supplementary notes. They are independent of the proof of Theorem~\ref{thm:lower}.
+\begin{center}\small
+\begin{tabular}{lrr}
+\toprule
+Construction & rate used or lower estimate & $B$\\
+\midrule
+One-state affine recursion & $.580042914029400614526782$ & $.994$\\
+Untrimmed convex displacement, working estimate & $.58028953$ & $3.80$\\
+Modified two-state displacement, original terminal & $.58050965928$ & $13.57$\\
+Wider terminal interval & $.58050965928$ & $6.302$\\
+Wider terminal interval with larger trim & $.58050965928$ & $6.135$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The one-state comparison concerns the operators
+\[
+ K_s f(x)=\int_{-x/4}^{x/2} f(\min(1,2/3+st))\,dt,\quad
+ 0\le x\le1,\quad -4/3\le s\le8/3.
+\]
+The switching estimate in the supplement bounds the norm on $1$ of a product for a predetermined sequence $(s_i)_{i=1}^n$ by
+$C_0\rho^n\exp(-.001\sum_i(\max(0,s_i)-c)^2)$, where $|c-1.590885030788|<10^{-11}$ and the stationary rate lies between the first entry of the table and $.580042914029400616$. The construction using a perspective of a convex function is treated in the accompanying one-state notes. In the untrimmed model a different displacement is chosen for convexity. Its numerical tests do not imply a universal necessity theorem for concave displacements.
+
+For the original fixed two-state operator the enclosure of \cite{Don} uses lower and upper rates $.58050965794$ and $.58050965873$. Our calculation for that input also admits $.5805096579441$ after a trim of $10^{-15}$. A separate coarser enclosure uses $8192\cdot128$ cells and gives $.5804199$ after trimming. The rate in Theorem~\ref{thm:lower} exceeds the stated upper endpoint for the original operator because the operator has changed.
+
+\subsection{Scope of the checks}
+The principal numerical inputs are exact integers or rational bounds. Logarithms in the coefficient checks are enclosed by
+\[
+ \ln x=2\sum_{j=0}^{m-1}\frac{z^{2j+1}}{2j+1}+R_m,\quad
+ 0\le R_m\le \frac{2z^{2m+1}}{(2m+1)(1-z^2)},\qquad z=(x-1)/(x+1)
+\]
+for $x\ge1$. The checks use the upper endpoint for a positive cost and the lower endpoint for a subtracted cost or a positive denominator.
+
+\begin{itemize}
+\item \file{cycle5_fifth_check.py} checks the scalar inequalities, 3,030 inverse-moment examples and 22,437 translated Gram estimates. In 1,056 of the former some pair had zero correlation. In 16,848 of the latter the translated mean differed from the unshifted mean. The negative controls test a stronger regularity constant and a kernel lacking the Gram property.
+\item \file{Cycle5Tensor.lean} proves the finite tensor representation, the weighted moment identity and two Cauchy--Schwarz inequalities, including the difference version under Gram identities. The recorded Lean 4.36.0 run lists only standard axioms. No formalization of the analytic iteration, the asymptotic theorems or the full geometric transfer is asserted.
+\item The original comparison uses 4,227,201 nodes and 514 bands. The new displacement check uses 2,048 cells. In \file{cycle5_retrim.py} the smallest verified lower residual exceeds $1.5\cdot10^{-14}$. The required witness, hashes and commands are specified in the supplement.
+\item The independent-coordinate and integer layer tests each examine 14,168 two-label and 13,068 three-label examples. The latter checks integer equality and the least doubled digit. The shorter determinant bound follows from the proof, independently of the search limit.
+\item The interval elimination in Section~\ref{sec:long} examines 8,192 and 32,768 label--winding pairs. The additional tests at base 49 examine 2,592 seven-term progressions in the selected layers and 3,136 eight-term progressions on two digits. The transfer to all sufficiently large $N$ is analytic.
+\item In the adjacent missing-pair case in dimension three, the supplementary certificate bounds volume by $125/729$. Its verification proceeds in order of increasing total radius cap. Each node has a planar upper bound, a separate vertex bound, or a covering disjunction with verified children of smaller total cap. The certificate has 25,220 states. The D2 and D3 proof in Section~\ref{sec:boxes} uses a different, smaller enumeration. The separate search logs for partial subtrees do not certify closure of the full D2 or D3 cases.
+\end{itemize}
+
+\clearpage
+\section{Attribution and provenance}
+\label{sec:credit}
+The three repositories maintained by Alexander Stephen Donahue under the GitHub name \texttt{0thernes} have different roles. The links below identify the revisions consulted. Overlapping statements in the repositories are counted once.
+
+\paragraph{State of the Frontier \cite{State}.}
+We used \href{https://github.com/0thernes/erdos-142-state-of-the-frontier/blob/097e3a6b6105de1cc937644c0be2fc26089846d2/CLAIMS.md}{\file{CLAIMS.md}} and \href{https://github.com/0thernes/erdos-142-state-of-the-frontier/blob/097e3a6b6105de1cc937644c0be2fc26089846d2/Literature.md}{\file{Literature.md}} to cross-check scope, logarithm conventions and the distinction between finite certificates and interval asymptotics. The conditional entries are not premises of our results.
+
+\paragraph{Frontier Dossier \cite{Don,Five,Windows,Gaps,Splits}.}
+The underlying angular recursion is credited to Deldor14 \cite{Deldor}. Danil Pokulevskii \cite{Pok} supplied the displacement and numerical witness. Donahue's \dossier{tower_envelope/Envelope.tex}{two-sided comparison} and the associated \dossier{tower_envelope/generate.py}{generator}, \dossier{tower_envelope/independent_dual.py}{independent arithmetic replay}, \dossier{tower_envelope/check.py}{checking routines} and \dossier{tower_envelope/Certificate.lean}{Lean certificate} supply the original nodal input and interpolation bounds in Section 9. The clipping, transport of the gain, terminal interval, choice of root and weighted transfer are the subsequent modifications studied here.
+
+The \dossier{scale_stability/FiveTerms.tex}{five-term construction} supplies the prefix argument, constant weight, auxiliary numeral and quadratic elimination in Section~\ref{sec:long}. The support, seven-term contrast, eight-term simplification, optimality proof and counting estimates are developed here. The \dossier{adjacent_windows/README.md}{adjacent windows} and \dossier{adjacent_persistence/Gaps.tex}{persistence} arguments supply the interval comparison and gluing mechanism in Theorem~\ref{thm:gap}. We use a common index and the length 33 comparison. The sum estimate for splits is from \dossier{three_part_splits/Splits.tex}{the three-part argument}. The discussion in \dossier{p9/P9.tex}{P9} motivated attention to differences of shifts.
+
+\paragraph{Ten Frontiers \cite{Ten}.}
+We consulted the challenge declarations and checked two companion modules, \href{https://github.com/0thernes/erdos-142-ten-frontiers/blob/30528345af76f4597fff1fab317832fef6ad5cdd/TenFrontiers/ElsholtzRothTower.lean}{\file{ElsholtzRothTower.lean}} and \href{https://github.com/0thernes/erdos-142-ten-frontiers/blob/30528345af76f4597fff1fab317832fef6ad5cdd/TenFrontiers/FourierFreeDensityIncrement.lean}{\file{FourierFreeDensityIncrement.lean}}. The first supplied a finite counting comparison (10,522 of 64,000 points), the second a check on the use of a variance surplus for a density increment. These comparisons are independent of the proof of Theorem~\ref{thm:upper}. They supply neither the translated moment estimate nor a Lean proof of the theorems of this paper.
+
+\paragraph{Other methods.}
+We use classical Fourier analysis, regular Bohr sets and large-spectrum arguments as in \cite{Sanders,BS}, sampling in the tradition of \cite{CS}, and iterated sifting as in \cite{KM,BS,R}. The geometric transfer is in the tradition of the torus and sphere constructions in \cite{GW,EHPS}. The bounds on the vertical sections use \cite{Tao,CD}. The label arguments also use Farkas' lemma, the incidence-matrix determinant bound proved above, and Euler circuits. We make no claim that the separate ingredients originate here.
+
+\clearpage
+\markboth{References}{}
+\phantomsection\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{problem} T. F. Bloom (ed.), \href{https://www.erdosproblems.com/142}{Erd\H{o}s Problem \#142}, Erd\H{o}s Problems database.
+\bibitem{formal} Google DeepMind and contributors, \href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/142.lean}{Formal Conjectures, Erd\H{o}s Problem 142}. Formal problem statement.
+\bibitem{BS} T. F. Bloom and O. Sisask, \emph{The Kelley--Meka bounds for sets free of three-term arithmetic progressions}, \arxiv{2302.07211}.
+\bibitem{CS} E. Croot and O. Sisask, \emph{A probabilistic technique for finding almost-periods of convolutions}, \arxiv{1003.2978}.
+\bibitem{EHPS} C. Elsholtz, Z. Hunter, L. Proske and L. Sauermann, \emph{Improving Behrend's construction: Sets without arithmetic progressions in integers and over finite fields}, \arxiv{2406.12290}.
+\bibitem{GW} B. Green and J. Wolf, \emph{A note on Elkin's improvement of Behrend's construction}, \arxiv{0810.0732}.
+\bibitem{KM} Z. Kelley and R. Meka, \emph{Strong bounds for 3-progressions}, \arxiv{2302.05537}.
+\bibitem{OB} K. O'Bryant, \emph{Sets of integers that do not contain long arithmetic progressions}, \arxiv{0811.3057}, Corollary 1.
+\bibitem{R} R. Raghavan, \emph{Improved bounds for 3-progressions}, \arxiv{2603.27045v3}, Theorem 1.4.
+\bibitem{Sanders} T. Sanders, \emph{On Roth's theorem on progressions}, \arxiv{1011.0104}.
+\bibitem{Tao} T. Tao, \emph{An inverse theorem for an inequality of Kneser}, \arxiv{1711.04337}, Theorem 1.1.
+\bibitem{CD} J. P. Wheeler, \emph{The Cauchy--Davenport theorem for finite groups}, \arxiv{1202.1816}. We use only the classical prime cyclic case.
+\bibitem{Deldor} Deldor14, \href{https://github.com/Deldor14/open-math-agents/tree/901dc30a656092214809e79071587d9303dc5f4b/research/erdos142-geometry-dossiers/two-state-window}{Two-state window}, \file{open-math-agents}, revision \file{901dc30a}.
+\bibitem{Pok} D. Pokulevskii (555tery), \href{https://github.com/555tery/quandle-orbit-series/tree/091d255a21a654eb91e83e3b72af43c7ea3cafca/behrend-constant-2505367}{Behrend constant, proof and certificate}, \file{quandle-orbit-series}, revision \file{091d255a}.
+\bibitem{State} A. S. Donahue (0thernes), \href{https://github.com/0thernes/erdos-142-state-of-the-frontier/tree/097e3a6b6105de1cc937644c0be2fc26089846d2}{Erd\H{o}s 142: State of the Frontier}, revision \file{097e3a6b}.
+\bibitem{Don} A. S. Donahue, \href{https://github.com/0thernes/erdos-142-frontier-dossier/tree/9a79fe57fe9f820a6bf9f22bde6a8094e817b2ce}{Erd\H{o}s 142: Frontier Dossier}, revision \file{9a79fe57}. See \dossier{tower_envelope/Envelope.tex}{the two-sided tower certificate}. Entries \cite{Five,Windows,Gaps,Splits} use this same revision.
+\bibitem{Five} A. S. Donahue, \dossier{scale_stability/FiveTerms.tex}{A constant-weight construction for five-term progression-free sets}, Frontier Dossier.
+\bibitem{Windows} A. S. Donahue, \dossier{adjacent_windows/README.md}{Adjacent ratios on intervals of lengths}, Frontier Dossier.
+\bibitem{Gaps} A. S. Donahue, \dossier{adjacent_persistence/Gaps.tex}{Persistent additive gaps between adjacent progression lengths}, Frontier Dossier.
+\bibitem{Splits} A. S. Donahue, \dossier{three_part_splits/Splits.tex}{Three-part bounds for interval splits}, Frontier Dossier.
+\bibitem{Ten} A. S. Donahue (0thernes), \href{https://github.com/0thernes/erdos-142-ten-frontiers/tree/30528345af76f4597fff1fab317832fef6ad5cdd}{Erd\H{o}s 142: Ten Frontiers}, revision \file{30528345}.
+\end{thebibliography}

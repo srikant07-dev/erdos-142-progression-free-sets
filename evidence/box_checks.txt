@@ -1,0 +1,1 @@
+(Fraction(217, 1215), Fraction(236, 1215)) (Fraction(3784, 18225), Fraction(757, 3645))

@@ -1,0 +1,1127 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{24,53,70}
+\definecolor{accent}{RGB}{0,96,101}
+\usepackage[colorlinks=true,allcolors=accent,pdftitle={Progression-free sets in intervals and finite groups},pdfauthor={Research manuscript}]{hyperref}
+\hypersetup{bookmarksnumbered=true}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus 1pt}
+\setlength{\headsep}{6mm}
+\clubpenalty=9000 \widowpenalty=9000
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\color{ink}\scshape Progression-free sets}
+\fancyhead[R]{\footnotesize\color{ink}\nouppercase{\leftmark}}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection.\ #1}{}}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\dossier}[2]{\href{https://github.com/0thernes/erdos-142-frontier-dossier/blob/9a79fe57fe9f820a6bf9f22bde6a8094e817b2ce/lab/#1}{#2}}
+\setcounter{tocdepth}{1}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{accent}\scshape Erd\H{o}s problem 142 \quad $\cdot$ \quad Research manuscript \quad $\cdot$ \quad 14 December 2026}\\[13pt]
+{\LARGE\bfseries\color{ink} Progression-free sets in intervals\\[4pt] and finite groups}\\[10pt]
+{\large Correlation moments, geometric constructions and carries}
+\end{center}
+\begin{abstract}
+Let $r_k(N)$ denote the largest cardinality of a subset of $\{1,\ldots,N\}$ containing no nonconstant $k$-term arithmetic progression. For three terms a density increment argument gives
+\[
+ r_3(N)\le N\exp\!\left(-c\left(\frac{\ln N}{(\ln\ln N)^2}\right)^{1/5}\right).
+\] The main step transfers concentration of an autocorrelation on a square to concentration about the mean on each translated square. This permits a shorter sample in the almost-periodicity argument. On the construction side, we modify a two-state recursion and obtain an explicit fourth-root correction to its logarithmic loss. We also determine the exponential rate of a class of digit restrictions for triples, prove an optimal two-interval statement for lengths seven and eight, and locate a persistent gap between two consecutive progression lengths. The bounds leave the asymptotic equivalents in Erd\H{o}s's question undetermined.
+\end{abstract}
+
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction}
+\markboth{Introduction}{}
+Write $[N]=\{1,\ldots,N\}$. In an abelian group we count a progression $x,x+h,\ldots,x+(k-1)h$ as nonconstant if $h\ne0$. In an interval we may choose $h>0$. A set avoiding such progressions is called $k$-free. The problem posed by Erd\H{o}s \cite{problem,formal} asks for an asymptotic formula at every fixed $k\ge3$. Put
+\[
+ L=\ln N,\qquad D_k(N)=\ln(N/r_k(N)),\qquad
+ \Phi(N)=\big(L/(\ln L)^2\big)^{1/5}.
+\]
+An independently specified expression $F_k(N)$ gives $r_k(N)\sim N e^{-F_k(N)}$ exactly when $D_k(N)-F_k(N)\to0$. This additive precision in the logarithm is much finer than the estimates obtained here. Logarithms are natural unless the base is indicated.
+
+\begin{theorem}[Density bound]\label{thm:upper}
+There is an absolute $c>0$ such that, for all sufficiently large~$N$,
+\[
+ r_3(N)\le N\exp\big(-c\Phi(N)\big). \tag{1}
+\]
+More generally, if a nonempty subset of density $\alpha_0$ of a finite abelian group of odd order $n$ contains only constant three-term progressions, then
+\[
+ \ln n\ll M^5\ln^2(2M),\qquad M=\max\{2,\ln(2/\alpha_0)\}.
+\]
+\end{theorem}
+
+The proof develops the sifting method of Kelley and Meka \cite{KM}, Bloom and Sisask \cite{BS}, and Raghavan \cite{R}. For comparison, Theorem 1.4 of \cite{R} states $D_3(N)\gg(L/\ln L)^{1/6}$. Theorem~\ref{thm:upper} implies $D_3(N)\gg_b L^b$ for each fixed $b<1/5$, including $b=3/16$. The endpoint $b=1/5$ without logarithmic losses does not follow.
+
+\begin{theorem}[Construction]\label{thm:lower}
+Let $\lambda=0.58050965928$ and $A_*=-\ln\lambda$. For all sufficiently large~$N$,
+\[
+ D_3(N)\le \sqrt{8A_*L}+6.135 L^{1/4}+O(\ln L),
+ \qquad \sqrt{8A_*}<2.08585491039 .
+\]
+\end{theorem}
+
+This is a computer-assisted extension of the two-state construction of Deldor14 and Pokulevskii with the certificate of Donahue \cite{Deldor,Pok,Don}. The improvement of the leading term comes from changing the displacement. The secondary term comes from the starting state, the terminal interval, and the weights in the midpoint inequality. A bound on the growth of a fixed recursion is not a bound on arbitrary constructions.
+
+\begin{theorem}[Digit layers]\label{thm:digits}
+Let $q\ge3$ be odd and $r\ge1$. Choose any subset of the base-$q$ digits and any map from this subset into $\{1,\ldots,r\}$. Select a union of complete classes of $d$-digit words according to their label counts. Require that every ordinary three-term progression among the selected integers be affine in each of the $d$ low digits after doubling modulo $q^d$. For fixed $r$, the maximum density in $[0,q^d)$ over all such alphabets, maps and unions is
+\[
+ \left(\frac{\lceil q/2\rceil}{q}\right)^d \exp(o(d))
+\]
+uniformly in $q$. The same conclusion holds if $r^3 2^r=o(d)$.
+\end{theorem}
+
+\begin{theorem}[Longer progressions]\label{thm:long}
+For $k=7,8$ let $L_2=\log_2 N$, $a=\log_2(48/31)$, $\nu_7=1/3$ and $\nu_8=1/6$. Then
+\[
+ r_k(N)\gg N L_2^{-\nu_k} 2^{-6a^{1/3}L_2^{1/3}} .
+\]
+The support of measure $31/48$ used here has maximum measure among unions of one interval per half-circle satisfying the list condition of Section~\ref{sec:long}.
+\end{theorem}
+
+\begin{theorem}[An adjacent pair]\label{thm:gap}
+For one fixed $j\in\{3,\ldots,32\}$ and some $c_0>0$, each fixed $H\ge2$ admits arbitrarily large $Y$ such that
+\[
+ r_j(n)/r_{j+1}(n)\le e^{-c_0\Phi(n)}
+ \qquad(Y^{1/H}\le n\le Y).
+\]
+For this same $j$, $r_{j+1}(N)-r_j(N)\to\infty$ through all integers.
+\end{theorem}
+
+\paragraph{Organization.}
+Theorem~\ref{thm:upper} is proved in Sections 1--7. Section~\ref{sec:information} isolates two features of the cost of the argument. The geometric construction starts in Section~\ref{sec:geometry}. The subsequent results on digit layers and longer progressions are independent of the numerical tower certificate. The adjacent pair uses Theorem~\ref{thm:upper} and O'Bryant's construction \cite{OB}. A final section gives the precise scope of the numerical and formal checks, including a file-by-file attribution of the external inputs.
+
+\paragraph{Status.}
+This is an AI-assisted research draft for independent review. The arguments have undergone internal checks. Neither external refereeing nor formal verification of the full manuscript is claimed.
+
+\clearpage
+\tableofcontents
+\bigskip
+\noindent\textbf{Idea of the upper bound.}
+Suppose that three-term progressions are scarce. A comparison of Fourier moments detects a large autocorrelation. Repeated intersections with translates then produce a set on whose square the autocorrelation has both a small upper tail and a small lower tail. A tensor inequality controls the effect of translating one of the two variables. The translated mean may vary. What matters is that when it drops, the probability of observing a high value is exponentially small in the order of the moment. The sampling argument, in the spirit of Croot and Sisask \cite{CS}, needs to distinguish this probability from one close to unity. It then costs fewer sample points than an estimate of the mean to fixed absolute accuracy. Only a single difference of shifts is needed. The proof does not invoke the single-shift assertion of Theorem 4.9 of \cite{R}.
+\clearpage
+\section{Conventions and regular neighborhoods}
+
+Write the ambient group additively. We also use additive notation for its dual, so that addition of characters corresponds to pointwise multiplication. Use uniform probability on the group, convolution $(f*g)(x)=\mathbb E_t f(t)g(x-t)$, \(\mu_D=1_D/\mathbb P(D)\) and \(f^\circ(x)=f(-x)\) for real functions. A subscript on a norm denotes the indicated probability measure, uniform when specified by a set. We use the same notation for a probability and its density relative to uniform measure. Expectations indexed by sets use independent uniform draws unless stated otherwise. Fourier coefficients are \(\widehat f(g)=\mathbb E_x f(x)\overline{g(x)}\). We use Fourier inversion, character orthogonality, Parseval, and the convolution formula on finite abelian groups.
+
+A Bohr set of radius $r$ and rank $d$ is given by \(|1-g(x)|\le r\) for a list of $d$ characters including the trivial one. We keep \(0<r\le1,\ d\ge1\). Subscripts on a Bohr set multiply its radius. By the triangle inequality \(B_s+B_t\subset B_{s+t}\), and each is symmetric. The map \(x\mapsto2x\) is bijective. The image \(2B\) uses the characters \(x\mapsto g(x/2)\), with the same radius, size and regularity. This is distinct from doubling the radius. Partitioning each phase circle into \(\lceil 2\pi/r\rceil\) arcs and subtracting a fixed element of the most populous joint cell gives \(|B|\ge n(r/8)^d\).
+
+Regularity means \(\left||B_{1+u}|/|B|-1\right|\le100d|u|\) for \(|u|\le1/(100d)\). At any prescribed radius \(r\le1\) we can choose a regular radius in \([r/2,r]\). Here is a proof for these constants. For \(|1-e^{it}|\le2r,\ |t|\le\pi\), one has \(|t|\le\pi r\). Partition the parameter interval \([-\pi r,\pi r]\), including when \(r=1\), into at most 26 intervals of length at most \(r/4\). Subtracting within each occupied joint cell shows \(|B_2|\le26^d|B_{1/4}|\). Thus \(t\mapsto\ln |B_{\exp t}|\) is nondecreasing with variation at most \(d\ln26\) on \([-\ln4,\ln2]\). If every \(t\in[-\ln2,0]\) were bad, for each there would be a segment from $t$ to \(t+\ln(1+u)\) of length $l$ with variation \(>60d\,l\). Indeed put \(x=100d|u|\le1\). For positive $u$ use \(\ln(1+x)\ge x\ln2\) and \(l\le u\). For negative $u$ use \(-\ln(1-x)\ge x\) when \(x<1\) and \(l\le |u|/0.99\). A negative test at \(x=1\) cannot fail. Enlarge each to an open interval of length \(2l\) with the same center, still within the variation domain since \(2l\le2/99<\ln2\). Take a finite subcover, then greedily choose longest remaining disjoint intervals, removing all that intersect each chosen one. Triple expansions of the chosen intervals cover the original domain of length \(\ln2\), but have total length at most \(6\ln26/60<\ln2\). This contradiction proves the assertion.
+
+\section{The counting alternative and a correlation moment}
+
+At each step we have a nonempty $3$-free set $A$ inside a regular Bohr set $B$ of rank $d$, with relative density \(\alpha\ge\alpha_0\). Start with the entire group, using just the trivial character and radius one. Every completed restriction will have net density factor at least \(1+2^{-12}\) relative to \(\alpha\), including preparation. The child consists of the actual points in the chosen translate, recentered.
+
+Put \(\lambda=10^{-12}/(d+1)\). Choose regular \(B_1^*,B_2^*\) by two successive relative dilations in \([\lambda/2,\lambda]\). Here the stars distinguish the two sets from radius multipliers. If either has a translate of relative density at least \((1+2^{-12})\alpha\), complete the step there. Otherwise average both relative densities over centers in \(B_{1+\lambda}\). Each mean is \(\alpha|B|/|B_{1+\lambda}|\), by containment. At a center \(x_0\in B_{1+\lambda}\) attaining at least their mean sum, each is at least \((1-2^{-11})\alpha\) by the individual caps and regularity. Replace \(A\) by \(A-x_0\) and put
+\[
+ A'=A\cap B_1^*,\quad a=|A'|/|B_1^*|,\quad \beta=|B_1^*|/n,\quad
+ D=2B_2^*,\quad C=2(A'\cap B_2^*),\quad \gamma=|C|/|D|.
+\]
+In particular \(a,\gamma\ge(1-2^{-11})\alpha\) and \(\ln(1/a),\ln(1/\gamma)\le M\).
+
+If \(\langle\mu_{A'}*\mu_{A'},\mu_C\rangle\ge1/(2\beta)\), counting ordered pairs in \(A'^2\) with sum in $C$ gives at least \(a^2\gamma |B_1^*||B_2^*|/2\) pairs. Each is diagonal by freeness. There are at most \(a|B_1^*|\), so
+\[
+ |B_2^*|\le2/(a\gamma). \tag{2}
+\]
+Stop in this case.
+
+Otherwise let $U$ be a regular dilation of $D$ at relative scale in \([\lambda/2,\lambda]\) and \(\nu=\mu_U^\circ*\mu_U\). The sets $D$ and \(\operatorname{supp}\nu\) lie in \((B_1^*)_{4\lambda}\), since \(|1-g(x)|\le2|1-g(x/2)|\), and \(\operatorname{supp}\nu\subset D_{1/(400d)}\). Set \(B_0^*=(B_1^*)_{1+10^{-8}/d}\), \(\beta_0=|B_0^*|/n,\ u=\beta/\beta_0\in[(1+10^{-6})^{-1},1]\), and \(f=\mu_{A'}-\mu_{B_0^*}\). On $D$ and the support of \(\nu\), each cross term of the sum convolution or correlation with \(A'\) and \(B_0^*\) equals \(1/\beta_0\) by containment. The self convolution of \(B_0^*\) there lies between \(\beta/\beta_0^2\) and \(1/\beta_0\), using \(B_1^*\) in the overlap.
+
+Consequently \(\langle\beta(f*f),\mu_C\rangle<1/2-u<-3/8\). Choose the least even \(p_0\ge2\) with \(\gamma^{-1/p_0}\le3/2\). Hölder gives \(\|\beta(f*f)\|_{p_0,D}\ge1/4\), and \(p_0=O(M)\). By regularity and containment,
+\(\mu_D\le2\mu_{D_{1+1/(400d)}}*\nu\).
+For every translate the integral of \((f*f)^{p_0}\) against translated \(\nu\) is bounded above by the integral of \((f^\circ*f)^{p_0}\) against \(\nu\). Indeed the absolute Fourier coefficients of \(f*f\) are the nonnegative coefficients of \(f^\circ*f\), the triangle inequality applies after multiplication, and \(\widehat\nu\ge0\). Thus \(g=\beta(f^\circ*f)\) has \(L^{p_0}(\nu)\) norm at least \(1/8\), and every integer moment against \(\nu\) is nonnegative for the same Fourier reason. Hence
+\[
+ \mathbb E_\nu(1+g)^{16p_0}\ge \binom{16p_0}{p_0}8^{-p_0}\ge2^{p_0}.
+\]
+Define \(F=\beta(\mu_{A'}^\circ*\mu_{A'})\). On the support of \(\nu\), \(1+g-F\in[(1-u)^2,1-u]\). Thus
+\[
+ \|F(x-y)\|_{16p_0,U\times U}\ge2^{1/16}-10^{-6}>1+1/32,\qquad 0\le F\le 1/a\le e^M. \tag{3}
+\]
+In particular $F$ is a real Gram kernel. The vectors \(v_x(t)=\sqrt\beta\,\mu_{A'}(t+x)\) with Haar inner product satisfy \(\langle v_x,v_y\rangle=F(x-y)\). Translating every index is an orthogonal transformation.
+
+\section{An inverse moment on the surviving square}
+
+For a nonempty \(X\subset U\) and positive integer $q$ let \(T=\|F(x-y)\|_{q,X\times X}>0\). Intersect $X$ with $q$ independent uniform ambient translates of \(A'\), getting $E$ of survival fraction $s$. The chance for a fixed pair to survive one translate is \(a^2\beta F(x-y)\). Thus \(\mathbb E s^2=(a^2\beta T)^q\) and \(\mathbb E s=(a\beta)^q\). Tilt the experiment by \(s^2/\mathbb E s^2\). It then has
+\[
+ \mathbb E_{\rm tilt}(1/s)=\frac{\mathbb E s}{\mathbb E s^2}=(aT)^{-q},\qquad
+ \mathbb E_{\rm tilt}\mathbb E_{x,y\in E}(T/F(x-y))^q=\Pr_{X^2}(F>0)\le1 .
+\]
+The tilt assigns zero mass to \(s=0\). For the second identity cancel the survival probability for each positive pair. Zero pairs cannot survive. By Markov there is a common $E$ with
+\[
+ |E|/|X|\ge(aT)^q/4,\qquad \mathbb E_{E^2}(T/F)^q\le4. \tag{4}
+\]
+In particular \(\mathbb E_{E^2}F\ge4^{-1/q}T\) by Jensen.
+
+First sift $U$ using \(q_0=16p_0+10000\). By (3), (4) and moment monotonicity on the resulting square \(E_0^2\) the mean of $F(x-y)$ is at least \(1+2^{-7}\). Fix \(\epsilon=2^{-44}\). For \(j=1,2,\ldots\) let
+\[
+ q_j=\text{smallest even integer at least }\max(2^{50},M/(j\ln(2M))).
+\]
+No comparison of \(q_0\) with \(q_1\) is needed. Put \(\sigma_j=\|F\|_{q_j,E_{j-1}^2}\), where the argument of $F$ is always the difference. Sift \(E_{j-1}\) by (4) at that order to obtain \(E_j\). Stop as soon as \(\sigma_{j+1}\le(1+\epsilon)\sigma_j\), testing the \emph{next} order on \(E_j\). Prior failures give
+\[
+ (1+2^{-7})(1+\epsilon)^{j-1}\le\sigma_j\le1/a .
+\]
+Thus \(j=O(M)\), \(\sum_{i=0}^j q_i=O(M)\) by harmonic summation, and the final \(E=E_j\) satisfies \(h=\ln(|U|/|E|)=O(M^2)\) by (4). The constants are absolute and very large. This entire search stays in $U$ without changing the main set.
+
+Write \(\sigma=\sigma_j,\ Q=q_{j+1}\) and let $p$ be the largest even integer at most \(\epsilon Q\). Then \(p\ge64,\ p\ge\epsilon Q/2,\ Q\le q_j\). On \(E^2\), for \(Z=F/\sigma\),
+\[
+ \|Z\|_Q\le1+\epsilon,\qquad \mathbb E Z^{-q_j}\le4,\qquad
+ \|Z-1\|_p\le 5\epsilon . \tag{5}
+\]
+Indeed for \(t>0,\ r\ge1\), \((t-1)_+\le t^r/r\) and \((1-t)_+\le t^{-r}/r\), by convexity. Use the former on \(Z/(1+\epsilon)\) with \(r=Q/p\), adding \(\epsilon\), and the latter on $Z$ with \(r=q_j/p\). Their bounds are \(\epsilon+(1+\epsilon)p/Q\) and \(4^{1/p}p/q_j\).
+
+\section{Concentration about all translated means}
+
+Let \(H(w)=\mathbb E_{x,y\in E}F(x-y+w)\). We claim for every fixed $w$ that
+\[
+ \|F(x-y+w)-H(w)\|_{p,E^2}\le 2^{-15}\sigma . \tag{6}
+\]
+The probability space in (6) is two fresh independent uniform points of $E$ for each $w$. No common exceptional set over $w$ is required.
+
+For independent \(x,x',y,y'\) in $E$ let \(D=v_x-v_{x'}\), \(D'=v_y-v_{y'}\). By expanding \(\langle D,D'\rangle\), the four constant terms cancel and (5) gives \(\|\langle D,D'\rangle\|_p\le20\epsilon\sigma\). In a real tensor power, evenness and Cauchy--Schwarz give
+\[
+ \begin{aligned}
+ \mathbb E|\langle D,v_{y-w}\rangle|^p
+ &=\left\langle \mathbb E D^{\otimes p},\mathbb E v_{y-w}^{\otimes p}\right\rangle\\
+ &\le\big(\mathbb E\langle D,D'\rangle^p\big)^{1/2}
+       \big(\mathbb E F(y-y')^p\big)^{1/2}.
+ \end{aligned}
+\]
+The accompanying Lean file \texttt{Cycle5Tensor.lean} proves the squared one-sided moment bound under the Gram identities for every natural power. Evenness identifies absolute moments here. Minkowski, the successive replacements and Jensen are used on paper. The squared norms on the right use separate independent copies. The common shift cancels from the second. Thus replacing $x$ by a fresh copy has difference norm at most \(\sqrt{20\epsilon(1+\epsilon)}\,\sigma\). Interchanging the roles of $x$ and $y$ gives the same bound for replacing $y$. Replace both successively, and average the fresh pair by Jensen. Twice this bound is below \(2^{-15}\sigma\), proving (6).
+
+\section{Sampling at a small probability threshold}
+
+Put \(P=\{z:F(z)\ge(1-2^{-12})\sigma\}\), \(f_1(x)=\mathbb E_{y\in E}1_P(x-y)\), \(J(w)=\mathbb E_{x\in E}f_1(x+w)\). By (5) and Markov, \(J(0)\ge1-2^{-12}\). If \(H(w)\le(1-2^{-10})\sigma\), (6) and Markov give
+\[
+ J(w)\le (2^{-15}/(2^{-10}-2^{-12}))^p < e^{-p}. \tag{7}
+\]
+This is where the Gram property is essential.
+
+Let $S$ be a regular dilation of $U$ with relative scale between \(1/(4000(d+1))\) and \(1/(2000(d+1))\). Then \(E+S-S\) and \(E+S\) are in \(W=U_{1+1/(400d)}\), of size at most \(2|U|\). Take
+\[
+ l=\left\lceil 16p^{-1}\ln(128|W|/|E|)\right\rceil .
+\]
+For a tuple $y=(y_1,\ldots,y_l)$ of independent draws from $E$ let $f_y(x)=l^{-1}\sum_{i=1}^l 1_P(x-y_i)$. For each $x$ with \(f_1(x)<e^{-p/2}\), the probability \(f_y(x)\ge1/2\) is at most \(2^l e^{-pl/4}\le e^{-pl/8}\). Hence the expected number of such false positives in $W$ is at most \(|E|/128\). Also the expected fraction of $E$ where \(f_y<1/2\) is at most \(2(1-J(0))\). By Markov at least half the tuples have at most \(|E|/16\) false positives in $W$ and at most \(|E|/16\) low empirical points in $E$.
+
+Count pairs of a good tuple $y$ and \(t\in S\) by their common translate \(z=y+(t,\ldots,t)\in(E+S)^l\). Some $z$ has a set \(Y\subset S\) of admissible $t$ with
+\[
+ h_Y=\ln(|S|/|Y|)\le\ln2+l\ln(|E+S|/|E|)
+ \ll 1+h+(1+h)^2/p. \tag{8}
+\]
+For \(t,t'\in Y\), \(f_{z-t}(x)=f_{z-t'}(x+t-t')\). At least \(7|E|/8\) points $x$ of $E$ therefore have \(f_1(x+t-t')\ge e^{-p/2}\). In particular \(J(t-t')>e^{-p}\). By (7),
+\[
+ H(t-t')>(1-2^{-10})\sigma\qquad(t,t'\in Y). \tag{9}
+\]
+The sample length $l$ is of order at most \(1+(h+1)/p\). Using a constant-success empirical approximation would lose the division by $p$.
+
+\section{From one difference to a density increment}
+
+The Fourier coefficients of $H$ are \(W_g x_g^2\ge0\), with \(W_g=\beta|\mathbb E_{A'}g|^2\), \(x_g=|\mathbb E_E g|\). Their sum is \(H(0)\le(1+\epsilon)\sigma\) by (5). Averaging (9) over \(Y^2\) multiplies them by \(|\mathbb E_Yg|^2\). Outside \(\Omega=\{g:|\mathbb E_Yg|\ge1/2\}\) this loses at least three quarters of the mass there. Hence
+\[
+ \sum_{\Omega} W_g\ge\sum_\Omega W_g x_g^2
+ \ge [1-2^{-10}-(4/3)(\epsilon+2^{-10})]\sigma
+ \ge (1-2^{-8})\sigma. \tag{10}
+\]
+The conservative subtraction also works when \(H(0)<\sigma\).
+
+For completeness, a local phase argument gives a regular $V$ with at most \(O(1+h_Y)\) added characters and \(|1-g(v)|\le2^{-14}\) for \(g\in\Omega,v\in V\). Take \(m=\lceil64(h_Y+2)\rceil\), $R$ regular inside $S$ at relative width between \(1/(800m(d+1))\) and \(1/(400m(d+1))\), and \(\Gamma=\{g:|\mathbb E_Rg|\ge1/2\}\). Let $Z$ be the law of a uniform point of \(S_{1+1/(400(d+1))}\) plus $m$ independent uniform $R$ points. The law on $Y$ is pointwise bounded by \(2e^{h_Y} Z\) by containment and regularity. Off \(\Gamma\) the character expectations satisfy \(|\mathbb E_Z g|\le 2^{-m}\), where \(\mathbb E_Z g=\sum_y Z(y)g(y)\).
+
+Successively choose each new \(g\in\Omega\) outside \(\Gamma\) plus all sums of the previous choices with coefficients \(0,\pm1\). Every nonempty such signed sum avoids \(\Gamma\), by solving for its last term and using symmetry. If $m$ choices were possible, rotate each by a unit constant so its $Y$-mean is real at least \(1/2\). The product of \(1+\frac14\Re(g_{\rm rotated})\) has $Y$-mean at least \(e^{m/16}\) by \(\ln(1+x)\ge x-x^2\) for \(|x|\le1/2\) and Jensen. Its $Z$-mean is at most \(1+2^{-m}(1+1/4)^m\le2\) by expansion. This contradicts the domination since \(e^{m/16}>4e^{h_Y}\).
+
+Take \(c_0=2^{-24}\) and \(R'=R_{c_0/(d+1)}\). For \(v\in R'\), regularity gives \(|(R+v)\triangle R|\le200c_0|R|\). Dividing the character sum comparison by \(|R|/2\) gives \(|1-g(v)|\le400c_0<2^{-15}\) for \(g\in\Gamma\). Adjoin the chosen generators at the inherited radius
+\[
+ r_0=\operatorname{rad}(R')\le\frac{2^{-24}r_S}{400m(d+1)^2}<\frac{2^{-15}}m,\qquad r_S=\operatorname{rad}(S).
+\]
+Regularize within a factor two. Each signed representation costs at most \(2^{-15}+m(2^{-15}/m)=2^{-14}\). The radius ratio from \(S\) to \(V\) is \(O(m(d+1)^2)\). The four earlier dilations cost at most \((2/\lambda)^3\,4000(d+1)\) in radius ratio since the image under doubling preserves radius. Thus the full log loss is \(O(\ln(2+(d+1)M))\).
+
+By Parseval and the mean one of the nonnegative convolution,
+\[
+ \beta\|\mu_{A'}*\mu_V\|_\infty\ge
+ \beta\|\mu_{A'}*\mu_V\|_2^2\ge(1-2^{-14})^2(1-2^{-8})\sigma .
+\]
+Since $\mu_{A'}*\mu_V(t)=|A'\cap(t+V)|/(a\beta|V|)$, a maximizing translate gives a net relative-density factor at least
+\[
+ (1-2^{-11})(1-2^{-14})^2(1-2^{-8})(1+2^{-7})(1+\epsilon)^{j-1}
+ > (1+2^{-12})(1+\epsilon)^{j-1}. \tag{11}
+\]
+Retain the actual restricted points of \(A'\) there. The net log gain is at least \(c_1 j\) for an absolute \(c_1>0\). This uses the gain before preparation as the comparison baseline.
+
+\section{Iteration and the interval estimate}
+
+By (8), \(h=O(M^2)\), and \(p\gg M/((j+1)\ln(2M))\), the added rank is \(O(M^3 j\ln(2M))\). The sum of $j$ over such steps is \(O(M)\) by (11) and telescoping log density. The direct preparation moves add no rank and there are \(O(M)\) steps altogether. The final rank is \(O(M^4\ln(2M))\), and total log reciprocal radius through the terminal dilations is \(O(M\ln(2M))\). Density cannot exceed one, so the iteration must terminate by (2). The Bohr volume bound then gives
+\[
+ \ln n\le\ln(2/(a\gamma))+d\ln(8/\operatorname{rad}(B_2^*))
+ \ll M^5\ln^2(2M).
+\]
+For integers embed \([1,N]\) into the group of order \(2N+1\). A congruence between an endpoint sum and twice a midpoint is equality in the integers because the difference has modulus at most \(2N-2\). For a maximum free set \(M=\ln(N/r_3(N))+O(1)\), and \(M=O(\ln N)\). For large \(N\), if \(M>\ln N\) then \(r_3(N)<(4N+2)/N<5\) and (1) follows immediately. Otherwise \(\ln(2M)\ll\ln\ln N\). For large $N$ the group estimate forces $M$ to diverge. Substitution gives (1) and proves Theorem~\ref{thm:upper}.
+\section{Moment orders and the entropy of relations}\label{sec:information}
+
+\subsection{A limitation of the moment schedule}
+The two logarithms in the bound for $\ln n$ have different origins. One comes from shrinking inherited radii. For the other, consider the following estimate with all potential stopping positions allowed.
+Bound the initial order by a constant times $M$, write \(S_j=M+\sum_{i=1}^j q_i\) for arbitrary positive orders, and suppose every stopping position up to $J$ is to be covered using the gross estimate \(h\lesssim MS_j\), moment of size at most \(\min(q_j,q_{j+1})\), and logarithmic gain proportional to $j$. Define
+\[
+ K=\max_{1\le j\le J}
+ \frac{S_j^2}{Mj\min(q_j,q_{j+1})}.
+\]
+This is the worst ratio of the quadratic part of the rank estimate to \(M^3j\), with absolute factors suppressed. Then \(K\ge\frac12\sum_{j=1}^J 1/j\). In fact \(b_j=\min(q_j,q_{j+1})\le S_j\) and \(S_{j+1}\ge S_j+b_j\). Hence
+\[
+ \frac{1}{KMj}\le\frac{b_j}{S_j^2}
+ \le 2\left(\frac1{S_j}-\frac1{S_{j+1}}\right).
+\]
+Sum and use \(S_1\ge M\). For \(J\asymp M\) the harmonic choice in the proof attains this order. The argument permits nonmonotone schedules. It bounds what can be certified by these worst-case estimates. It proves no necessity for actual sets or actual stopping times.
+
+
+\subsection{A weighted inequality for signs}
+We next give a complementary estimate for moments supported on sparse relations. This argument is independent of the tensor step in Theorem~\ref{thm:upper}. In this section letters denoting random variables are local to the argument.
+
+\begin{proposition}
+
+
+Let the index set be finite. For every subset $T$ in a finite nonempty family of subsets of size at most $k$, give a positive weight \(w_T\) and a complex coefficient \(c_T\). Allow the empty set. Let the \(\varepsilon_i\) be independent uniform signs. For even integer \(p\ge2\), define
+\[
+ B=\sum_T |c_T|^2/w_T,\qquad
+ \Lambda=\max_{|S|\le k(p-1)}\sum_{T\subseteq S} w_T.
+\]
+Then
+\[
+ \boxed{\displaystyle
+ \left\|\sum_T c_T\prod_{i\in T}\varepsilon_i\right\|_p
+ \le 2^{k/2}\sqrt{B\Lambda}.}                              \tag{8.1}
+\]
+\end{proposition}
+There are no disjointness conditions on the subsets. The linear dependence of the vertex budget on $p$ is necessary for fixed positive $k$, even for degree one. With $p$ singleton sets, all coefficients and weights one, the all-positive event shows the norm is at least \(p/2\). Thus for a fixed prefactor the vertex budget must be at least a constant times $p$.
+
+\paragraph{An entropy inequality.}
+
+Use natural logarithms, finite random variables, and omit zero masses. Write $H$ for Shannon entropy. All entropy inequalities used here follow from the chain rule and nonnegative relative entropy, the latter from Jensen. In particular if a variable $X$ is supported on a set of total weight $W$ with positive weights $w$, then
+\[
+ H(X)+\mathbb E\log w(X)\le\log W                             \tag{8.2}
+\]
+by comparison to the normalized weights.
+
+Suppose $U$,$V$ are two observations of $X$ and \(Z=(X,D)\) augments $X$ by one more variable $D$. Assume $D$ is determined by $X$ and $U$. Draw \(U',V'\) independently conditional on $Z$, from the original respective conditional laws given $Z$. Then
+\[
+ H(X\mid U)+H(X\mid V)-H(X)
+ \ \le\ H(X\mid U',V')+H(D\mid X).                          \tag{8.3}
+\]
+Indeed \(H(X\mid U',V')=H(Z\mid U',V')\) by determinism. Conditional independence and preservation of both marginal pairs give
+\[
+ H(Z\mid U',V')=H(Z\mid U)+H(Z\mid V)-H(Z)+I(U';V').
+\]
+The two conditional terms are at least the corresponding conditional entropies of $X$. Expanding \(H(Z)\) proves (8.3). The observations are resampled conditional on the \emph{full pair} \((X,D)\). Sampling them unconditionally or assuming they were independent in the original experiment would give different formulas.
+
+\paragraph{Proof of the proposition.}
+
+Expand the $p$-th absolute moment and take absolute values termwise. Only ordered lists \((T_1,\ldots,T_p)\) in which each vertex has even multiplicity remain. Let $C$ be the sum of \(\prod_i |c_{T_i}|\) over such lists. We may assume \(C>0\), discard zero coefficients, and use the probability law proportional to these products. Thus
+\[
+ \log C=H(T_1,\ldots,T_p)+\sum_i\mathbb E\log |c_{T_i}|.
+\]
+
+For position $i$ put \(X=T_i,\ U=(T_j)_{j<i},\ V=(T_j)_{j>i}\). Let $D$ be the subset of $X$ occurring in the union of $U$. Every element of \(X\setminus D\) occurs in $V$ by even multiplicity. After the resampling of (8.3), every element of $D$ still occurs in \(U'\), and every element of \(X\setminus D\) still occurs in \(V'\). The combined union has size at most \(k(p-1)\). Thus conditionally on \(U',V'\), the possible $X$ have total weight at most \(\Lambda\). The resampled whole list need not have even multiplicities. Only the inclusion for $X$ is used.
+
+Apply (8.2) conditionally to the weight $w$, use \(H(D\mid X)\le k\log2\), and apply (8.2) to the original marginal of $X$ with weights \(|c_T|^2/w_T\). This gives
+\[
+ H(X\mid U)+H(X\mid V)+2\mathbb E\log|c_X|
+ \le \log\Lambda+k\log2+\log B .
+\]
+Sum over $i$. The two chain rules in opposite orders give \(2\log C\) on the left, proving (8.1). The argument needs only that each occurring vertex occur at least twice, so it bounds the larger positive list sum with no singleton vertex. The entropy of the auxiliary subsets contributes \(\sum_i H(D_i\mid T_i)\), which can be smaller than \(pk\log2\).
+
+
+\subsection{A necessary information cost for a residual spectrum}
+
+We now return to the notation of Sections 2--6. For this auxiliary argument use a fresh even moment order $p$. Our aim is to quantify the dependence required to reconstruct a frequency from two parts of an additive relation when no small family of generators captures enough mass.
+
+
+Take the sets and parameters from Section 3. In particular \(h\ll M^2\) and \(1/a\le e^M\). Put
+\[
+ W_g=\beta|\mathbb E_{A'}g|^2,\qquad x_g=|\mathbb E_E g|.
+\]
+Then \(\sum W_g=1/a\) and \(\sum W_g x_g^2>1.006\) by (5) and the lower bound for \(\sigma\). Fix \(0<\eta<2\), \(m=\lceil M^{4-\eta}\rceil\) and $p$ the smallest even integer at least \(h+2\). We work for sufficiently large $M$. Take \(\ell=\lceil p(2M+20)\rceil\) and $R$ a regular dilation of $U$ at relative width between \(1/(800\ell(d+1))\) and \(1/(400\ell(d+1))\), where $d$ is inherited rank. Write \(\Gamma\) for its half-spectrum. Let $Z$ be the expansion of $U$ by factor \(1+1/(400(d+1))\) obtained by enlarging its radius, with the uniform law on this enlargement convolved with \(\ell\) independent uniforms on $R$. The enlargement need not itself be regular. Then \(\mu_E\le 2e^h Z\) and \(|\mathbb E_Z g|\le2^{-\ell}\) off \(\Gamma\).
+
+Put \(r=p\) or more generally take any integer \(p\le r\le m/4\). Fix an integer coefficient bound \(1\le b\le M^{10}\). For a list $J$ of at most $r$ frequencies put
+\[
+ C(J)=\Gamma+\{\textstyle\sum_{j\in J} n_j j: |n_j|\le b,\ n_j\in\mathbb Z\}.
+\]
+Repeated indices are allowed. There is either a density increment with at most $m$ extra frequencies and net factor \(1+2^{-12}\), or after discarding a set of $W$ mass less than \(1+1/512\) there is a residual family $T$ with
+\[
+ B=\sum_T W_g x_g^2>1/256,\qquad
+ \max_{|J|\le r} W(T\cap C(J))\le \lambda=4r/m.               \tag{8.R1}
+\]
+In the latter case the inequalities below hold. Here and below $W(S)=\sum_{g\in S}W_g$. We call each set $C(J)$ a packet. The sets used in the deletion may be chosen successively.
+
+Indeed remove entire residual packets of mass above \(\lambda\) until the union reaches \(1+1/512\) or no such packet remains. Throughout this argument the initial alphabet consists only of frequencies with positive \(W_g x_g\). This restriction preserves the energy. In the first case at most \(\lfloor(1+1/512)/\lambda\rfloor+1\) lists suffice, using at most $m$ frequencies. On a same-list dilation of $R$ of relative width \(c/(d+1)\) its half-spectrum has phase deviation below \(2^{-16}\) for small absolute $c$, as in Section 6. Impose tolerance \(2^{-16}/(rb)\) on the selected generators and use a common regular radius. Every selected packet has deviation at most \(2^{-15}\), so Parseval and convolution contraction give the net factor at least
+\((1-2^{-11})(1-2^{-15})^2(1+1/512)>1+2^{-12}\).
+Recenter the actual restricted free set. All log-radius costs are \(O(\log(2+(d+1)M))\), including preparation. Otherwise (8.R1) follows by subtracting at most the removed mass from the original energy.
+
+\paragraph{A distribution on relations.}
+
+On $T$ let \(c_g=W_g\overline{\mathbb E_Eg}\), \(f=\sum_T c_g g\). Since \(\mathbb E_E f=B\), the $p$-th absolute moment under $Z$ is at least \((B/e)^p\). Expand it with signs \(s_i=+1\) on the first half and \(-1\) on the rest. The contribution in absolute value outside \(\sum s_i g_i\in\Gamma\) is at most \(2^{-\ell}(\sum|c_g|)^p\le2^{-\ell}e^{Mp}\le (B/e)^p/2\). Thus summing products \(\prod_i|c_{g_i}|\) on just the indicated relations gives a total
+\[
+ C\ge (B/e)^p/2 .
+\]
+We pass to absolute weights only for this necessary condition after the lower estimate using the actual complex coefficients. Let $P$ be the probability proportional to these products on those ordered relations. In particular the prescribed distribution depends on the prepared sets and on the pruning. At each position $i$ write \(X_i=g_i\), \(U_i=(g_j)_{j<i}\), \(V_i=(g_j)_{j>i}\).
+
+\paragraph{Recombining the observations.}
+
+For each $i$ we may choose \emph{any} new joint law of \(X_i,U_i',V_i'\) preserving both \((X_i,U_i)\) and \((X_i,V_i)\) marginal laws of $P$. There is no consistency requirement between different $i$. Choose an arbitrary list \(J_i(u,v)\) of at most $r$ frequencies from the pair of observations. There is no requirement they belong to that pair. The list must be fixed by $u$,$v$ alone. Write
+\[
+ e_i=\Pr[X_i\notin C(J_i(U_i',V_i'))],\quad
+ I_i=I(U_i';V_i'\mid X_i),\quad
+ N_i=I(U_i';V_i').
+\]
+All information quantities use natural logs and the new law. Write \(\bar e=p^{-1}\sum e_i\), \(H_2\) for binary entropy in nats. Then
+\[
+ \boxed{\quad
+ \frac1p\sum_i(I_i-N_i)
+ + H_2(\bar e)+\bar e\log(1/(a\lambda))
+ \ \ge\ \log(B/\lambda)-2-2\log2/p .
+ \quad}                                                     \tag{8.R2}
+\]
+In particular for \(r=p\) every perfect recovery of membership in such a set costs on average at least \((2-\eta)\log M-O(1)\) in \emph{conditional} mutual information. In the independent recombination given \(X_i\) every rule has \(\bar e\gg_\eta(\log M)/M\) for sufficiently large $M$. The theorem is about a quantitative lower bound on failure, with no claim that this probability tends to one.
+
+To prove (8.R2) note the exact identity
+\[
+ H(X_i\mid U_i)+H(X_i\mid V_i)-H(X_i)
+ = H(X_i\mid U_i',V_i')+I_i-N_i.
+\]
+It follows by expanding the entropies, and needs just the two marginals. Conditionally on the new observations, split the alphabet into success and failure. By the entropy inequality for a weight of bounded mass, the successful part uses \(\lambda\), the other part at most \(1/a\). Averaging and using concavity gives
+\[
+ H(X_i\mid U_i',V_i')+\mathbb E\log W_{X_i}
+ \le \log\lambda+H_2(e_i)+e_i\log(1/(a\lambda)).
+\]
+An empty part is ignored. Also
+\(H(X_i)+\mathbb E\log(|c_{X_i}|^2/W_{X_i})\le\log B\).
+Add the bounds, use the identity, and sum both entropy chain rules to get
+\[
+ 2\log C\le p(\log B+\log\lambda+H_2(\bar e)+\bar e\log(1/(a\lambda)))+\sum_i(I_i-N_i).
+\]
+The lower bound on $C$ proves (8.R2). When \(r=p\), \(p=O(M^2)\) implies the stated logarithmic lower bound. As \(\log(1/(a\lambda))\le M+4\log M+1\), independent recombination gives the asserted failure bound even on dropping the nonpositive terms. All quantities remain finite on the indicated domains.
+\section{A two-state construction}\label{sec:geometry}
+
+We prove Theorem~\ref{thm:lower}. We use the geometry of \cite{Deldor}, the parameters and witness of \cite{Pok}, and the enclosure in \cite{Don}. We describe the change in the operator explicitly, since comparison of the two numerical rates is meaningful only after specifying the operator.
+
+\subsection{Displacement and recursion}
+Write $\T=\mathbb R/\mathbb Z$ with representatives in $[0,1)$. In this section $k$ denotes a breakpoint and $d_0$ a scalar parameter. Set
+\[
+ a=.673114,\quad k=4679/16384,\quad r=k+1/256,\quad b=a/(2k),\quad g=b-2a.
+ \]
+\[
+ (e,h,c,d_0)=10^{-6}(-1711,1723,916,-26).
+\]
+For \(s\in[-3/8,5/8]\), \(t\in[-5/4,3/4]\), let \(C=et+b(s-k)\). The original displacement \(v\) equals \(gs+et\) up to \(s=1/4\), then \(C\) to \(k\), then \(et+256(s-k)(ht+cr+d_0)\) to \(r\), then \((e+h)t+cs+d_0\). For \(s\ge1/4\) we have \(v\le C\).
+
+Put \(\ell=.00081\), \(u=.00084\). For \(s\ge1/4\) use
+\[
+             v'=\min\{C,\ \max\{\ell s,\ \min\{us,v\}\}\}.
+\]
+Keep \(v'=v\) below that strip. The pieces of $v$ agree at the joins by $bk=a/2$ and $256(r-k)=1$. Denote the original operator by \(T\) and the new one by \(P\). Both have integrals of the form
+\[
+ \frac1{2a}\int_A^B f(z,s)\,dz+\frac1{4a}\int_E^D f(z,-2s)\,dz
+\]
+with \(A=v-a/3,\ B=A+2a(1/2+\min(0,s)),\ D=-2A,\ E=D-4a\min(1/4,\max(0,s))\) and \(v'\) substituted in \(P\).
+
+The new angular offset \(p'=(v'-gs-et)/(2a)\) is a minimum or maximum of the corresponding offsets for \(C,\ell s,us,v\). The first is \(s-1/4\), and both linear candidates give positive offsets below \(1/4\) on this strip by their corner values. Thus \(0\le p'\le(s-1/4)_+\) and \(p'<1/4\). Each offset is 2-Lipschitz in the sup norm there, and \(p'=0\) at the left boundary. All state updates in terms of the legal angular coordinate are unchanged. Where the displacement changes on \([1/4,k]\), \(v=C>\ell s\), so \(|v|\le .0022\). On \([k,5/8]\) this bound follows at the old piece corners. Therefore whenever there is a change, the full segment from \(v\) to \(v'\) lies in \([-.0022,.0022]\). All four resulting endpoints remain in the state interval, since they are within .005 of \(-a/3\) or \(2a/3\). Elsewhere original legality applies.
+
+For completeness we describe the angular region underlying $P$. At state $q=(s,t)$ write the remaining point as $(y,x)$, where $y\in[0,1)$ is the current angular coordinate and $x$ is the tail. Let
+\[
+ Mq=(gs+et,s),\quad b_0=(a,0),\quad \tau=(1/2,\ldots,1/2).
+\]
+On a nonterminal row require $p'(q)<y<\min(3/4+p'(q),1/2+s)$. Split at $1/2+p'(q)$ and omit the dividing point. The maps on the two branches are
+\[
+ \begin{array}{c|cc}
+ & \text{new tail} &\text{new state}\\ \hline
+ \text{low}&x&Mq+b_0(2y-1/3)\\
+ \text{high}&\tau-2x&-2Mq+b_0(8/3-4y).
+ \end{array}
+\]
+The angular widths are $1/2+\min(0,s)$ and $\min(1/4,\max(0,s))$, by the bounds on $p'$. The tail maps preserve Haar probability. Changing variables from $y$ to the first coordinate of the new state gives exactly the two integrals defining $P$. We trim each nonempty interval by $\epsilon=4.9\cdot10^{-13}$ at both ends, discarding it if its width is at most $2\epsilon$, and write $P_\epsilon$ for the resulting operator.
+
+\subsection{The original interpolation certificate}
+We recall how the finite comparison of \cite{Don} is used. Let $f_{\rm raw}$ be the bilinear interpolation of the $32769\times129$ nodal array, before normalization. In the next three items only, write $f=f_{\rm raw}$ and $b_{\rm ref}=.58050965$.
+\begin{itemize}
+\item For a row of values \(w_j\), the integral up to grid position \(i+d/q_0\) in grid units is half the sum of the previous adjacent pairs plus \(w_i d/q_0+(w_{i+1}-w_i)d^2/(2q_0^2)\). Use no fractional term at the last knot. Linear interpolation of the two child rows commutes with integration. Child row coordinates at column $i$ are \(56+i/512\) and \(128-i/256\), hence do not cross an interior child knot inside a parent grid cell. The factor for converting the weighted sum of primitives to $T$ is \(1/(4a\cdot32768)\). The replay computes exact nodal residuals \(Tf-b_{\rm ref}f\), rounded outward to hundred-thousandths.
+\item In grid coordinates a primitive with endpoint $X$ and child ordinate $u$ has pure column second derivative \(f_1(X,u)X_1^2+2 f_2(X,u)X_1u'\) and pure row second derivative \(f_1(X,u)X_2^2\) within each smooth piece. Both $X$ and $u$ are affine along a coordinate line, the latter constant in the second direction. At endpoint crossings the first line derivatives agree by continuity of $f$ and the integrated row interpolation. At a child knot use the one-sided formula on the closed parent cell. A constant endpoint at a grid knot causes no derivative term from endpoint motion. For a unit interval, a second derivative bounded above by $C$ puts the chord at most \(\max(C,0)/8\) above the function, by subtracting a quadratic. Interpolating each coordinate consecutively adds the two bounds. For a lower bound use the maximum of zero and both signed extremal slopes multiplied by the endpoint coefficient, and absolute values for the mixed term. The four coefficients are \(-2,2,-1,1\), their common factor \(1/(4a\cdot32768)\). Apply the other sign for the upper bound. The term \(b_{\rm ref} f\) interpolates exactly. Corner ranges contain every endpoint on the entire band. These are the operations in the source replay's band routine, with no estimate across a strip cut.
+\item A step correction depending only on $s$ has a continuous piecewise linear primitive. Its extrema on each endpoint range are attained at endpoints or intervening knots, including when the correction changes sign. The source checker encloses each signed endpoint contribution in this way. Using a half-open band convention with the final right endpoint included does not change the integrals.
+\end{itemize}
+
+The parent cells have width $1/32768$ and height $1/64$. If $m,M_0$ bound $f_{\rm raw}$ in one of the 514 bands and $R_-,U,S_-$ are fields $4,6,8$ of the certificate row (counting from zero), put
+\[
+ f=10^{-10} f_{\rm raw},\qquad G=f+10^{-13}U,\qquad \rho=.58050965794 .
+\]
+The fields bound the residual, specify the correction and bound its image, respectively. The check is
+\[
+ 10^{10}(TG-\rho G)\ge
+ \frac{R_-+S_-}{10^6}-(\rho-b_{\rm ref})M_0-\frac{\rho U}{1000}\ge0 .
+\]
+Together with the band extrema this gives $0<\inf G\le G\le1$. The integral comparison uses worst-case interpolation errors throughout each cell. A check at the nodes alone would not suffice.
+
+\subsection{The gain from changing the displacement}
+The step correction has absolute value at most \(23/10^{10}\). On \(s\ge1/4\), denote \(A_0=-a/3,\ B_0=2a/3\), and view the operator at a point as a function of displacement \(z\). Its derivative applied to \(f\) is
+\[
+ J(z)=\frac{f(B_0+z,s)-f(A_0+z,s)+f(A_0-2z,-2s)-f(B_0-2z,-2s)}{2a}.
+\]
+The verifier checks \(.002744s\le J(0)\le .002746s\) for \(s=i/128\), \(32\le i\le80\). These include every child row knot for either child ordinate. Affine interpolation gives the bounds in between. It checks on every intersecting grid cell that the slopes in the first variable within .005 of \(A_0\) belong to \([1.477,1.503]\), and those near \(B_0\) to \([-.00002,0]\). Hence
+\[
+                  -3.36\le J'(z)\le-3.28
+\]
+almost everywhere for \(|z|\le.0022\), by differentiating all four terms. For \(G\) the derivative of the operator differs from \(J\) by at most \(4\cdot23/(2a\,10^{10})\) almost everywhere. The integral primitives are absolutely continuous even at jumps of the step correction.
+
+Now \(J(\ell s)\) exceeds this error and \(J(us)\) is below its negative. The derivative for \(G\) is therefore at least \(3.28(\ell s-z)\) when \(z<\ell s\), and at most \(-3.28(z-us)\) when \(z>us\), within the stated range. Integrating between old and new displacements, and writing \(x_+=\max(x,0)\), gives
+\[
+ PG-TG\ge H,\quad
+ H=1.64\left((v-us)_+^2+(\ell s-v)_+^2-(\ell s-C)_+^2\right)
+ \quad(s\ge1/4).
+\]
+Set \(H=0\) elsewhere. For the unchanged case \(C<\ell s\) with \(v=C\), the two terms cancel exactly. In general \(C\ge v\) and \(0\le H\le .00002\) by the displacement bounds at changed points.
+
+\subsection{Transporting the gain}
+
+Let \(W=G+\sum_{j=0}^{3}\lambda^{-j-1}P^jH\). The row mass is at most \(3/4\), hence \(0\le W-G<.00025\). By cancellation,
+\[
+ PW-\lambda W\ \ge\ \lambda^{-4}P^4 H-(\lambda-\rho)G.
+\]
+For trim \(\epsilon=4.9\cdot10^{-13}\) the operator \(P_\epsilon\) removes at most \(4\epsilon\) of angular measure in one row. The rational computation in \file{cycle5_retrim.py} gives, uniformly in the state,
+\[
+ \lambda^{-4}P^4 H-(\lambda-\rho)G-4\epsilon\sup W
+ \ >\ 1.5\cdot10^{-14}.
+\]
+The following details specify its lower enclosure.
+
+\begin{enumerate}
+\item Partition the first state interval into 2048 uniform cells \([x,y]\), half-open except at the last right endpoint. Keep all \(t\) in each cell. Below \(1/4\) bound \(v'\) between \(gy+e(3/4)\) and \(gx+e(-5/4)\). Above it use the lower bound \(\min\{b(x-k)+e(3/4),\ell x\}\) and upper bound \(\min\{b(y-k)+e(-5/4),uy\}\). These imply common child intervals by taking upper left endpoints and lower right endpoints, using \(x\) in both width formulas. Treat reversed intervals as empty.
+\item To bound \(PH\), use only branches whose common interval contains \([k-1/512,r]\). For these, bound the integral of \(H\) over that interval with child second coordinate in \([x,y]\) or \([-2y,-2x]\). In each case evaluate the affine functions \(v,C\) at the midpoint of that ordinate interval. Add or subtract \(|e|\) times its half-width for upper or lower bounds, since \(|e+h|\le |e|\). On each side of \(k\), integrate the positive-part squares using the affine endpoint formula \(((z_1)_+^3-(z_0)_+^3)/(3(z_1-z_0))\) for the mean, with its continuous extension at equality. Use the lower \(v\) for the high excess, the upper \(v\) for the low deficit, and the lower \(C\) for the subtracted cap correction. The exact last two terms cancel below \(k\). Above it replace a negative lower estimate for their combined integral by zero. All omitted contributions are nonnegative.
+\item Round the lower values down to multiples of \(10^{-18}\). Apply three more integrations of the resulting nonnegative step functions on the common child intervals, using exact prefix sums and fractional endpoints, rounding down after each step. Bound \(G\) above on each coarse cell by the maximum of its original band bounds. Test the displayed inequality on each cell with the bound \(\sup W\le1.00025\) in the trim term. The minimum post-trim margin is about \(1.69\cdot10^{-14}\).
+\end{enumerate}
+
+In particular $P_\epsilon W\ge\lambda W$. This use of four iterations is an algebraic cancellation followed by an inequality. It requires no convergence assumption on an eigenfunction algorithm.
+
+\subsection{Terminal interval and starting state}
+At the last row we take an open interval centered at $1/3$ of length
+\[
+ w(s)=\min(1/2,1/3+0.731s).
+\]
+This length is positive even at \(s=-3/8\). Every terminal interval lies in \((1/12,7/12)\). A modular midpoint with all three representatives there is an ordinary real midpoint, since the second difference lies strictly between -1 and 1. Also, for three states with sum zero, the three widths sum to at most one. The sum of the three representatives is then strictly between \(1/2\) and \(3/2\), excluding a sum congruent to \(1/2\). 
+
+For three states summing to zero, their legal angular vectors cannot sum to the all-halves vector. Indeed on a nonterminal row the first row sum lies strictly between 0 and 3/2, so it would equal 1/2. All three points must use the low update, which preserves zero state sum and leaves the suffix unchanged. Here we used the strict row caps \(y<1/2+s\). Iteration reaches the terminal contradiction just proved.
+
+Start every block at \(q_*=(3/10,0)\). The midpoint argument needs the three initial states to obey the midpoint identity, which holds for any common state. At a negative carry with low endpoints and high middle the state combination \(M(q_X+q_Z-2q_Y)\) vanishes. Only \emph{then} do we use the three-state zero-sum exclusion. There is no need for the starting state itself to vanish.
+
+The band computation checks \(w(s)\ge .4906 W(s,t)\) on every band, using the minimum width at the left endpoint and the maximum original band value plus .00025 for the four correction terms. At the root the original lower band bound alone gives \(W(q_*)\ge9999999274011/10^{13}\). Thus the trimmed volume at depth $d$ is at least
+\[
+ (P_\epsilon^{d-1}w)(q_*)\ge .4906\,\lambda^{d-1}W(q_*)>.8451\,\lambda^d .
+\]
+Here only the \(d-1\) preceding rows are trimmed. The checker includes a negative control for .4907 with this particular band test.
+
+\section{A weighted midpoint inequality and its transfer}
+
+In fact the offset \(p'\) of the clipped displacement is 1-Lipschitz for the sup norm. The original first pieces have slopes 0 and 1. The sum of absolute partial derivatives of the ramp is at most one at each corner, hence throughout by separate affinity and convexity of absolute value. The remaining affine piece and both clipping candidates also have derivative sum at most one. Pointwise maxima and minima preserve the bound, and the pieces agree at the joining boundary.
+Write $y_i(X)$ for the successive representatives of a legal point $X$, after all preceding tail maps. A terminal row has no branch. In particular the first exceptional row in the argument below cannot be terminal.
+
+
+Number rows from 0. Set \(\theta=\epsilon^2/5\), \(w_i=\theta^i\), \(F=\sum w_i y_i^2\). For $X$ define the diagonal integer map \(K(X)\) with entry \(2^{h_i}\), where \(h_i\) counts the high branches strictly before $i$ in the block of $X$. We claim for every legal modular midpoint \(X+Z=2Y\) that
+\[
+ F(X)+F(Z)-2F(Y)\ \ge\sum_{i<d} \theta w_i\,\|[K(X)(X-Z)]_i\|_{\mathbb T}^2. \tag{10.1}
+\]
+Until the first row $i$ that wraps or takes mixed branches, states are ordinary midpoint triples by affinity and the angular suffixes remain modular midpoints. Earlier rows have defect \(w_j\delta_j^2/2\), where \(\delta_j=y_j(X)-y_j(Z)\). Their covered distances are at most \(|\delta_j|\), since the same affine update multiplies differences by 1 or -2. Reserve half their defect to pay their terms on the right. If there is no exception this suffices.
+
+At the first exception let \(Q=\|q_X-q_Z\|_\infty\). Each preceding update has state norm at most 4 and row forcing coefficient at most 3. Weighted Cauchy--Schwarz gives
+\[
+ w_i Q^2 \le \frac{9\theta}{1-16\theta}\sum_{j<i}w_j\delta_j^2
+ \le 9.1\theta\sum_{j<i}w_j\delta_j^2 .
+\]
+Thus the unused half of the earlier defect, in units of $w_i$, is at least $Q^2/(36.4\theta)$. The suffix strictly after row $i$ costs at most $2\theta/(1-\theta)$ in these units. At the exceptional row the integer $y_X+y_Z-2y_Y$ belongs to $\{-1,0,1\}$, where subscripts abbreviate the current representatives.
+\begin{itemize}
+\item If it is $1$, convexity gives a defect at least $1/2$ before the suffix.
+\item If it is $-1$ and the endpoints are low and the middle high, the three new tails sum to $\tau$ and the states sum to zero. Indeed the linear parts cancel and
+$2(y_X+y_Z)-2/3+8/3-4y_Y=0$.
+This contradicts the target exclusion. Otherwise put $z=y-p'(q)$. The trim gives $2z_Y-z_X-z_Z\le1-4\epsilon$ because the middle is low or an endpoint is high. Hence
+\[
+ 4\epsilon\le2p'_Y-p'_X-p'_Z\le Q
+\]
+by the state midpoint identity and the Lipschitz estimate. The reserved defect exceeds $2/(1-\theta)+.09\epsilon^2$, enough even after charging the current row.
+\item In the ordinary mixed case $|\delta_i|+Q\ge2\epsilon$ by the branch separation. If $Q\ge\epsilon$, use the reserved defect. Otherwise the current defect is at least $\epsilon^2/2$. In either case subtracting the suffix leaves more than $.09\epsilon^2$.
+\end{itemize}
+The right side still unpaid costs at most $\theta/(4(1-\theta))<.09\epsilon^2$ in these units. This proves (10.1) even when all subsequent branches differ.
+
+\subsection{Passage to the integers}
+Take total dimension $D$ in $J$ blocks of balanced sizes \(d_j\ge2\), \(J\asymp\sqrt D\). Multiply the legal sets and add the heights. The product volume is at least \(0.8451^J \lambda^D\), the height at most \(J/(1-\theta)\). Let $P$ be the geometric mean of all $D$ weights on the right of (10.1). Each block starts its weights afresh. Therefore with \(T=-\ln\theta\),
+\[
+ -\ln P= T +\frac{T}{2D}\sum_j d_j(d_j-1)
+         = TD/(2J)+O(1).
+\]
+There are at most \(2^D\) diagonal maps from all branch strings. For any fixed such map and any nonzero integer difference of absolute value below $N$, the image of a uniform slope in $\T^D$ multiplied by the difference is uniform by surjectivity. For band width \(w=DP N^{-2/D}/(64\pi\exp(1))\), the weighted ball of squared radius \(2w\) has measure at most \((4\pi\exp(1) w/(DP))^{D/2}\), by extending nearest representatives to Euclidean space and using the Gaussian integral. Indeed the volume bound follows by integrating $\exp(-D\sum a_i x_i^2/(4w))$ over $\mathbb R^D$, where $a_i$ are the distance weights. On the ball this integrand is at least $\exp(-D/2)$. A union bound over fewer than $N$ positive differences and all maps costs at most \(2^{-D}\). Fix a slope avoiding all these balls. This is why using a map depending on an endpoint is legitimate.
+
+Partition by the summed height into at most \(2+J/((1-\theta)w)\) bands. Choose a band $B$ of largest measure. For the fixed slope $\omega$ and a uniform translate $t$, the expected size of $\{n\in[N]: n\omega+t\in B\}$ equals $N\mu(B)$. A nonconstant progression would have height defect at most $2w$ in this band, forcing the corresponding endpoint difference into a forbidden ball by (10.1). Thus
+\[
+ r_3(N)\ge \frac{N(.8451)^J\lambda^D}{2+J/((1-\theta)w)} .
+\] Write \(\beta=-\ln(0.8451)\). With \(D\) nearest \(\sqrt{2L/A_*}\) and \(J\) nearest \(\sqrt{TD/(2\beta)}\), the estimate becomes
+\[
+\begin{aligned}
+ \ln(N/r_3(N))&\le A_*D+2L/D+\beta J+TD/(2J)+O(\ln D)\\
+ &=\sqrt{8A_*L}+\sqrt{2\beta T}(2/A_*)^{1/4} L^{1/4}+O(\ln L).
+\end{aligned}
+\]
+Both rounded choices are admissible eventually. Substituting $T=\ln5+26\ln10-2\ln4.9$ in the logarithm bounds of Appendix A gives
+\[
+ \sqrt{2\beta T}(2/A_*)^{1/4}<6.135 .
+\] This completes the proof of Theorem~\ref{thm:lower}.
+\section{Local obstructions for triples}
+The five-term argument in \cite{Five} suggests a different construction. One can assign a score to each digit, require a signed inequality on every progression, and pass to a level set of the total score. We first quantify the obstruction to doing this for triples. Throughout Sections 11--12 the second difference is taken in endpoint, middle, endpoint order.
+
+\subsection{Sharp count of violations}
+
+In a compact abelian group with Haar probability take measurable support \(A\) of mass \(\alpha\). On it use a real score \(h\) and real representative \(g\), measurable with atomless joint law. For \(x,y,z\in A\) with \(x+z=2y\), require
+\[
+ \Delta h=h(x)+h(z)-2h(y)\ge0,\qquad
+ \Delta h=0\ \Longrightarrow\ \Delta g=0. \tag{11.1}
+\]
+Count violations by choosing \(x,y\) independently from the whole group and setting \(z=2y-x\). Their mass is at least
+\[
+                         (\alpha-1/2)_+^2. \tag{11.2}
+\]
+
+Order by \((h,g)\) lexicographically. At \(y\), let \(B_y\) consist of the points strictly below it. Every \(x\in B_y\cap(2y-B_y)\) violates (11.1). Indeed at least one score is lower, or both representatives are lower at equal score. The intersection has measure at least \((2|B_y|-1)_+\). Under unnormalized Haar measure on \(A\), the rank \(|B_y|\) is uniform on \([0,\alpha]\). For instance, for \(n+1\) independent samples from normalized \(A\) the last is uniquely largest with probability \(1/(n+1)\), giving all moments of uniform rank after scaling. Polynomial approximation determines the law. Integrating proves (11.2). This proof also works with finite tuples of real scores or representatives ordered lexicographically, with the corresponding ordered inequality and vector equality.
+
+On a finite abelian group of order \(q\), assume instead that \((h,g)\) separates points of \(A\), and write \(m=|A|\). The number of violating ordered triples is at least
+\[
+             \left\lfloor ((2m-q)_+)^2/4\right\rfloor. \tag{11.3}
+\]
+Both reflected sets avoid \(y\). At rank \(j=1,\ldots,m\) their intersection therefore has size at least \((2j-q-1)_+\), yielding (11.3) by summation. This counts modular triples with coincident endpoints too. In odd order such triples are constant and never counted as violations.
+
+\emph{Both counts are exact on initial intervals with real scores.} On the circle take \([0,\alpha)\), or in the cyclic group use the first \(m\) residues represented by \(u=i/q\). Use \(h=g=u\). The only violations are \(u_x+u_z=2u_y-1\). For each middle in the upper half the violation mass is \(2u_y-1\), or exactly \(2i-q+1\) choices on the grid. Summation attains the bounds. In particular on the circle any such rule at density \(3/5\) loses at least \(1/100\) of all ordered \((x,y)\) pairs to violations. The binary rule \(h=\lfloor2u\rfloor,\ g=2u-h\) attains the zero-violation threshold. Above it this rule can have extra violations even on unwrapped triples such as \((0.45,0.50,0.55)\).
+
+\subsection{Arbitrarily correlated prefixes with local tests}
+
+Read a base-\(q\) word from its least significant end. At depth \(j\) a node is a residue modulo \(q^j\) admitting a completion. Suppose each prefix level tests (11.1) on \emph{all modular midpoints of its occupied prefixes}. It suffices to require the test on siblings, with any separating score and representative pair specific to that parent. The children \(a+iq^j\) of \(a\) have exactly the midpoint relation modulo \(q\) in \(i\). Thus there are at most \(\lceil q/2\rceil^d\) words at depth \(d\). Equality is possible with digits \(0,\ldots,\lceil q/2\rceil-1\). Every normalized prefix lies in \([0,1/2)\), so the original binary rule works at every level.
+
+More generally, for a nonempty tree let \(n_j\) count occupied nodes. Write \(\epsilon_j\) for the mean number of violating ordered sibling triples per parent at depth \(j\), divided by \(q^2\). Equation (11.3) and concavity of the square root give
+\[
+ \frac{n_{j+1}}{q n_j}\le\frac12+\sqrt{\epsilon_j+1/(4q^2)},\qquad
+ (n_d/q^d)^{1/d}\le\frac12+\sqrt{d^{-1}\sum_{j<d}\epsilon_j+1/(4q^2)} .
+\]
+The second bound uses arithmetic--geometric means. Simultaneous extendibility of a triple to larger prefixes is a genuine extra restriction, so this argument alone does not cover tests deferred until the next digit.
+
+\subsection{Two correlated coordinates with the binary test deferred}
+
+Let \(A\subset\mathbb T^2\) be Borel with sections \(A_x\), \(s(x)=|A_x|\). Suppose each vertical section admits (11.1) with atomless pairs, so \(s(x)\le1/2\). In the first coordinate require only that the binary score \(\lfloor2x\rfloor\) has nonnegative defect on \emph{actual triples in the full set}. More generally one may take the second-coordinate relation to be
+\[
+                u+w=2v+c(x,y,z)\pmod 1
+\]
+with any prescribed measurable shift for each modular first-coordinate triple, provided the section hypothesis holds. Start with a pointwise first-coordinate requirement.
+
+Then \(|A|\le1/3\). For a high middle \(y\) and low endpoint \(x\), with \(x+z=2y\), the first score forbids all realizations. Consequently
+\[
+                         s(x)+s(y)+s(z)\le1. \tag{11.4}
+\]
+For nonempty sections \(A_x+A_z\) avoids \(2A_y+c\). Apply Kneser's circle sumset inequality \cite{Tao} to inner compact approximations, noting that doubling cannot decrease image measure since it preserves Haar preimage measure. A zero-measure section gives (11.4) directly from the other two caps.
+
+Write \(L,H\) for the mean values of \(s\) on the low and high halves. Average (11.4) first over \(x\) uniform in the low half with \(z=x,\ y=x+1/2\). This gives \(2L+H\le1\). Next take \(z=x+1/2\), and take the unique high midpoint \(y\), equal to \(x+3/4\) for \(x<1/4\) and \(x+1/4\) otherwise. This is again uniform in the high half. Hence \(L+2H\le1\), proving the claim. These particular triples live on thin sets, which explains the pointwise hypothesis.
+
+\subsection{A quantitative version}
+
+In fact if the vertical volumes are at most \(1/2\) almost everywhere and the area is \(\alpha>1/3\), the full ordered triples with \emph{negative first score defect} have mass at least
+\[
+                              (3\alpha-1)^3/54. \tag{11.5}
+\]
+Sample \(x,y,u,v\) independently by Haar probability, determine \(z,w\) by the two equations, and count only triples in the support. Thus even an almost-everywhere sign test implies the area bound.
+
+Fix a triple whose three section sizes are at most $1/2$. This holds almost surely in the averages below, since each of the three first-coordinate marginals is absolutely continuous. Put \(D=s(x)+s(y)+s(z)-1\). If \(D>0\), every section size is at least \(D\) by the other two caps. With \(t=D/2\) and \(F=1_{A_x}*1_{A_z}\), the conditional mass in the support is at least
+\[
+ \int_{A_y}\min(F(2v+c),t)\,dv
+ \ge t(s(x)+s(z)-t)-t(1-s(y))=D^2/4.
+\]
+Indeed the whole-circle bound follows from Theorem 1.1 of \cite{Tao} since doubling preserves Haar probability, and the omitted part costs at most \(t(1-s(y))\).
+
+Choose the larger of the two previous averages \(2L+H-1,L+2H-1\) of \(D\). It is at least \(T=3\alpha-1\). In that family independently shift \(y\) by uniform \(r\in[-\eta,\eta]\) and \(z\) by \(2r\), keeping \(x\) fixed, with \(\eta=T/6\le1/12\). For fixed \(r\) the mean of \(D\) drops by at most \(3|r|\). Translating a uniform half-circle by \(a\) changes its expectation of a function in \([0,1/2]\) by at most \(|a|\). The probability of moving the middle out of the high half is \(2|r|\), costing at most another \(|r|\) since \(D\le1/2\). Hence the mean of \(D_+\) restricted to high middles, counting zero otherwise, is at least \(T-2\eta\) after averaging in \(r\). This sampling law of \((x,y)\) has density at most \(1/\eta\) against Haar probability. The low endpoint and high middle guarantee a negative score defect. The conditional mass estimate and Jensen give at least \(\eta(T-2\eta)^2/4=T^3/54\) under the original law, as claimed.
+
+\subsection{Prime fibers and integer carries}
+
+Take first modulus \(q=2m+1\ge3\) and second modulus an odd prime \(p\). Use the same assumptions on subsets of \(\mathbb Z/q\times\mathbb Z/p\), with separating pairs on sections. First-digit labels must be low on \(0,\ldots,m-1\) and high on \(m+1,\ldots,2m\). Either value is allowed at \(m\), as for a normalized prefix with any fixed earlier digits. Actual base expansion \(x+qu\) modulo \(qp\) uses the shift \(c=(2y-x-z)/q\bmod p\) on representatives, so the test includes ordinary carries.
+
+Set \(s(i)=|A_i|/(p+1)\). Now \(s(i)\le1/2\) by (11.3) and (11.4) follows by Cauchy--Davenport \cite{CD}, since doubling is bijective. The following two families each contain \(m-1\) forbidden first-digit triples, written in endpoint, middle, endpoint order.
+
+\begin{itemize}
+\item Use \((t,m+1+t,t+1)\) for \(0\le t<m-1\). Each endpoint list omits one low index and the middle list omits one high index.
+\item For \(0\le u<m\), set \(z=m+1+u,\ i=m+1+2u\). If \(i=q-1\), skip it. Otherwise choose \(b\in\{0,1\}\) so \(i+b\) is odd below \(q\) or even above \(q\). Set \(x=u+b,\ y=(x+z)/2\bmod q\). For even \(m\) drop the last \(u\) to keep \(x<m\). Indeed when \(m\) is even, \(b=0\) below \(q\) and 1 thereafter. For odd \(m\), \(b=1\) below the skipped index and 0 above it. Thus \(x\) runs through distinct low indices. The sums \(i+b\) are strictly increasing and lie in an interval of width less than \(q\), so the high \(y\)'s are distinct too. Each list omits one index of its half.
+
+\end{itemize}
+
+Sum (11.4) on the two families. The six omissions cost at most 3 and the three missing copies of index \(m\) cost at most \(3/2\). This proves
+\[
+ 3\sum_i s(i)\le 2(m-1)+3+3/2=q+3/2,\qquad
+ \frac{|A|}{qp}\le \frac{(1+3/(2q))(1+1/p)}{3}.
+\]
+Thus disjoint two-digit blocks of this type, even chosen conditionally on earlier blocks, have limiting per-digit volume rate at most \(1/\sqrt3<0.58050965928\) as both moduli grow. This is below the rate in Theorem~\ref{thm:lower}. Sharpness of the two-coordinate bound is open here. Scores depending on both coordinates, cancellation among negative and positive prefix defects, and tests deferred over longer suffixes remain available. The result concerns support before choosing a layer. It gives no comparison of arbitrary integer constructions.
+
+\section{Cancellation between coordinates}\label{sec:carry}
+We drop the requirement that the signs agree coordinate by coordinate. In exchange, we impose equality of all label counts. The passage from a list of modular triples to an ordinary progression involves a separate carry correction.
+
+\subsection{Balanced lists}
+Take a measurable alphabet $A$ in the circle, with measurable labels in \(\{1,\dots,r\}\) and a real representative $g$ whose law on $A$ has no atoms. Alternatively take $A$ in a finite abelian group of odd order $q$ with $g$ injective there. A coordinate is an ordered triple \(x,y,z\in A,\ z=2y-x\). A list of coordinates is balanced when the histograms of labels on the first, middle and last entries coincide. A failure means at least one coordinate has \(\Delta g=g(x)+g(z)-2g(y)\ne0\).
+
+Write \(\alpha\) for ambient probability of $A$. Define
+\[
+ (\tau,\rho)=
+ \begin{cases}
+ (1/2,(\alpha-1/2)_+^2)&\text{on the circle},\\
+ (\lceil q/2\rceil/q,\lfloor(2|A|-q)_+^2/4\rfloor/q^2)&\text{in the finite case}.
+ \end{cases}
+\]
+\begin{proposition}
+When \(\alpha>\tau\), there is a balanced failure of length \(s\le B(r)=r2^{r-1}\), with \(B(2)\) improved to 3. Indeed one can prescribe $s$ oriented label words and the sign test \(\Delta g<0\) or \(\Delta g\ge0\) for each, with at least one negative. For $s$ independent uniform ambient pairs \((x,y)\), the chance of satisfying all these prescriptions with all three entries in $A$ is at least \((\rho/(2r^3))^s\).
+
+\end{proposition}
+This includes the binary half label and \(g(u)=2u\bmod 1\) on the circle or odd cyclic grids. The threshold is sharp there. Initial half intervals (the first \(\lceil q/2\rceil\) residues on an odd grid) have ordinary midpoint relations and affine doubled representatives.
+
+\begin{proof}
+For every real score $h$ on labels, order $A$ by the pair (score,$g$). For a middle $y$ whose strictly lower set is $D$, all \(x\in D\cap(2y-D)\) have
+\[
+ \Delta h<0\quad\text{or}\quad \Delta h=0,\ \Delta g<0.
+\]
+These events have total ambient pair probability at least \(\rho\). On the circle the lower rank is uniform on \([0,\alpha]\) under normalized $A$ by exchangeability and absence of ties, as in Section 11. Integrate \((2t-1)_+\) over that interval with unnormalized measure. In the finite case the $j$-th point in increasing order contributes at least \((2j-q-1)_+\) pairs since both reflected sets omit the middle. Summing gives the displayed floor.
+
+Group the pairs into at most \(2r^3\) classes by their ordered labels \(i,j,k\) and the bit \(b=1_{\Delta g<0}\). Discard classes of ambient mass below \(\rho/(2r^3)\). This removes strictly less than \(\rho\). For each remaining class set \(v=e_i+e_k-2e_j\) in \(\mathbb R^r\). The inequalities
+\[
+                   h\cdot v\ge b
+\]
+are infeasible, since any solution would exclude the event above on every retained class. Farkas' lemma gives a nonnegative combination of the $v$ columns summing to zero with strictly positive weight on negative-tagged classes. Normalize its coefficients to sum to one.
+
+Maximize the negative-tag weight over these normalized zero combinations and take a vertex. If its support has $t$ columns, their rank is \(t-1\). Indeed a smaller rank permits a nonzero perturbation of both signs preserving the sum and the zero combination. Since every column sums to zero, \(t\le r\). Choose \(t-1\) independent rows on these columns. The signed maximal minors span the kernel and can all be taken positive by a common sign. For \(t=1\) take the coefficient one. Each minor is at most \(2^{t-1}\) in absolute value. Expand each column as \((e_i-e_j)+(e_k-e_j)\). Each incidence minor has absolute value at most one by expansion on a column having at most one nonzero entry, or is zero because all columns sum to zero. Hence there is a positive integer combination of length at most \(t2^{t-1}\).
+
+Make an undirected edge between the two endpoint labels for each occurrence in that combination. Loops count twice. At each label the degree equals twice the number of middle occurrences. Orient an Euler circuit in each nonempty component. The two endpoint histograms now each equal the middle histogram. Reversal preserves both the tag and the class mass since \((x,y)\mapsto(2y-x,y)\) preserves measure. Independent draws in these oriented classes give the claimed product bound.
+
+For binary labels a negative-tag class of zero label defect works alone. Otherwise the combination includes a negative-tag class of nonzero defect and a class of opposite sign, with magnitudes in \(\{1,2\}\). Match them in the least positive integer ratio, of total size at most three, and orient as above. Three is necessary in general. In \(\mathbb Z/3\), label 0,1 alike and 2 differently, and take \(g=(0,2,1)\) in residue order. Nonconstant triples have label defect 1 or -2, so a balanced list containing one needs at least three. The three cyclic rotations of \((0,1,2)\) work.
+\end{proof}
+
+\subsection{Consequence for one prescribed histogram}
+
+In \(A^d\) retain \emph{all} words with one prescribed histogram of labels. Suppose every modular progression in this set becomes coordinatewise affine under $g$. Ignore empty layers. Call a label frequent when its prescribed count is at least \(B(r)\). The alphabet consisting of the frequent labels has ambient mass at most \(\tau\). Otherwise apply the theorem to this subalphabet and append constant triples of the appropriate labels to fill the histogram. The result is a forbidden progression inside the layer.
+
+At most \(K=r(B(r)-1)\) positions use other labels. Consequently the layer has ambient product measure at most
+\[
+ \sum_{i=0}^{\min(K,d)}\binom di\tau^{d-i}\le (K+1)(2d)^K\tau^d
+ \quad(d\ge1).
+\]
+Even a union of such safe layers has the same upper exponential rate for fixed $r$, since there are at most \((d+1)^r\) histograms. For growing $r$ the same conclusion holds if \(r^2 2^r\ln(2d)=o(d)\), for instance \(r\le(1-\epsilon)\log_2 d\) for fixed \(\epsilon>0\). Any deterministic additive statistic on labels is constant on each histogram, so any set selected purely by such statistics is also covered if every retained progression becomes affine.
+
+\subsection{Closing each carry with a second digit}
+Fix an odd base \(q\ge3\). Allow any subset of digits and any assignment of $r$ labels to these digits. A layer consists of \emph{all} $d$-digit words from the alphabet with prescribed counts of each label, including leading zeros when those digits are allowed. A union of layers is safe if every ordinary three-term progression of its integers becomes affine in each of the $d$ low digits of \(2x\bmod q^d\). Define
+\[
+ B=\begin{cases}5&r=2,\\ r(r+1)2^{r-2}&\text{otherwise},\end{cases}
+ \quad K=r(2B-1),\qquad \tau=\lceil q/2\rceil/q.
+\]
+The density of a safe union in \([0,q^d)\) is at most
+\[
+ 2^r\sum_{i=0}^{\min(K,d)}\binom di \tau^{d-i}
+ \le 2^r(K+1)(2d)^K\tau^d .
+\]
+In particular $B=1$ when $r=1$. To see the stronger assertion for growing $r$ we will keep the sum, which gives finer control than the last estimate.
+
+In one nonempty layer let $A$ consist of the digits whose label has prescribed count at least \(2B\). Suppose \(|A|>\lceil q/2\rceil\). Then $A$ contains two consecutive digits \(u,u+1\) in the ordinary linear ordering, since every other digit gives the maximum possible size without such a pair.
+
+For each modular midpoint \(x+z\equiv2y\bmod q\) in $A$ let \(c=(x+z-2y)/q\in\{-1,0,1\}\). Choose high digits
+\[
+ (X,Y,Z)=(h-c,h,h),\qquad h=u+1_{c>0}.
+\]
+These are in $A$ and \(X+Z-2Y=-c\). Thus the integers
+\((x+qX,y+qY,z+qZ)\) form an ordinary progression. With \(e(t)\) the unit vector of the label of $t$, the \emph{total} label discrepancy of its two positions is
+\[
+ v=e(x)+e(z)-2e(y)+c(e(u)-e(u+1)).
+\]
+In particular it equals \(f(x)+f(z)-2f(y)\) for the vector-valued function
+\[
+ f(t)=e(t)+(t/q)(e(u)-e(u+1)).
+\]
+The factor \(t/q\) is essential. A bound on the original low label discrepancy alone would ignore the high digit's cost.
+
+Put \(g(t)=2t\bmod q\) in least nonnegative representatives. It is injective because $q$ is odd. For \emph{every} vector $a$ of real coefficients on labels, order $A$ by \((a\cdot f(t),g(t))\). At the maximum $y$ there are \(|A|-1>(q-1)/2\) smaller elements. The set of smaller elements intersects its reflection in $y$ because both avoid $y$. Thus some modular triple has \(a\cdot v<0\) or \(a\cdot v=0\) and \(\Delta g<0\). Here the lexicographic ordering works for arbitrary real coefficients, including ties.
+
+Thus $a\cdot v\ge1_{\Delta g<0}$ for all triples is infeasible. As in the preceding proposition, a vertex gives $t\le r$ columns of rank $t-1$, including a negative tag. Expand each $(t-1)$-minor into terms from the two low-digit incidence columns and the correction column. Since every correction is a multiple of $e(u)-e(u+1)$, two corrections give zero. There are at most
+\[
+ 2^{t-1}+(t-1)2^{t-2}=(t+1)2^{t-2}
+\]
+remaining terms, each of absolute value at most one. The empty minor has value one. This gives at most $r(r+1)2^{r-2}$ blocks after clearing the kernel vector by minors. For two labels the single nonredundant discrepancy has magnitude at most three. A tagged zero works alone. Otherwise take a tagged nonzero and a discrepancy of opposite sign in the least positive integer ratio. The total is at most five.
+
+
+Place an undirected edge between endpoint labels for \emph{each digit position} of each selected block. The total zero discrepancy implies every degree is twice the middle count at that label. Orient along Euler circuits. We may swap the endpoints at the low position independently of the high position, because each swap preserves its endpoint sum and the low tag. The three histograms now agree and each uses at most \(2B\) of any label.
+
+Concatenate the blocks in base \(q^2\), placing a negative-tag block first at the least significant end. Fill the prescribed histogram by appending identical digits in all three words, possible by the definition of $A$ and nonemptiness of the layer. The result is an ordinary integer progression by the exact block equalities. Its lowest doubled digit has \(\Delta g<0\), regardless of all higher digits. In particular the progression is nonconstant. This contradicts safety.
+
+Consequently $|A|\le\lceil q/2\rceil$. The set of frequent labels has at most $2^r$ possible values. For each choice, at most $K$ positions use other labels. Choose those positions, allow arbitrary digits there, and bound the number of choices at every other position by $|A|$. This proves the asserted sum bound for the whole union. For $1\le K\le d$ the logarithm of its ratio to $\tau^d$ is at most
+\[
+ r\ln 2+\ln(K+1)+K\ln(2ed/K),
+\]
+by the binomial bound and monotonicity of $t\ln(2ed/t)$ on $[1,d]$. This is $o(d)$ when $r^3 2^r=o(d)$.
+
+
+For sharpness use the initial \(\lceil q/2\rceil\) digits and one label. An integer midpoint has ordinary digit midpoints at every position since the first discrepancy is a multiple of $q$ with absolute value at most \(q-1\), and one then strips off the lowest digit. Doubling incurs no carries. This construction has density exactly \(\tau^d\).
+
+The obstruction covers additive digit statistics fixed by the histogram. It applies to binary prefix labels when every allowed digit cell lies wholly within one half, so that each prefix label depends only on its leading digit. It does not automatically apply to a cell straddling a half, to a rule using a changing state, or to arbitrary subsets inside a histogram. It excludes a particular proof of affine lifting, and gives no upper bound on arbitrary progression-free sets. This concludes the proof of Theorem~\ref{thm:digits}.
+\section{Two intervals for lengths seven and eight}\label{sec:long}
+The induction on prefixes and the auxiliary numeral used below come from Donahue's construction for five terms \cite{Five}. The local inequality is different. At length seven it eliminates exactly two exceptional patterns. At length eight the projection is already affine.
+
+\subsection{A rule on the circle}
+
+Represent the circle by \([0,1)\). Put \(p(u)=\lfloor2u\rfloor\), \(g(u)=2u-p(u)\). We say a support passes the list test at length $k$ under the following condition. For any finite nonempty list of modular $k$-term progressions in the support, if the sum of their $p$ labels is constant across positions, each individual $g$ sequence must be affine over the reals. Arbitrary lists are allowed here. Nested digit prefixes are a special case.
+
+Take
+\[
+ T=[0,16/48)\ \cup\ [28/48,43/48).
+\]
+At length seven, every word has \(p_1+p_5-2p_3\ge0\) with indices starting at zero. If equality holds then $g$ is affine. Thus summing over the list proves the test. At length eight every word already gives affine $g$ without a label condition.
+
+Here is an exact finite proof. Write a progression as \(48u_i=x+ih-48v_i\) for \(0\le x,h<48,\ v_0=0\). Winding increments are zero or one. For proposed labels and windings set
+\(A_i=48v_i+(0,28)_{p_i}\), \(B_i=48v_i+(16,43)_{p_i}\).
+One must have \(A_i\le x+ih<B_i\). For fixed $h$, the intervals in $x$ intersect precisely when all lower endpoints are below all upper endpoints. Thus some $h$ exists precisely when
+\[
+ \max\left(0,\max_{i<j}\frac{A_j-B_i}{j-i}\right)
+ <
+ \min\left(48,\min_{i<j}\frac{B_j-A_i}{j-i}\right).
+\]
+Strictness concerns existence of a slope. The particular slope zero can be used if all strict pair inequalities allow it. The rational checker enumerates all \(2^{2k-1}\) choices and tests whether \(2v_i+p_i\) is affine, equivalently whether $g$ is. The survivors are listed here, with winding alternatives separated by commas.
+\begin{center}
+\small
+\begin{tabular}{clll}
+\toprule
+$k$ & labels & windings & $g$ affine\\
+\midrule
+7 & \texttt{0000000} & \texttt{0000000, 0123456} & yes \\
+7 & \texttt{1111111} & \texttt{0000000, 0123456} & yes \\
+7 & \texttt{0101010} & \texttt{0011223} & yes \\
+7 & \texttt{1010101} & \texttt{0112233} & yes \\
+7 & \texttt{0000111} & \texttt{0123345} & no, defect 1 \\
+7 & \texttt{1110000} & \texttt{0001111} & no, defect 1 \\
+8 & \texttt{00000000} & \texttt{00000000, 01234567} & yes \\
+8 & \texttt{11111111} & \texttt{00000000, 01234567} & yes \\
+8 & \texttt{01010101} & \texttt{00112233} & yes \\
+8 & \texttt{10101010} & \texttt{01122334} & yes \\
+\bottomrule
+\end{tabular}
+\end{center}
+For comparison, the support $[0,27/90)\cup[50/90,80/90)$ gives only six affine patterns at either length. The two new exceptions at seven are precisely what the weighted layer must remove.
+
+
+\subsection{Optimality within the two-interval class}
+
+Allow any one interval per half circle, and either endpoint convention within each half. Suppose the test holds and total length exceeds \(31/48\). Denote the larger width by $A$, the smaller by $C$, and the successive gaps around the circle by $b$,$d$ beginning after $A$. Then \(A\le1/2,\ C>7/48,\ b+d<17/48\).
+
+If either gap is smaller than \(C/3\), take a positive step $h$ just larger than that gap. Place the gap symmetrically between points four and five of an eight-term progression, counting from one. On each side the four points fit strictly inside their arc since \(3h+(h-\mathrm{gap})/2<C\). The word is four identical labels followed by four opposite labels. The doubled representatives are nonlinear, since adjacent differences within a half equal \(2h\) and the transition subtracts one from that difference, including at a wrap. For eight terms take this word and its reversal. For seven take the first seven and last seven and both reversals. At each position the total label is constant in either list. This violates the test, so both gaps are at least \(C/3\), and each is less than \(17/48-7/144<1/3\).
+
+Measure positions from the beginning of \(A\), leaving the original half labels and $g$ unchanged. If \(A>1/3\), choose
+\[
+ x\in(0,A-1/3)\cap(A+b-2/3,1/3-d).
+\]
+The intersection is nonempty by the gap bounds and \(C>0\). The grid with spacing \(1/3\) starting at $x$ has two points in $A$ and one in $C$. Take the $k$-term progressions starting at each of its three points with this same step. Their label sum is constant. Doubling gives a nonconstant periodic sequence, impossible for real affine values containing a repeat. Thus \(A\le1/3\).
+
+Now \(C>5/16\), so both gaps are less than \(17/48-5/48=1/4\). Choose
+\[
+ x\in(0,A-1/4)\cap(A+b-1/2,1/4-d).
+\]
+This is possible since both widths exceed \(1/4\) and both gaps are smaller than \(1/4\). The quarter grid has two points in each arc. The four starting points give the same contradiction since doubling has period two. This proves the claimed maximum. It leaves open supports with several components per half, different transformations, or arguments exploiting compatibility between prefixes.
+
+\subsection{Passage to integers}
+
+In this section put \(L=\log_2 N\) and \(a=\log_2(48/31)\). Choose an odd base $q$ and \(q^d\le N\). Use all digits $e$ whose full cell \([e/q,(e+1)/q)\) lies in $T$. There are at least \(31q/48-3\) such digits by rounding the endpoints. Let $X$ consist of the nonnegative integers formed with $d$ such digits, including leading zeros. At each \(1\le j\le d\) the normalized prefix
+\(P_j(x)=(x\bmod q^j)/q^j\) belongs to $T$, and its label depends only on its leading digit. Write \(W(x)=\sum_j p(P_j(x))\).
+
+For a progression in $X$, each prefix is a modular progression. At length seven restrict to a fixed $W$, so the list test applies. At length eight omit $W$. In either case \(R_j(x)=q^jg(P_j(x))=2x\bmod q^j\) is real affine along the progression. With \(R_0=0\), the coordinates of \(V(x)=((R_j-R_{j-1})/q^{j-1})_{j=1}^d\) are the base $q$ digits of \(2x\bmod q^d\), hence affine. Oddness makes $V$ injective on $X$. This step deals with carries before extracting individual digits.
+
+For a vector $z$ let \(E(z)=\sum z_i^2\). Use auxiliary $t$-tuples $u$ of integers with \(0\le u_i<m/4\), and \(Y(u)=\sum_{i=0}^{t-1}u_i m^i\), where $m$ is an integer at least two. Partition pairs \((x,u)\) by
+\[
+ W(x)\ \text{(only for seven)},\qquad E(u),\qquad E(V(x))-Y(u)+m^t .
+\]
+Within a cell $x$ determines $u$ by injectivity of $Y$. If the $x$ values form a progression, $V$ is affine so $Y$ along it is quadratic. Each third difference of the lowest digits of $Y$ is zero modulo $m$ and strictly smaller than $m$ in absolute value because the positive and negative coefficient sums have magnitude four. Stripping digits repeatedly proves each coordinate of $u$ is quadratic. For quadratic sequences $z$ one has \(\Delta^4(z^2)=6(\Delta^2 z)^2\). Constant energy forces every second difference of $u$ to vanish. For affine $z$ use \(\Delta^2(z^2)=2(\Delta z)^2\) to force $u$ constant. Then \(E(V)\) is constant, hence $V$ and $x$ are constant. Translating by one gives an admissible subset of \([1,N]\).
+
+\subsection{Counting and optimization}
+
+Choose $x$ and $u$ independently and uniformly. The label sum $W$ has variance at most \(d/4\) by independence of digits. The energy of $u$ has variance at most \(tm^4\). By Chebyshev, restricting each used statistic to within twice the respective standard deviation bound retains at least \(9/16\) of pairs by independence. This uses \(O(\sqrt d)\) labels for seven, one for eight, and \(O(\sqrt t\,m^2)\) energies. The last entry has at most \(dq^2+m^t+1\) values. With \(\delta=1\) for seven and 0 for eight, pigeonholing gives
+\[
+ r_k(N)\gg
+ \frac{(31q/48-3)^d(m/4)^t}{d^{\delta/2}\sqrt t\,m^2(dq^2+m^t+1)}
+\]
+for large $q$.
+
+Take $d$ nearest \(2a^{-2/3}L^{1/3}\), $q$ the largest odd integer at most \(N^{1/d}\), \(H=\log_2(dq^2)\), $t$ nearest \(\sqrt H\), and \(m=\lfloor2^{H/t}\rfloor\). Then \(q^d/N\to1,\ d/q\to0,\ m^t/(dq^2)\to1\) by the exponential sizes of both bases relative to their digit counts. The binary exponential cost is
+\[
+ ad+2t+2\log_2m\le ad+4\sqrt H+O(1)
+ =6a^{1/3}L^{1/3}+O(1),
+\]
+since \(H=2L/d+O(\log L)\), and rounding $d$ changes the displayed cost by at most a constant. Both $d$ and $t$ have order \(L^{1/3}\), giving the stated powers of $L$.  In particular $5.14565564<6a^{1/3}<5.14565565$. This proves Theorem~\ref{thm:long}.
+
+\section{Adjacent lengths and changes of scale}\label{sec:adjacent}
+
+\subsection{One index for both conclusions}
+We combine the interval and gluing arguments of \cite{Windows,Gaps} with Theorem~\ref{thm:upper}. Write $G_k=D_k$ and return to natural logarithms. For the index in Theorem~\ref{thm:gap}, we shall also show that, throughout the indicated intervals, every maximum $(j+1)$-free set contains at least
+\[
+ \frac{(j-1)^{j-1}}{j^j} e^{(j-1)c\Phi(n)}r_{j+1}(n)
+\]
+distinct increasing $j$-term progressions, with $c=c_0$.
+
+
+Indeed \(G_3\gg\Phi\), whereas \(G_{33}=O((\ln n)^{1/6})=o(\Phi)\), by Corollary 1 of \cite{OB}, since \(2^5<33\le2^6\). Choose the smallest index \(j+1\ge4\) with \(\liminf G_{j+1}/\Phi=0\). Then \(G_j\ge 2c\Phi\) eventually for some fixed \(c>0\). For the given $H$ choose arbitrarily large $Y$ with \(G_{j+1}(Y)+\ln2\le cH^{-1/5}\Phi(Y)\). Partitioning a set on $Y$ into blocks of length at most $n$ gives \(r_{j+1}(Y)\le\lceil Y/n\rceil r_{j+1}(n)\), so \(G_{j+1}(n)\le G_{j+1}(Y)+\ln2\). In the stated interval \(\Phi(n)\ge H^{-1/5}\Phi(Y)\), which proves the interval estimate.
+
+Put \(s=r_{j+1}(n), b=r_j(n)\). Independently keep each point of a maximum \((j+1)\)-free set with probability \(p=jb/((j-1)s)\le1\) for large $Y$. Remove one point of each surviving progression of length $j$, skipping those already destroyed. If the original count is $T$, expectation gives \(b\ge ps-p^jT\). Rearranging proves the progression count.
+
+For \(N\ge2Y-1\) take an optimal $j$-free prefix of length \(N-2Y+1\), leave \(Y-1\) sites empty and append an optimal \((j+1)\)-free suffix of length $Y$. A crossing progression would have step at least $Y$, hence only one suffix term and $j$ prefix terms. This is impossible. Subadditivity of \(r_j\), with \(r_j(0)=0\), now gives
+\[
+ r_{j+1}(N)-r_j(N)\ge r_{j+1}(Y)-2r_j(Y).
+\]
+The right side is arbitrarily large along the good $Y$ since \(r_{j+1}(Y)\ge Y\exp(-c\Phi(Y))\) there. Choosing one $Y$ for each desired lower threshold proves the limit.
+This proves Theorem~\ref{thm:gap}. We have not identified the index $j$.
+
+\subsection{How fast can the exponent vary?}
+Put $\theta(n)=\ln D_k(n)/\ln\ln n$ when defined. For $2\le m<n$, $x=\ln m$ and $y=\ln n$, we have
+\[
+ D_k(m)\le D_k(n)+\ln2,\qquad
+ D_k(n)\le (y/x+1)(D_k(m)+\ln2)+\ln2 .
+\]
+For the first bound partition the longer interval. For the second use $j=\lceil y/x\rceil$ copies of an optimal set in $[0,m)$ as digits with radix $2m$. All second differences at the lowest digit have absolute value less than $2m$, so the digit projection of a progression is affine. Strip digits to prove freeness. The product fits in length $2^{j-1}m^j\ge n$ and partitioning gives the estimate.
+
+Suppose that $m,n$ tend to infinity along a sequence with $\theta(m)\to a$, $\theta(n)\to b$, where $0<a,b<1$. Taking logarithms yields
+\[
+ \liminf\frac{\ln y}{\ln x}\ \ge\
+ \max\left\{\frac ab,\frac{1-a}{1-b}\right\}.
+\]
+For instance an excursion from exponent $1/5$ to $1/2$ and back requires an asymptotic factor of at least four in $\ln\ln n$. These inequalities alone do not imply convergence. For $0<a<b<1$ let $h=(1-a)/(1-b)$, $g=hb/a$, $t_1\ge10$, $t_{j+1}=t_j^g$. Consider
+\[
+ H(s)=\frac1{40}\min\left(s,\inf_j(t_j^a+s t_j^{a-1})\right),
+ \qquad R(n)=\left\lceil n e^{-H(\ln n)}\right\rceil .
+\]
+The function $H$ is increasing and concave, with $H(0)=0$ and slopes at most $1/40$. The unrounded deficit therefore satisfies both comparisons, even without the additive errors and with the multiplier $y/x$. Rounding changes it by at most $n^{-39/40}$, so the displayed comparisons hold for sufficiently large $m$. On $[t_j,t_{j+1}]$, $40H(s)$ lies between $\min(s t_j^{a-1},t_{j+1}^a)$ and twice this minimum, by splitting the infimum at $j$. The branches cross at $t_j^h$ with value $(t_j^h)^b$. Thus the model attains exponents $a,b$ along the corresponding sequences. It is a model for the comparisons alone.
+
+\subsection{Cuts of maximum sets}
+For $r=r_k$ and $r(0)=0$ let
+\[
+ L_j=\max_{2^j\le x+y\le2^{j+1}}
+ \left(\frac{r(x)+r(y)}{r(x+y)}-1\right)
+ \qquad (x,y\text{ nonnegative integers}).
+\]
+By the three-part splitting theorem of Donahue \cite{Splits},
+$\sum_{j=0}^{H-1} L_j\le 9/5+7D_k(2^H)$. Since $r_k\ge r_3$, Theorem~\ref{thm:lower} bounds this by
+\[
+ 9/5+7\sqrt{8 A_* H\ln 2}+O(H^{1/4}).
+\]
+Thus for $0<\gamma<1/2$, at most $O(H^{1/2+\gamma})$ of these shells have $L_j>H^{-\gamma}$. On any other shell, for every cut of a maximum set the sum of the deficits of the two pieces from the two individual optima is at most $H^{-\gamma}r(x+y)$. For a set short of the optimum by $b$ one adds $b$ to this bound. This deduction uses the cited splitting theorem as a separate input.
+\section{Four terms and boxes with antipodal centers}\label{sec:boxes}
+
+A four-term progression admits a different convexity test. For a real function $F$ define
+\[
+ \mathcal D F(x,h)=F(x)+F(x+3h)-F(x+h)-F(x+2h).
+\]
+We study open boxes in $\T^d$ with centers $x/2$, $x\in\{0,1\}^d$, and radii $0<R_{x,i}\le1/4$ on occupied labels. Assume there is a function $F$ on their union $T$ with $\mathcal D F>0$ whenever the progression lies in $T$ and $2h\ne0$. These are restrictions on a geometric model. The value of $r_4$ itself is subject to no such assumption.
+
+\subsection{A sharp product estimate}
+\begin{proposition}
+If all $2^d$ labels are occupied, then $\mu(T)\le(5/9)^d$. Equality is attainable.
+\end{proposition}
+
+\begin{proof}
+On an axis along which a label has an occupied neighbor, its radius cannot exceed $1/6$. Otherwise the points at offsets $1/6,1/2,5/6$ from its center on this axis lie in the union. On the cyclic progression of period three the three defects sum to zero.
+
+For any two distinct occupied labels $x,y$, let $D$ be the coordinates where they differ. For at least one $i\in D$,
+\[
+ R_{x,i}\le 1/9,\qquad\text{or}\qquad
+ R_{y,i}\le 1/9,\qquad\text{or}\qquad
+ R_{x,i}+R_{y,i}\le5/18 .
+\]
+Indeed, if all three inequalities fail on every such axis, put $r=R_{x,i},s=R_{y,i}$ and choose an offset
+\[
+ t_i\in(1/9-r,r-1/9)\cap(1/6-s,s-1/18).
+\]
+The strict assumptions make the intersection nonempty. Relative to the first center, the translates $t_i+j/9$ are in the first interval for $j=-1,0,1$ and the second for $j=3,4,5$. Use the common center elsewhere. The three progressions of indices modulo nine
+\[
+ (4,0,5,1),\qquad (8,1,3,5),\qquad (0,4,8,3)
+\]
+have nonzero doubled steps, yet their defects sum to zero.
+
+With full occupancy the cap $1/6$ makes the last alternative valid on a witnessing coordinate in all cases. Choose one such coordinate for each pair. Raise radii below $1/9$ to $1/9$, preserving all chosen sum inequalities. Write the new radii as $1/9+t_{x,i}/18$, where $0\le t_{x,i}\le1$. Independently for each $i$ draw $U_i$ uniform on $[0,1]$. Round to $1/6$ if $x_i=0$ and $U_i<t_{x,i}$, or if $x_i=1$ and $U_i>1-t_{x,i}$. Otherwise round to $1/9$. The expected volume is unchanged by rounding, and no pair is simultaneously high on its witnessing coordinate.
+
+If $H_x$ denotes the set of high coordinates, at most one vertex of each face with varying coordinates $S$ has $S\subseteq H_x$. Hence the rounded volume is at most
+\[
+ 2^d\sum_{S\subseteq[d]}(1/9)^{d-|S|}(1/18)^{|S|}2^{d-|S|}
+ =(5/9)^d .
+\]
+Taking expectations proves the upper bound.
+
+For equality take the Cartesian power of the union of the arcs $(-1/6,1/6)$ and $1/2+(-1/9,1/9)$. Write a point as $\ell/2+u$ modulo one with $\ell\in\{0,1\}$ and $u$ in the indicated centered interval. The single-coordinate function $f=u^2+\ell$ satisfies
+\[
+ \mathcal D f(x,h)\ge\|2h\|_{\T}^2 .
+\]
+To check this, let $D_j=u_j-2u_{j+1}+u_{j+2}$ for $j=0,1$. They are half-integers of magnitude less than $2/3$. If $D_0=0$ then $|2u_2-u_1|=|(3u_2-u_0)/2|<1/3$, giving $|D_1|<1/2$. Reversal gives the converse. When both vanish the labels two positions apart agree, and the quadratic contribution is $4v^2$ for real offset step $v$, with $2v=2h\bmod1$. Otherwise each triple has opposite endpoint labels. Its middle cannot be in the narrower arc, since then $|D_j|<1/6+3/9=1/2$. Thus the word is $1001$ and the defect is at least $2-2/36$. Sum the coordinate functions.
+\end{proof}
+
+This also gives
+\[
+ r_4(N)\gg N(\ln N)^{1/4}\exp\!\big(-\sqrt{8\ln(9/5)\ln N}\big).
+\]
+Indeed the summed potential has variance $O(d)$ under normalized product measure. Retain a fixed fraction in an interval of length $O(\sqrt d)$ and divide it into bands of width $w=dN^{-2/d}/(64\pi\exp(1))$. Some band has mass $\gg(5/9)^d w/\sqrt d$ when $d$ is nearest $\sqrt{2\ln N/\ln(9/5)}$. As in Section 10, a Haar slope avoids the balls of squared radius $2w$ for every doubled step $2j$ with $1\le j<N$. Translation averaging gives the assertion. Theorem~\ref{thm:lower} and $r_4\ge r_3$ give a better leading coefficient. The interest here is the sharp geometric statement.
+
+\subsection{Six occupied labels in dimension three}
+Encode labels by the integers $0,\ldots,7$ with bit zero least significant. If the missing labels are at Hamming distance two or three, take them to be $\{0,3\}$ or $\{0,7\}$ respectively. We denote these two cases by D2 and D3.
+
+\begin{proposition}[Computer-assisted bounds]
+Under the strict defect hypothesis,
+\[
+ \mu(T)\le236/1215\quad\text{in D2},\qquad
+ \mu(T)\le757/3645\quad\text{in D3}.
+\]
+\end{proposition}
+
+\begin{proof}
+We give the finite reduction so that only a small rational computation is required. In a planar slice through the centers, translate and permute coordinates to write the three occupied centers as $0=(0,0)$, $1=(1/2,0)$ and $2=(0,1/2)$. Put $X_i,Y_i$ equal to 180 times their respective radii. The initial polytopes are given by nonnegativity and
+\[
+ X\le(30,30,45),\quad X_0+X_1\le50,\qquad
+ Y\le(30,45,30),\quad Y_0+Y_2\le50 .
+\]
+These follow from the occupied-neighbor argument and the nine-point test. The following patterns cannot occur. The entries in the last column are labels required at the listed indices of $z+ih/q$.
+\begin{center}\small
+\begin{tabular}{cccc}
+\toprule
+$q$ & $h$ & indices & labels\\
+\midrule
+5 & $(1,1)$ & $0,1,2,3$ & $1122$\\
+9 & $(1,1)$ & $-1,0,1,3,4,5$ & $111222$\\
+5 & $(1,2)$ & $0,1,2,3$ & $1202$\\
+3 & $(1,1)$ & $0,1,2$ & $012$\\
+5 & $(1,2)$ & $0,1,2,3$ & $0211$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $q=3,9$ use the cancellations above. For $q=5$ use $(0,1,2,3)$ and $(1,3,0,2)$. On each axis translate the prescribed center back by $ih/q$, lifting it within distance $1/2$ of the first such center. Feasibility requires an intersection of open intervals on that axis. Since all radii are at most $1/4$, these are the only possible lifts. Nonoccurrence thus requires some pair of centers on one axis to have separation at least the sum of their radii. This gives a finite disjunction of closed linear inequalities.
+
+Let $H(a,b,c)$ be the maximum of $(aX_0Y_0+bX_1Y_1+cX_2Y_2)/8100$ under these five disjunctions and initial constraints. Extra restrictions will be indicated explicitly. On each branch fix one inequality of an unsatisfied disjunction and maximize on the product of the two resulting polytopes. A bilinear objective attains a maximum at a pair of vertices, by optimizing in one factor at a time. Enumerate triples of independent tight inequalities over the rationals and retain feasible vertices. If a maximizing pair violates a disjunction, branch on all its alternatives. Otherwise it certifies the optimum of the branch. This terminates because each selected disjunction is then satisfied throughout that child.
+
+Slice perpendicular to a chosen axis. Its weights are $u=36R$ on this axis, so the total volume is bounded by the sum of the two planar optima divided by 18. Adjacent labels on this axis have weights at most 6 and sum at most 10. Each feasible pair is dominated by a convex combination of $(4,6)$ and $(6,4)$. We may test just these endpoints by convexity and monotonicity of the support function.
+
+In D2, choose a witnessing axis for $(1,2)$, say bit zero by symmetry. The slices are $(6,2,4)$ and $(5,1,7)$, in corner and leaf order. If both witness weights are at most 6, their sum is at most 10. Otherwise exchange the labels by bitwise translation by 3 if needed, so label 2 has weight above 6 and label 1 has weight at most 4. Label 2 then has radius at most $1/6$ on bit one, since otherwise the diagonal with offsets $\pm1/6$ on both differing axes and center 1 gives a period-three contradiction. In the first slice this is the additional constraint $Y_1\le30$.
+
+In D3 each label has one axis lacking an adjacent partner. If some such radius is at most $34/180$, slice perpendicular to that axis. This label is the corner of its slice, of weight at most $34/5$. Otherwise both planar slices satisfy $X_2,Y_1\ge34$ on the unpaired axes. Importantly, we have made no assumption that an antipodal pair admits a nine-point witness on its own unpaired axis.
+
+The exact maxima below use $u,w\in\{4,6\}$ independently, with the indicated modifications only on the marked factors. A superscript $+$ imposes $Y_1\le30$ and a superscript $-$ imposes $X_2,Y_1\ge34$.
+\begin{center}\small
+\begin{tabular}{llr}
+\toprule
+Case & expression before division by 18 & maximum after division\\
+\midrule
+D2 & $H(u,6,w)+H(10-w,4,10-u)$ & $217/1215$\\
+D2 & $H^+(u,9,w)+H(10-w,4,10-u)$ & $236/1215$\\
+D3 & $H(34/5,u,w)+H(9,10-u,10-w)$ & $3784/18225$\\
+D3 & $H^-(9,u,w)+H^-(9,10-u,10-w)$ & $757/3645$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the first row the alternative assignment $(4,6)$ to the witness pair interchanges the two slices by bitwise translation by 3. The supplied \file{box_replay.py} performs this enumeration. Taking the larger entry in each case proves the proposition.
+\end{proof}
+
+The target $(5/9)^3=125/729$ remains below both estimates. The adjacent missing pair has a separate certificate, discussed below. The three distances must be distinguished because a symmetry of the cube preserves the relation between an antipodal pair and its unpaired axis.
+\section{What remains open}
+The results give
+\[
+ \frac15\ \le\ \liminf_{N\to\infty}\frac{\ln D_3(N)}{\ln\ln N}
+ \ \le\ \limsup_{N\to\infty}\frac{\ln D_3(N)}{\ln\ln N}\ \le\ \frac12 .
+\]
+The existence of a limit is a separate issue. In the upper argument a natural quantity to control is the sum of the actual costs $h^2/p$ over the successive restrictions. A saving of a fixed power over $M^4$, with the same preparation and radius estimates, would improve the exponent. Section 8 explains a difficulty with obtaining this from a change of moment orders alone.
+
+On the construction side, Theorem~\ref{thm:digits} restricts any rule retaining entire classes with prescribed label counts. The recursion in Theorem~\ref{thm:lower} carries a state, and the proof of Theorem~\ref{thm:digits} gives no bound for its growth. For the longer lengths the adjacent index is existential and the two-interval optimality concerns one affine lifting criterion. None of these statements determines $D_k$ to additive error $o(1)$.
+
+\appendix
+\section{Related estimates and computational evidence}
+\label{sec:checks}
+\subsection{Other constructions}
+We give the earlier estimates separately because combining coefficients from distinct constructions would give an unjustified bound. In the table the entries refer to an estimate $D_3(N)\le C\sqrt L+(B+o(1))L^{1/4}$, with $C=\sqrt{-8\ln\rho}$ at each indicated rate. An upper bound on $B$ is displayed. The supporting derivations for the first two rows are in the supplementary notes. They are independent of the proof of Theorem~\ref{thm:lower}.
+\begin{center}\small
+\begin{tabular}{lrr}
+\toprule
+Construction & rate used or lower estimate & $B$\\
+\midrule
+One-state affine recursion & $.580042914029400614526782$ & $.994$\\
+Untrimmed convex displacement, working estimate & $.58028953$ & $3.80$\\
+Modified two-state displacement, original terminal & $.58050965928$ & $13.57$\\
+Wider terminal interval & $.58050965928$ & $6.302$\\
+Wider terminal interval with larger trim & $.58050965928$ & $6.135$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The one-state comparison concerns the operators
+\[
+ K_s f(x)=\int_{-x/4}^{x/2} f(\min(1,2/3+st))\,dt,\quad
+ 0\le x\le1,\quad -4/3\le s\le8/3.
+\]
+The switching estimate in the supplement bounds the norm on $1$ of a product for a predetermined sequence $(s_i)_{i=1}^n$ by
+$C_0\rho^n\exp(-.001\sum_i(\max(0,s_i)-c)^2)$, where $|c-1.590885030788|<10^{-11}$ and the stationary rate lies between the first entry of the table and $.580042914029400616$. The construction using a perspective of a convex function is treated in the accompanying one-state notes. In the untrimmed model a different displacement is chosen for convexity. Its numerical tests do not imply a universal necessity theorem for concave displacements.
+
+For the original fixed two-state operator the enclosure of \cite{Don} uses lower and upper rates $.58050965794$ and $.58050965873$. Our calculation for that input also admits $.5805096579441$ after a trim of $10^{-15}$. A separate coarser enclosure uses $8192\cdot128$ cells and gives $.5804199$ after trimming. The rate in Theorem~\ref{thm:lower} exceeds the stated upper endpoint for the original operator because the operator has changed.
+
+\subsection{Scope of the checks}
+The principal numerical inputs are exact integers or rational bounds. Logarithms in the coefficient checks are enclosed by
+\[
+ \ln x=2\sum_{j=0}^{m-1}\frac{z^{2j+1}}{2j+1}+R_m,\quad
+ 0\le R_m\le \frac{2z^{2m+1}}{(2m+1)(1-z^2)},\qquad z=(x-1)/(x+1)
+\]
+for $x\ge1$. The checks use the upper endpoint for a positive cost and the lower endpoint for a subtracted cost or a positive denominator.
+
+\begin{itemize}
+\item \file{cycle5_fifth_check.py} checks the scalar inequalities, 3,030 inverse-moment examples and 22,437 translated Gram estimates. In 1,056 of the former some pair had zero correlation. In 16,848 of the latter the translated mean differed from the unshifted mean. The negative controls test a stronger regularity constant and a kernel lacking the Gram property.
+\item \file{Cycle5Tensor.lean} proves the finite tensor representation, the weighted moment identity and two Cauchy--Schwarz inequalities, including the difference version under Gram identities. The recorded Lean 4.36.0 run lists only standard axioms. No formalization of the analytic iteration, the asymptotic theorems or the full geometric transfer is asserted.
+\item The original comparison uses 4,227,201 nodes and 514 bands. The new displacement check uses 2,048 cells. In \file{cycle5_retrim.py} the smallest verified lower residual exceeds $1.5\cdot10^{-14}$. The required witness, hashes and commands are specified in the supplement.
+\item The independent-coordinate and integer layer tests each examine 14,168 two-label and 13,068 three-label examples. The latter checks integer equality and the least doubled digit. The shorter determinant bound follows from the proof, independently of the search limit.
+\item The interval elimination in Section~\ref{sec:long} examines 8,192 and 32,768 label--winding pairs. The additional tests at base 49 examine 2,592 seven-term progressions in the selected layers and 3,136 eight-term progressions on two digits. The transfer to all sufficiently large $N$ is analytic.
+\item In the adjacent missing-pair case in dimension three, the supplementary certificate bounds volume by $125/729$. Its verification proceeds in order of increasing total radius cap. Each node has a planar upper bound, a separate vertex bound, or a covering disjunction with verified children of smaller total cap. The certificate has 25,220 states. The D2 and D3 proof in Section~\ref{sec:boxes} uses a different, smaller enumeration. The separate search logs for partial subtrees do not certify closure of the full D2 or D3 cases.
+\end{itemize}
+
+\clearpage
+\section{Attribution and provenance}
+\label{sec:credit}
+The three repositories maintained by Alexander Stephen Donahue under the GitHub name \texttt{0thernes} have different roles. The links below identify the revisions consulted. Overlapping statements in the repositories are counted once.
+
+\paragraph{State of the Frontier \cite{State}.}
+We used \href{https://github.com/0thernes/erdos-142-state-of-the-frontier/blob/097e3a6b6105de1cc937644c0be2fc26089846d2/CLAIMS.md}{\file{CLAIMS.md}} and \href{https://github.com/0thernes/erdos-142-state-of-the-frontier/blob/097e3a6b6105de1cc937644c0be2fc26089846d2/Literature.md}{\file{Literature.md}} to cross-check scope, logarithm conventions and the distinction between finite certificates and interval asymptotics. The conditional entries are not premises of our results.
+
+\paragraph{Frontier Dossier \cite{Don,Five,Windows,Gaps,Splits}.}
+The underlying angular recursion is credited to Deldor14 \cite{Deldor}. Danil Pokulevskii \cite{Pok} supplied the displacement and numerical witness. Donahue's \dossier{tower_envelope/Envelope.tex}{two-sided comparison} and the associated \dossier{tower_envelope/generate.py}{generator}, \dossier{tower_envelope/independent_dual.py}{independent arithmetic replay}, \dossier{tower_envelope/check.py}{checking routines} and \dossier{tower_envelope/Certificate.lean}{Lean certificate} supply the original nodal input and interpolation bounds in Section 9. The clipping, transport of the gain, terminal interval, choice of root and weighted transfer are the subsequent modifications studied here.
+
+The \dossier{scale_stability/FiveTerms.tex}{five-term construction} supplies the prefix argument, constant weight, auxiliary numeral and quadratic elimination in Section~\ref{sec:long}. The support, seven-term contrast, eight-term simplification, optimality proof and counting estimates are developed here. The \dossier{adjacent_windows/README.md}{adjacent windows} and \dossier{adjacent_persistence/Gaps.tex}{persistence} arguments supply the interval comparison and gluing mechanism in Theorem~\ref{thm:gap}. We use a common index and the length 33 comparison. The sum estimate for splits is from \dossier{three_part_splits/Splits.tex}{the three-part argument}. The discussion in \dossier{p9/P9.tex}{P9} motivated attention to differences of shifts.
+
+\paragraph{Ten Frontiers \cite{Ten}.}
+We consulted the challenge declarations and checked two companion modules, \href{https://github.com/0thernes/erdos-142-ten-frontiers/blob/30528345af76f4597fff1fab317832fef6ad5cdd/TenFrontiers/ElsholtzRothTower.lean}{\file{ElsholtzRothTower.lean}} and \href{https://github.com/0thernes/erdos-142-ten-frontiers/blob/30528345af76f4597fff1fab317832fef6ad5cdd/TenFrontiers/FourierFreeDensityIncrement.lean}{\file{FourierFreeDensityIncrement.lean}}. The first supplied a finite counting comparison (10,522 of 64,000 points), the second a check on the use of a variance surplus for a density increment. These comparisons are independent of the proof of Theorem~\ref{thm:upper}. They supply neither the translated moment estimate nor a Lean proof of the theorems of this paper.
+
+\paragraph{Other methods.}
+We use classical Fourier analysis, regular Bohr sets and large-spectrum arguments as in \cite{Sanders,BS}, sampling in the tradition of \cite{CS}, and iterated sifting as in \cite{KM,BS,R}. The geometric transfer is in the tradition of the torus and sphere constructions in \cite{GW,EHPS}. The bounds on the vertical sections use \cite{Tao,CD}. The label arguments also use Farkas' lemma, the incidence-matrix determinant bound proved above, and Euler circuits. We make no claim that the separate ingredients originate here.
+
+\clearpage
+\markboth{References}{}
+\phantomsection\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{problem} T. F. Bloom (ed.), \href{https://www.erdosproblems.com/142}{Erd\H{o}s Problem \#142}, Erd\H{o}s Problems database.
+\bibitem{formal} Google DeepMind and contributors, \href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/142.lean}{Formal Conjectures, Erd\H{o}s Problem 142}. Formal problem statement.
+\bibitem{BS} T. F. Bloom and O. Sisask, \emph{The Kelley--Meka bounds for sets free of three-term arithmetic progressions}, \arxiv{2302.07211}.
+\bibitem{CS} E. Croot and O. Sisask, \emph{A probabilistic technique for finding almost-periods of convolutions}, \arxiv{1003.2978}.
+\bibitem{EHPS} C. Elsholtz, Z. Hunter, L. Proske and L. Sauermann, \emph{Improving Behrend's construction: Sets without arithmetic progressions in integers and over finite fields}, \arxiv{2406.12290}.
+\bibitem{GW} B. Green and J. Wolf, \emph{A note on Elkin's improvement of Behrend's construction}, \arxiv{0810.0732}.
+\bibitem{KM} Z. Kelley and R. Meka, \emph{Strong bounds for 3-progressions}, \arxiv{2302.05537}.
+\bibitem{OB} K. O'Bryant, \emph{Sets of integers that do not contain long arithmetic progressions}, \arxiv{0811.3057}, Corollary 1.
+\bibitem{R} R. Raghavan, \emph{Improved bounds for 3-progressions}, \arxiv{2603.27045v3}, Theorem 1.4.
+\bibitem{Sanders} T. Sanders, \emph{On Roth's theorem on progressions}, \arxiv{1011.0104}.
+\bibitem{Tao} T. Tao, \emph{An inverse theorem for an inequality of Kneser}, \arxiv{1711.04337}, Theorem 1.1.
+\bibitem{CD} J. P. Wheeler, \emph{The Cauchy--Davenport theorem for finite groups}, \arxiv{1202.1816}. We use only the classical prime cyclic case.
+\bibitem{Deldor} Deldor14, \href{https://github.com/Deldor14/open-math-agents/tree/901dc30a656092214809e79071587d9303dc5f4b/research/erdos142-geometry-dossiers/two-state-window}{Two-state window}, \file{open-math-agents}, revision \file{901dc30a}.
+\bibitem{Pok} D. Pokulevskii (555tery), \href{https://github.com/555tery/quandle-orbit-series/tree/091d255a21a654eb91e83e3b72af43c7ea3cafca/behrend-constant-2505367}{Behrend constant, proof and certificate}, \file{quandle-orbit-series}, revision \file{091d255a}.
+\bibitem{State} A. S. Donahue (0thernes), \href{https://github.com/0thernes/erdos-142-state-of-the-frontier/tree/097e3a6b6105de1cc937644c0be2fc26089846d2}{Erd\H{o}s 142: State of the Frontier}, revision \file{097e3a6b}.
+\bibitem{Don} A. S. Donahue, \href{https://github.com/0thernes/erdos-142-frontier-dossier/tree/9a79fe57fe9f820a6bf9f22bde6a8094e817b2ce}{Erd\H{o}s 142: Frontier Dossier}, revision \file{9a79fe57}. See \dossier{tower_envelope/Envelope.tex}{the two-sided tower certificate}. Entries \cite{Five,Windows,Gaps,Splits} use this same revision.
+\bibitem{Five} A. S. Donahue, \dossier{scale_stability/FiveTerms.tex}{A constant-weight construction for five-term progression-free sets}, Frontier Dossier.
+\bibitem{Windows} A. S. Donahue, \dossier{adjacent_windows/README.md}{Adjacent ratios on intervals of lengths}, Frontier Dossier.
+\bibitem{Gaps} A. S. Donahue, \dossier{adjacent_persistence/Gaps.tex}{Persistent additive gaps between adjacent progression lengths}, Frontier Dossier.
+\bibitem{Splits} A. S. Donahue, \dossier{three_part_splits/Splits.tex}{Three-part bounds for interval splits}, Frontier Dossier.
+\bibitem{Ten} A. S. Donahue (0thernes), \href{https://github.com/0thernes/erdos-142-ten-frontiers/tree/30528345af76f4597fff1fab317832fef6ad5cdd}{Erd\H{o}s 142: Ten Frontiers}, revision \file{30528345}.
+\end{thebibliography}
+\end{document}

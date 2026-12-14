@@ -1,0 +1,686 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+
+\setlength{\parskip}{4pt plus 1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rad}{\operatorname{rad}}
+
+\title{\bfseries A Fifth-Root Upper Bound for Sets Free of\\ Three-Term Arithmetic Progressions}
+\author{Research Manuscript $\cdot$ Erd\H{o}s Problem \#142}
+\date{14 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For an integer $N \ge 1$, let $r_3(N)$ denote the maximum cardinality of a subset of $\{1,\dots,N\}$ containing no nonconstant three-term arithmetic progression. We prove that there exists an absolute constant $c > 0$ such that for all sufficiently large $N$,
+\[
+ r_3(N) \le N \exp\!\left(-c \left(\frac{\ln N}{(\ln \ln N)^2}\right)^{1/5}\right).
+\]
+More generally, in any finite abelian group $G$ of odd order $n$, any nonempty subset $A \subseteq G$ of density $\alpha_0 = |A|/n$ with only constant three-term arithmetic progressions satisfies $\ln n \ll M^5 \ln^2(2M)$, where $M = \max(2, \ln(2/\alpha_0))$.
+
+This improves the exponent from $1/6$ in the recent density-increment bound of Raghavan to $1/5$ (up to a $(\ln\ln N)^{2/5}$ factor). Our proof keeps both detector endpoints inside a single regular Bohr parent and bypasses the single-shift assertion in Theorem~4.9 of Raghavan via a padded autocorrelation boost. Along a decreasing harmonic schedule of moment orders, a tilted selection argument controls both a positive moment and an inverse moment of the normalized autocorrelation $F$ on the same survivor square $E^2$, forcing two-sided $L^p$ flatness around the selected moment norm $\sigma$. Crucially, viewing $F(x-y) = \langle v_x, v_y\rangle$ as a real Hilbert-space Gram kernel and applying tensor Cauchy--Schwarz yields $L^p$ concentration of $F(x-y+w)$ around \emph{every individual translated mean} $H(w)$, without any union bound over shifts. This enables an exponentially rare one-difference empirical sampling step whose sample length shrinks by a factor of $p$, reducing the total rank accumulated over the iteration from $O(M^5)$ to $O(M^4 \ln(2M))$.
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+\subsection{Background and Erd\H{o}s Problem \#142}
+In 1936, Erd\H{o}s and Tur\'an \cite{ET36} introduced the extremal function $r_k(N)$, defined as the largest size of a subset of $\{1,\dots,N\}$ containing no nonconstant $k$-term arithmetic progression. For $k=3$, this asks for the maximum size of a subset $A \subseteq [1,N]$ with no triple $x,y,z \in A$ satisfying $x + z = 2y$ and $x \neq z$. Determining the precise asymptotic behavior of $r_k(N)$ for every fixed $k \ge 3$---specifically, finding an explicit formula $F_k(N)$ such that $r_k(N) = (1+o(1))F_k(N)$---is Erd\H{o}s Problem \#142 \cite{Erd80,Erd81}. That full asymptotic-equivalent problem remains wide open even for $k=3$.
+
+Over the past seven decades, upper and lower bounds on $r_3(N)$ have been dramatically tightened, especially following the quasipolynomial breakthrough of Kelley and Meka \cite{KM23}. Table~\ref{tab:comparison} summarizes the principal quantitative milestones on both sides.
+
+\begin{table}[ht]
+\centering
+\caption{Quantitative comparison of bounds on $r_3(N)$ (logarithms natural unless noted; $c,c'>0$ absolute constants, $N$ sufficiently large).}
+\label{tab:comparison}
+\vspace{4pt}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}p{.255\linewidth}p{.407\linewidth}p{.28\linewidth}@{}}
+\toprule
+\raggedright \textbf{Reference} & \raggedright \textbf{Bound on $r_3(N)$} & \textbf{Key Method} \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Upper bounds}} \\
+\raggedright Roth (1953) \cite{Rot53} & \raggedright $O(N / \ln \ln N)$ & Fourier density increment \\
+\raggedright Heath-Brown (1987) \cite{HB87}; Szemer\'edi (1990) \cite{Sze90} & \raggedright $O(N / (\ln N)^{c})$ & Simultaneous frequency increment \\
+\raggedright Bourgain (1999, 2008) \cite{Bou99,Bou08} & \raggedright $O(N / (\ln N)^{1/2 - o(1)})$, $(\ln N)^{-2/3+o(1)}$ & Regular Bohr sets \\
+\raggedright Sanders (2011, 2012) \cite{San11,San12a} & \raggedright $O(N (\ln\ln N)^{6}/\ln N)$, $O(N (\ln N)^{-3/4+o(1)})$ & Bogolyubov--Ruzsa / $L^p$ almost-periodicity \\
+\raggedright Bloom (2016) \cite{Blo16}; Schoen (2021) \cite{Sch21} & \raggedright $O(N (\ln\ln N)^{4}/\ln N)$, $O(N (\ln\ln N)^{3}/\ln N)$ & Almost-periodic spectral covering \\
+\raggedright Bloom--Sisask (2020/2021) \cite{BS20} & \raggedright $O(N / (\ln N)^{1+c})$ & Breaking the logarithmic barrier \\
+\raggedright Kelley--Meka (2023) \cite{KM23} & \raggedright $N \exp(-c (\ln N)^{1/12})$ & Physical-space sifting \& unbalancing \\
+\raggedright Bloom--Sisask (2023) \cite{BS23} & \raggedright $N \exp(-c (\ln N)^{1/9})$ & Improved almost-periodicity sampling \\
+\raggedright Raghavan (2026 preprint) \cite{Rag26} & \raggedright $N \exp(-c (\ln N / \ln\ln N)^{1/6})$ & Iterated sifting \& bootstrap \\
+\raggedright \textbf{This paper (Theorem~\ref{thm:main})} & \raggedright $N \exp\!\big(-c (\ln N / (\ln\ln N)^2)^{1/5}\big)$ & \textbf{Tilted sift + Gram tensor concentration} \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Lower bounds (constructions)}} \\
+\raggedright Behrend (1946) \cite{Beh46} & \raggedright $\Omega\big(N (\ln N)^{-1/4} \exp(-2\sqrt{2\ln 2}\sqrt{\ln N})\big)$ & Digit spheres avoiding carries \\
+\raggedright Elkin (2011) \cite{Elk11}; Green--Wolf (2010) \cite{GW10} & \raggedright $\Omega\big(N (\ln N)^{1/4} \exp(-2\sqrt{2\ln 2}\sqrt{\ln N})\big)$ & Thin spherical shells / torus slices \\
+\raggedright O'Bryant (2011) \cite{OBr11} & \raggedright Explicit constant refinement of Elkin & Green--Wolf framework \\
+\raggedright Hunter (2024) \cite{Hun24}; EHPS (2024) \cite{EHPS24} & \raggedright $N \exp(-(c'+o(1))\sqrt{\ln N})$, $c'<2\sqrt{2\ln 2}$ & Multi-dimensional torus potentials \\
+\raggedright Elsholtz--Roth (2026 preprint) \cite{ER26} & \raggedright $N 2^{-(2.60685+o(1))\sqrt{\log_2 N}}$ & Reducible-set towers \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Main Theorem}
+Our main result improves the upper-bound exponent in the quasipolynomial regime from $1/6$ to $1/5$, up to a double-logarithmic factor.
+
+\begin{theorem}\label{thm:main}
+Let $G$ be a finite abelian group of odd order $n$, and let $A \subseteq G$ be a nonempty subset of density $\alpha_0 = |A|/n$ containing only constant three-term arithmetic progressions. Set $M = \max(2, \ln(2/\alpha_0))$. Then
+\begin{equation}\label{eq:group-bound}
+ \ln n \ll M^5 \ln^2(2M),
+\end{equation}
+where the implied constant is absolute. Consequently, there exists an absolute constant $c > 0$ such that for every sufficiently large integer $N$,
+\begin{equation}\label{eq:int-bound}
+ r_3(N) \le N \exp\!\left(-c \left(\frac{\ln N}{(\ln\ln N)^2}\right)^{1/5}\right).
+\end{equation}
+\end{theorem}
+
+\subsection{Why Prior Sifting Iterations Stalled at $1/6$ and How $1/5$ Is Achieved}
+In the sifting framework of Kelley--Meka \cite{KM23}, Bloom--Sisask \cite{BS23}, and Raghavan \cite{Rag26}, a progression-free set $A$ of density $\alpha$ inside a regular Bohr set $B$ of rank $d$ and radius $r$ produces (after passing to a slice $A' \subseteq B_1^*$ with $a = |A'|/|B_1^*| \ge (1-2^{-11})\alpha$ and $\beta = |B_1^*|/n$) an autocorrelation $F = \beta (\mu_{A'}^\circ * \mu_{A'})$ whose high $L^{O(M)}$ norm inside a common parent $U$ forces a density increment on a refined Bohr set $V$.
+
+In typical density-increment arguments reaching exponent $1/6$:
+\begin{itemize}
+ \item Sifting $U$ to a subset $E \subseteq U$ with $h = \ln(|U|/|E|) = O(M^2)$ loses $O(M^2)$ log-density relative to $U$.
+ \item Empirical almost-periodicity sampling (following Croot--Sisask \cite{CS10}) uses constant-probability approximations around a high-density core $P$, requiring sample tuples of length $\ell \asymp h \asymp M^2$. This produces a shift set $Y \subseteq S$ of log-deficit $h_Y \ll h^2 \asymp M^4$, adding $O(M^4)$ Bohr characters for a constant factor density gain.
+ \item Repeating over $O(M)$ steps (or balancing against an adaptive cutoff across $O(M)$ log-density) accumulates total rank $O(M^5)$ (or $O(M^5/\ln M)$) and total log-reciprocal-radius $O(M \ln(2M))$, giving $\ln n \ll M^6$ (or $M^6 \ln(2M)$) and thus exponent $1/6$.
+\end{itemize}
+
+To break past $O(M^5)$ total rank, we combine four structural refinements inside a completely self-contained argument (relying on no external Bohr or spectral lemmas):
+\begin{enumerate}
+ \item \textbf{Single-parent padded autocorrelation boost (Section~\ref{sec:prep}).} Both endpoints of the autocorrelation and all subsequent sifts remain inside a single regular Bohr set $U$. Using the Fourier-positive weight $\nu = \mu_U^\circ * \mu_U$ and the $(1+g)^{16p_0}$ moment boost avoids the sum-versus-difference conflation and avoids the single-shift assertion in Theorem~4.9 of \cite{Rag26}.
+ \item \textbf{Tilted inverse-moment sifting along a harmonic schedule (Section~\ref{sec:sift}).} Tilting the random intersection of $q$ translates of $A'$ by $s^2/\E[s^2]$ simultaneously controls the survival fraction $|E|/|X| \ge (aT)^q/4$ and the \emph{inverse moment} $\E_{E^2}[(T/F)^q] \le 4$. Iterating along the decreasing harmonic schedule $q_j \ge \max(2^{50}, M/(j\ln(2M)))$ keeps $\sum_{i=0}^j q_i = O(M)$ (preserving $h = O(M^2)$) until $\|F\|_{q_{j+1}(E_j^2)} \le (1+\epsilon)\sigma_j$. At termination, $\sigma_j \ge (1+2^{-7})(1+\epsilon)^{j-1}$ while $F/\sigma_j$ is two-sided $L^p$-flat ($\|F/\sigma_j - 1\|_{p,E^2} \le 5\epsilon$) at order $p \asymp \epsilon q_{j+1} \asymp M/(j\ln(2M))$.
+ \item \textbf{Concentration around every translated mean via Gram tensor Cauchy--Schwarz (Section~\ref{sec:tensor}).} Writing $F(x-y) = \langle v_x, v_y\rangle$ in $L^2(G)$ with $v_x(t) = \sqrt{\beta}\mu_{A'}(t+x)$ and viewing translation by $w$ as an isometry $T_w$, tensor Cauchy--Schwarz yields
+ \[
+  \E|\langle v_x - v_{x'}, v_{y-w}\rangle|^p
+  = \big\langle T_w^{\otimes p}\E(v_x-v_{x'})^{\otimes p},\, \E v_y^{\otimes p}\big\rangle
+  \le \big(\E\langle v_x-v_{x'}, v_y-v_{y'}\rangle^p\big)^{1/2} \big(\E F(y-y')^p\big)^{1/2}.
+ \]
+ Since the four $\sigma_j$-means cancel inside $\langle v_x-v_{x'}, v_y-v_{y'}\rangle$, two-sided $L^p$ flatness forces $\|F(x-y+w) - H(w)\|_{p,E^2} \le 2^{-15}\sigma_j$ \emph{for every fixed shift $w$ individually}, with no union bound over shifts and no translation-invariance assumption on $E$.
+ \item \textbf{Exponentially rare one-difference sampling and gain-paid rank (Sections~\ref{sec:sampling}--\ref{sec:global}).} Because any shift with small mean $H(w) \le (1-2^{-10})\sigma_j$ satisfies $J(w) < e^{-p}$ by Markov's inequality, empirical sampling only needs to separate $J(0) \ge 1 - 2^{-12}$ from $e^{-p}$. This cuts the sample tuple length from $O(1+h)$ to $\ell \asymp 1 + h/p$, reducing the rank added at step $j$ to $O(1 + h + (1+h)^2/p) = O(M^3 j \ln(2M))$ while delivering net log-density gain $\gg j$. Telescoping $\sum j = O(M)$ bounds the final rank by $O(M^4 \ln(2M))$ and gives $\ln n \ll M^5 \ln^2(2M)$.
+\end{enumerate}
+
+\section{Conventions, Bohr Sets, and Regularity}\label{sec:bohr}
+
+Throughout, $G$ is a finite abelian group of odd order $n$, equipped with the uniform probability measure $\Prob(S) = |S|/n$ and expectation $\E_x$ over uniform $x \in G$. For any nonempty finite set $S \subseteq G$, we write $\E_{x \in S}$ for the uniform average over $S$, and independent expectations for repeated variables unless stated otherwise. The normalized indicator of $D \subseteq G$ is $\mu_D = 1_D / \Prob(D)$. Convolution is Haar-normalized: $(f*g)(x) = \E_y f(y)g(x-y)$, and $f^\circ(x) = f(-x)$ for real-valued $f$, so that $(f^\circ*g)(x) = \E_y f(y)g(y+x)$. Characters $g \in \widehat{G}$ act homomorphically into the unit circle, with Fourier coefficients $\widehat{f}(g) = \E_x f(x)\overline{g(x)}$, Fourier inversion $f(x) = \sum_{g\in\widehat{G}} \widehat{f}(g)g(x)$, Parseval's identity $\E_x |f(x)|^2 = \sum_{g\in\widehat{G}} |\widehat{f}(g)|^2$, and $\widehat{f*g} = \widehat{f}\,\widehat{g}$. For $p \ge 1$ and a probability measure $\nu$ (or uniform measure on $S$), $\|f\|_{p,\nu} = (\E_\nu |f|^p)^{1/p}$.
+
+\begin{definition}[Bohr sets and regularity]\label{def:bohr}
+A \emph{Bohr set} $B = B(\Lambda, r)$ of \emph{rank} $d = |\Lambda| \ge 1$ and \emph{radius} $r \in (0,1]$ is defined by a finite list $\Lambda$ of characters in $\widehat{G}$ (possibly with repetitions, always containing the trivial character $1$) via
+\[
+ B(\Lambda, r) = \bigl\{x \in G : |1 - g(x)| \le r \text{ for all } g \in \Lambda\bigr\}.
+\]
+For $s > 0$, the dilation $B_s$ denotes $B(\Lambda, sr)$. Because $n$ is odd, the map $x \mapsto 2x$ is a bijection on $G$; we write $2B = \{2x : x \in B\} = B(2^{-1}\Lambda, r)$, where $(2^{-1}g)(x) = g(x/2)$ denotes the unique square root character in $\widehat{G}$. Note that $2B$ has the same rank, cardinality, and regularity as $B$, and is distinct from $B_2$. By the triangle inequality, $B_s + B_t \subseteq B_{s+t}$, and each $B_s$ is symmetric ($-B_s = B_s$).
+
+A Bohr set $B$ of rank $d$ is \emph{regular} if for every $u \in \R$ with $|u| \le 1/(100d)$,
+\[
+ \left| \frac{|B_{1+u}|}{|B|} - 1 \right| \le 100d|u|.
+\]
+\end{definition}
+
+For completeness, we include the standard self-contained proofs of the Bohr volume lower bound and existence of regular radii (see \cite{Bou99,TV06,Rag26}).
+
+\begin{lemma}[Volume bound and existence of regular Bohr sets]\label{lem:bohr-reg}
+Let $B = B(\Lambda, r)$ be a Bohr set of rank $d \ge 1$ and radius $r \in (0,1]$ in $G$. Then:
+\begin{enumerate}
+ \item $|B| \ge n (r/8)^d$.
+ \item There exists $r' \in [r/2, r]$ such that $B(\Lambda, r')$ is regular.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Partition the unit circle $\{z \in \C : |z|=1\}$ into $k = \lceil 2\pi / r \rceil \le 8/r$ arcs, each of arc length at most $r$. Every $x \in G$ maps via $(g(x))_{g\in\Lambda}$ into one of at most $k^d$ product cells. By pigeonhole, some joint cell contains at least $n/k^d$ elements of $G$. Choosing one fixed element $x_0$ in that cell and subtracting $x_0$ places every element $x$ of the cell into $B(\Lambda, r)$, since $|1 - g(x-x_0)| = |g(x_0) - g(x)| \le r$. Hence $|B| \ge n/k^d \ge n(r/8)^d$.
+
+(2) For $|t| \le \pi$, $|1 - e^{it}| = 2\sin(|t|/2) \ge (2/\pi)|t|$, so $|1 - e^{it}| \le 2r$ implies $|t| \le \pi r$. Partitioning $[-\pi r, \pi r]$ into at most $\lceil 2\pi r / (r/4) \rceil = \lceil 8\pi \rceil = 26$ intervals of length at most $r/4$, the same pigeonhole subtraction gives $|B_2| \le 26^d |B_{1/4}|$. Therefore the nondecreasing function $\phi(t) = \ln |B_{e^t}|$ on $[-\ln 4, \ln 2]$ has total variation at most $d \ln 26$.
+
+Suppose for contradiction that for every $t \in [-\ln 2, 0]$, the Bohr set $B_{e^t}$ is not regular. Then for each $t \in [-\ln 2, 0]$, there exists $u \in \R$ with $0 < |u| \le 1/(100d)$ such that $\big||B_{e^t(1+u)}|/|B_{e^t}| - 1\big| > 100d|u|$. Put $x = 100d|u| \in (0,1]$. Notice that $t + \ln(1+u) \in [-\ln 4, \ln 2]$ since $1 + u \in [0.99, 1.01]$.
+\begin{itemize}
+ \item If $u > 0$, then $|B_{e^t(1+u)}|/|B_{e^t}| > 1+x$, so the segment $I_t = [t, t+\ln(1+u)]$ has length $l = \ln(1+u) \le u$ and variation $\phi(t+l)-\phi(t) > \ln(1+x) \ge x\ln 2 = 100d u\ln 2 \ge (100\ln 2) d l > 60 d l$.
+ \item If $u < 0$, then $1 - |B_{e^t(1+u)}|/|B_{e^t}| > x$. Because $0 \in B_{e^t(1+u)}$, we always have $|B_{e^t(1+u)}|/|B_{e^t}| > 0$, so the case $x = 1$ is impossible. Thus $x < 1$, and $I_t = [t+\ln(1+u), t]$ has length $l = -\ln(1+u) \le |u|/0.99$ (as $|u| \le 1/100$) with variation $\phi(t)-\phi(t-l) > -\ln(1-x) \ge x = 100d|u| \ge 99 d l > 60 d l$.
+\end{itemize}
+Enlarge each segment $I_t$ to an open interval $J_t$ of length $2l$ sharing the same midpoint; since $2l \le 2/99 < \ln 2$, we still have $J_t \subseteq [-\ln 4, \ln 2]$ and $\Delta_{J_t}\phi > 60 d l$. By compactness of $[-\ln 2, 0]$, extract a finite subcover $\{J_{t_1}, \dots, J_{t_m}\}$. Greedily select the longest remaining interval $J_{t_i}$, discard all intervals intersecting it, and repeat. The triple expansions (same midpoint, length $6l$) of the selected disjoint intervals cover $[-\ln 2, 0]$, so the sum of lengths of the selected intervals is at least $(\ln 2)/6$. Summing their variations over disjoint subintervals of $[-\ln 4, \ln 2]$ yields $d\ln 26 \ge \sum \Delta\phi > 60 d \cdot (\ln 2)/6 = 10 d \ln 2$, contradicting $\ln 26 < 10\ln 2$ ($26 < 1024$). Hence some $r' = re^t \in [r/2, r]$ gives a regular Bohr set $B(\Lambda, r')$.
+\end{proof}
+
+\section{Preparation, Diagonal Stop, and Autocorrelation Moment}\label{sec:prep}
+
+Let $A_0 \subseteq G$ be a nonempty set of density $\alpha_0 = |A_0|/n$ containing only constant 3-term arithmetic progressions, and set $M = \max(2, \ln(2/\alpha_0))$. We construct a sequence of regular Bohr sets $B^{(0)} = G, B^{(1)}, \dots$ and recentered subsets $A^{(t)} \subseteq B^{(t)}$ of relative densities $\alpha_t = |A^{(t)}|/|B^{(t)}|$ satisfying $\alpha_{t+1} \ge (1+2^{-12})\alpha_t$ (so $\alpha_t \ge \alpha_0$ and $\ln(1/\alpha_t) \le M$ throughout). In each step, every retained subset is obtained by intersecting a translate of the current set $A^{(t)}$ with a refined Bohr set and recentering; thus every $A^{(t)}$ remains free of nonconstant 3-term arithmetic progressions.
+
+\begin{lemma}[Preparation and diagonal termination]\label{lem:prep}
+Suppose $A \subseteq B$ is free of nonconstant 3-term arithmetic progressions in a regular Bohr set $B$ of rank $d$ and radius $r$, with relative density $\alpha = |A|/|B| \ge \alpha_0$. Put $\lambda = 10^{-12}/(d+1)$, and let $B_1^*$ be a regular dilation of $B$ at relative scale in $[\lambda/2, \lambda]$, and $B_2^*$ be a regular dilation of $B_1^*$ at relative scale in $[\lambda/2, \lambda]$. Then either:
+\begin{enumerate}
+ \item Some translate of $B_1^*$ or $B_2^*$ has relative $A$-density at least $(1+2^{-12})\alpha$; or
+ \item There exists a translate $x_0 \in B_{1+\lambda}$ such that, setting $A' = (A - x_0) \cap B_1^*$, $a = |A'|/|B_1^*|$, $\beta = |B_1^*|/n$, $D = 2B_2^*$, $C = 2(A' \cap B_2^*)$, and $\gamma = |C|/|D|$, we have $a, \gamma \ge (1-2^{-11})\alpha$ (hence $\ln(1/a), \ln(1/\gamma) \le M$), and either:
+ \begin{enumerate}
+  \item $\langle \mu_{A'} * \mu_{A'}, \mu_C \rangle \ge 1/(2\beta)$, in which case $|B_2^*| \le 2/(a\gamma)$; or
+  \item $\langle \mu_{A'} * \mu_{A'}, \mu_C \rangle < 1/(2\beta)$.
+ \end{enumerate}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Suppose case~(1) fails, so every translate of $B_1^*$ and $B_2^*$ has relative $A$-density strictly less than $(1+2^{-12})\alpha$. For $i \in \{1,2\}$, since $B_i^* \subseteq B_\lambda$, any $x \in G$ with $(x + B_i^*) \cap B \neq \emptyset$ must lie in $B + B_\lambda \subseteq B_{1+\lambda}$. Averaging the relative densities $\delta_i(x) = |(A - x) \cap B_i^*|/|B_i^*|$ over $x \in B_{1+\lambda}$ therefore gives
+\[
+ \E_{x \in B_{1+\lambda}} \delta_i(x) = \frac{|A|}{|B_{1+\lambda}|} = \alpha \frac{|B|}{|B_{1+\lambda}|} \ge \frac{\alpha}{1 + 100 d \lambda} \ge \frac{\alpha}{1 + 10^{-10}}
+\]
+by regularity of $B$ (noting $\lambda \le 10^{-12}/d \le 1/(100d)$). Thus there exists $x_0 \in B_{1+\lambda}$ at which $\delta_1(x_0) + \delta_2(x_0) \ge 2\alpha / (1+10^{-10})$. Since both $\delta_1(x_0)$ and $\delta_2(x_0)$ are below $(1+2^{-12})\alpha$, each satisfies
+\[
+ \delta_i(x_0) \ge \left(\frac{2}{1+10^{-10}} - (1+2^{-12})\right)\alpha \ge (1 - 2^{-11})\alpha.
+\]
+Recentering at $x_0$ gives $A' = (A-x_0) \cap B_1^*$, $a = \delta_1(x_0) \ge (1-2^{-11})\alpha$, and $\gamma = |A' \cap B_2^*|/|B_2^*| = \delta_2(x_0) \ge (1-2^{-11})\alpha$. Since $\alpha \ge \alpha_0$, $\ln(1/a), \ln(1/\gamma) \le \ln(2/\alpha_0) \le M$.
+
+In case~(2a), expanding the Haar-normalized inner product gives
+\[
+ \frac{1}{2\beta} \le \langle \mu_{A'} * \mu_{A'}, \mu_C \rangle = \frac{n}{a^2 |B_1^*|^2 \gamma |B_2^*|} \#\bigl\{(x,z) \in (A')^2 : x + z \in 2(A' \cap B_2^*)\bigr\}.
+\]
+Every pair $(x,z)$ counted on the right satisfies $x+z = 2y$ with $x,y,z \in A'$. Because $A'$ is free of nonconstant 3-term progressions, $x = y = z$, so there are at most $|A'| = a |B_1^*|$ such pairs. Substituting $\beta = |B_1^*|/n$ yields $|B_2^*| \le 2/(a\gamma)$.
+\end{proof}
+
+\begin{lemma}[Padded autocorrelation boost and Gram structure]\label{lem:boost}
+In case~(2b) of Lemma~\ref{lem:prep}, let $U$ be a regular dilation of $D = 2B_2^*$ at relative scale in $[\lambda/2, \lambda]$, and set $p_0$ to be the smallest even integer $\ge 2$ with $\gamma^{-1/p_0} \le 3/2$ (so $p_0 = O(M)$). Define
+\[
+ F = \beta (\mu_{A'}^\circ * \mu_{A'}).
+\]
+Then $0 \le F \le 1/a$, and
+\begin{equation}\label{eq:F-init}
+ \|F(x-y)\|_{16p_0, U\times U} \ge 2^{1/16} - 10^{-6} > 1 + \frac{1}{32}.
+\end{equation}
+Moreover, $F$ is a real Gram kernel: setting $v_x(t) = \sqrt{\beta}\,\mu_{A'}(t+x)$ for $x,t \in G$, we have $F(x-y) = \E_t v_x(t)v_y(t) = \langle v_x, v_y\rangle$, and translation $T_w v_x = v_{x+w}$ is an orthogonal transformation on $L^2(G)$.
+\end{lemma}
+
+\begin{proof}
+First, $0 \le F(z) = \beta \E_t \mu_{A'}(t)\mu_{A'}(t+z) \le \beta \E_t \mu_{A'}(t)/(\beta a) = 1/a$, and by change of variables $F(x-y) = \beta \E_t \mu_{A'}(t+y)\mu_{A'}(t+x) = \langle v_x, v_y\rangle$.
+
+For the lower bound \eqref{eq:F-init}, let $\nu = \mu_U^\circ * \mu_U$, so $\widehat{\nu}(g) = |\widehat{\mu_U}(g)|^2 \ge 0$ and $\supp \nu = U - U \subseteq D_{2\lambda} \subseteq D_{1/(400d)}$ (since $2\lambda \le 2\cdot 10^{-12}/(d+1) < 1/(400d)$). Moreover, for any character $\psi$ of $B_1^*$, its halved character $\phi(x) = \psi(x/2)$ used in $D = 2B_2^*$ satisfies $|1 - \psi(x)| = |1 - \phi(2x)| \le 2|1 - \phi(x)|$; since $B_2^* \subseteq (B_1^*)_\lambda$, we have $D \subseteq (B_1^*)_{2\lambda}$ and $\supp \nu \subseteq D_{2\lambda} \subseteq (B_1^*)_{4\lambda}$.
+
+Set $B_0^* = (B_1^*)_{1 + 10^{-8}/d}$, $\beta_0 = |B_0^*|/n$, $u = \beta/\beta_0$, and $f = \mu_{A'} - \mu_{B_0^*}$. By regularity of $B_1^*$, $u \in [(1+10^{-6})^{-1}, 1]$. Because $4\lambda < 10^{-8}/d$, for every $z \in D \cup \supp\nu$ and $y \in B_1^*$ we have $z \pm y \in B_0^*$. Consequently, on $D \cup \supp\nu$:
+\begin{itemize}
+ \item $(\mu_{A'} * \mu_{B_0^*})(z) = (\mu_{A'}^\circ * \mu_{B_0^*})(z) = (\mu_{B_0^*}^\circ * \mu_{A'})(z) = 1/\beta_0$, since every $y \in A' \subseteq B_1^*$ satisfies $z - y, z + y \in B_0^*$;
+ \item $\beta / \beta_0^2 \le (\mu_{B_0^*}^\circ * \mu_{B_0^*})(z) \le 1/\beta_0$, where the upper bound is trivial and the lower bound restricts the overlap to $B_1^* \subseteq B_0^*$.
+\end{itemize}
+Multiplying by $\beta$ shows $\beta(\mu_{B_0^*} * \mu_{B_0^*}) = \beta(\mu_{B_0^*}^\circ * \mu_{B_0^*}) \in [u^2, u]$ on $D \cup \supp\nu$. On $D$, $\beta(f*f) = \beta(\mu_{A'}*\mu_{A'}) - 2u + \beta(\mu_{B_0^*}*\mu_{B_0^*}) \le \beta(\mu_{A'}*\mu_{A'}) - u$, so case~(2b) gives
+\[
+ \langle \beta(f*f), \mu_C \rangle < \frac{1}{2} - u < -\frac{3}{8}.
+\]
+Since $C \subseteq D$ with $|C|/|D| = \gamma$, H\"older's inequality inside $D$ yields
+\[
+ \frac{3}{8} < |\langle \beta(f*f), \mu_C \rangle| \le \gamma^{-1/p_0} \|\beta(f*f)\|_{p_0, D} \le \frac{3}{2} \|\beta(f*f)\|_{p_0, D},
+\]
+so $\|\beta(f*f)\|_{p_0, D} \ge 1/4$.
+
+Next, let $D_+ = D_{1 + 1/(400d)}$. For every $z \in D$ and $w \in \supp\nu \subseteq D_{1/(400d)}$, we have $z - w \in D_+$, while regularity of $D = 2B_2^*$ gives $|D_+| \le (1 + 100d/(400d))|D| \le 2|D|$. Thus $\mu_D \le 2 \mu_{D_+} * \nu$ pointwise, so
+\[
+ \E_{z \in D} \big(\beta(f*f)(z)\big)^{p_0} \le 2 \E_{x \in D_+} \E_{w \sim \nu} \big(\beta(f*f)(x+w)\big)^{p_0}.
+\]
+For each fixed $x$, Fourier inversion gives $(f*f)(x+w) = \sum_{\chi} \widehat{f}(\chi)^2 \chi(x)\chi(w)$. Setting $g = \beta(f^\circ * f)$, we have $\widehat{g}(\chi) = \beta|\widehat{f}(\chi)|^2 \ge 0$, and $\widehat{\nu}(\chi) \ge 0$. Expanding the $p_0$-th power and applying the triangle inequality termwise against $\widehat{\nu}(\chi_1\cdots \chi_{p_0}) \ge 0$ shows
+\[
+ \E_{w \sim \nu} \big(\beta(f*f)(x+w)\big)^{p_0} \le \E_{w \sim \nu} g(w)^{p_0},
+\]
+and likewise $\E_{w \sim \nu} g(w)^m \ge 0$ for \emph{every} integer $m \ge 0$. In particular, $\|g\|_{p_0, \nu} \ge (2^{-1} 4^{-p_0})^{1/p_0} \ge 1/8$. Expanding by the binomial theorem and retaining the $p_0$-th term (dropping all other nonnegative terms) gives
+\[
+ \E_\nu (1 + g)^{16p_0} \ge \binom{16p_0}{p_0} \E_\nu g^{p_0} \ge \left(\prod_{i=0}^{p_0-1} \frac{16p_0 - i}{p_0 - i}\right) 8^{-p_0} \ge 16^{p_0} 8^{-p_0} = 2^{p_0}.
+\]
+On $\supp\nu$, we have $g = F - 2u + \beta(\mu_{B_0^*}^\circ * \mu_{B_0^*})$, so $1 + g - F \in [(1-u)^2, 1-u] \subseteq [0, 10^{-6}]$. Since $\nu = \mu_U^\circ * \mu_U$ is the law of $x-y$ for independent $x, y \in U$, Minkowski's inequality gives
+\[
+ \|F(x-y)\|_{16p_0, U \times U} = \|F\|_{16p_0, \nu} \ge \|1+g\|_{16p_0, \nu} - 10^{-6} \ge 2^{1/16} - 10^{-6} > 1 + \frac{1}{32}. \qedhere
+\]
+\end{proof}
+
+\section{Tilted Inverse-Moment Sifting and Harmonic Stopping}\label{sec:sift}
+
+\begin{lemma}[Tilted common sift with inverse moment]\label{lem:sift}
+Let $X \subseteq U$ be nonempty and $q \ge 1$ be an integer, and suppose $T = \|F(x-y)\|_{q, X\times X} > 0$. Then there exists a nonempty subset $E \subseteq X$ such that
+\begin{equation}\label{eq:sift-out}
+ \frac{|E|}{|X|} \ge \frac{(aT)^q}{4}, \qquad \E_{x,y \in E}\left[\left(\frac{T}{F(x-y)}\right)^q\right] \le 4.
+\end{equation}
+In particular, every pair $(x,y) \in E^2$ satisfies $F(x-y) > 0$, and by Jensen's inequality $\E_{x,y \in E} F(x-y) \ge 4^{-1/q} T$.
+\end{lemma}
+
+\begin{proof}
+Draw $t_1, \dots, t_q \in G$ independently and uniformly, and set $E = X \cap \bigcap_{i=1}^q (t_i + A')$, with survival fraction $s = |E|/|X|$. A fixed point $x \in X$ survives one translate with probability $|A'|/n = a\beta$, while a fixed pair $(x,y) \in X^2$ survives one translate with probability
+\[
+ \E_t \bigl[1_{A'}(x-t)1_{A'}(y-t)\bigr] = \frac{|A' \cap (A'+x-y)|}{n} = a^2 \beta^2 (\mu_{A'}^\circ * \mu_{A'})(x-y) = a^2 \beta F(x-y).
+\]
+By independence across the $q$ translates, $\E[s] = (a\beta)^q$ and $\E[s^2] = (a^2 \beta T)^q > 0$. Notice that $E^2$ can contain a pair $(x,y)$ only if at least one translate of $A'$ contains both $x$ and $y$, which implies $F(x-y) > 0$.
+
+Tilt the probability measure by the nonnegative weight $s^2 / \E[s^2]$ (which assigns zero weight to $s = 0$). Writing $\E_{\mathrm{tilt}}$ for expectation under this tilted measure, we have
+\[
+ \E_{\mathrm{tilt}}\!\left[\frac{1}{s}\right] = \frac{\E[s]}{\E[s^2]} = (aT)^{-q},
+\]
+and, expanding $\E[s^2 (T/F)^q] = \E_{x,y\in X}[1_{F(x-y)>0} \Prob(x,y \in E) (T/F(x-y))^q]$, the factor $F(x-y)^q$ cancels on $\{F > 0\}$, giving
+\[
+ \E_{\mathrm{tilt}}\,\E_{x,y \in E}\!\left[\left(\frac{T}{F(x-y)}\right)^q\right] = \frac{(a^2\beta T)^q}{\E[s^2]} \Pr_{x,y\in X}\bigl[F(x-y) > 0\bigr] \le 1.
+\]
+By Markov's inequality, with positive probability ($\ge 1 - 1/4 - 1/4 = 1/2$ under $\E_{\mathrm{tilt}}$), both $1/s \le 4(aT)^{-q}$ and $\E_{E^2}[(T/F)^q] \le 4$ hold simultaneously. Fixing such an outcome gives $E \subseteq X$ satisfying \eqref{eq:sift-out}. For the final remark, Jensen's inequality gives $(\E_{E^2} F)^{-q} \le \E_{E^2}[F^{-q}] \le 4 T^{-q}$.
+\end{proof}
+
+We now iterate Lemma~\ref{lem:sift} along a decreasing harmonic schedule of moment orders, stopping when the \emph{next} order shows negligible $L^q$-norm growth on the current survivor square.
+
+\begin{lemma}[Harmonic schedule and two-sided $L^p$ flatness]\label{lem:harmonic}
+Fix $\epsilon = 2^{-44}$. Starting from $U$ in Lemma~\ref{lem:boost}, apply Lemma~\ref{lem:sift} with $X = U$ and $q_0 = 16p_0 + 10000$ to obtain $E_0 \subseteq U$. For $j = 1, 2, \dots$, define
+\[
+ q_j = \text{smallest even integer } \ge \max\!\left(2^{50},\, \frac{M}{j \ln(2M)}\right).
+\]
+At stage $j \ge 1$, set $\sigma_j = \|F(x-y)\|_{q_j, E_{j-1}^2}$, apply Lemma~\ref{lem:sift} to $(X, q) = (E_{j-1}, q_j)$ to obtain $E_j \subseteq E_{j-1}$, and \emph{stop} if
+\[
+ \|F(x-y)\|_{q_{j+1}, E_j^2} \le (1+\epsilon)\sigma_j.
+\]
+Otherwise continue to stage $j+1$. Then:
+\begin{enumerate}
+ \item The loop terminates at some integer $j \ge 1$ with $j = O(M)$, $\sum_{i=0}^j q_i = O(M)$, and $E = E_j \subseteq U$ satisfies
+ \[
+  h := \ln\frac{|U|}{|E|} = O(M^2), \qquad \sigma := \sigma_j \ge (1+2^{-7})(1+\epsilon)^{j-1}.
+ \]
+ \item At the stopping stage $j$, let $Q = q_{j+1}$ and let $p$ be the largest even integer $\le \epsilon Q$. Then $p \ge 64$, $p \ge \epsilon Q/2$, $Q \le q_j$, and for $Z = F/\sigma$ on $E^2$,
+ \begin{equation}\label{eq:flat}
+  \|Z\|_{Q, E^2} \le 1+\epsilon, \qquad \E_{E^2}[Z^{-q_j}] \le 4, \qquad \|Z - 1\|_{p, E^2} \le 5\epsilon.
+ \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) At $q_0 = 16p_0 + 10000$, Lemma~\ref{lem:boost} gives $\|F\|_{q_0, U^2} \ge \|F\|_{16p_0, U^2} > 1 + 1/32$. Also $4^{-1/q_0} \ge 4^{-1/10000} > 128/129$. Thus Lemma~\ref{lem:sift} gives $\E_{E_0^2} F > (33/32)(128/129) > 1 + 2^{-7}$, and hence $\sigma_1 = \|F\|_{q_1, E_0^2} \ge \E_{E_0^2} F > 1 + 2^{-7}$.
+
+Whenever stage $k \ge 1$ fails to stop, we have by definition $\sigma_{k+1} > (1+\epsilon)\sigma_k$. By induction, $\sigma_k \ge (1+2^{-7})(1+\epsilon)^{k-1}$ for every reached stage $k$. Because $\sigma_k \le \max F \le 1/a \le e^M$, the loop must stop at some $j \le 1 + M/\ln(1+\epsilon) = O(M)$. Furthermore, $q_0 = O(M)$ and
+\[
+ \sum_{i=1}^j q_i \le \sum_{i=1}^j \left(2^{50} + 2 + \frac{M}{i\ln(2M)}\right) \ll j + \frac{M \ln(2j)}{\ln(2M)} = O(M).
+\]
+By \eqref{eq:sift-out} and $\sigma_k \ge 1$, each stage satisfies $\ln(|E_{k-1}|/|E_k|) \le q_k \ln(1/a) + \ln 4 \le q_k M + \ln 4$ (and similarly for $E_0 \subseteq U$). Summing over $i=0,\dots,j$ yields $h = \ln(|U|/|E_j|) \le M\sum_{i=0}^j q_i + (j+1)\ln 4 = O(M^2)$.
+
+(2) Because $M / ((j+1)\ln(2M)) \le M / (j\ln(2M))$, we have $Q = q_{j+1} \le q_j$. Also $Q \ge 2^{50}$, so $\epsilon Q \ge 2^{-44}\cdot 2^{50} = 64$. Thus the largest even integer $p \le \epsilon Q$ satisfies $p \ge 64$ and $p > \epsilon Q - 2 \ge \epsilon Q/2$.
+
+On $E^2$, the stopping rule gives $\|Z\|_Q \le 1+\epsilon$, and \eqref{eq:sift-out} gives $\E[Z^{-q_j}] \le 4$. Note that for every real $t > 0$ and $r \ge 1$, convexity gives
+\[
+ (t-1)_+ \le \frac{t^r}{r}, \qquad (1-t)_+ \le \frac{t^{-r}}{r},
+\]
+where $x_+ = \max(x,0)$ (indeed $t^r/r - (t-1)$ is minimized on $[1,\infty)$ at $t=1$ with value $1/r > 0$, and $t^{-r}/r - (1-t)$ is minimized on $(0,1]$ at $t=1$ with value $1/r > 0$). Applying the first inequality to $t = Z/(1+\epsilon)$ with $r = Q/p \ge 1/\epsilon > 1$ yields $(Z - (1+\epsilon))_+ \le (1+\epsilon)^{1-r} Z^r / r$; since $(Z-1)_+ \le \epsilon + (Z - (1+\epsilon))_+$, taking the $L^p(E^2)$ norm gives
+\[
+ \|(Z-1)_+\|_p \le \epsilon + (1+\epsilon)^{1-Q/p}\frac{p}{Q} \|Z\|_Q^{Q/p} \le \epsilon + (1+\epsilon)\frac{p}{Q} \le \epsilon + (1+\epsilon)\epsilon.
+\]
+Applying the second inequality to $t = Z$ with $r = q_j/p \ge Q/p > 1$ gives
+\[
+ \|(1-Z)_+\|_p \le \frac{p}{q_j} \|Z^{-q_j/p}\|_p = \frac{p}{q_j} \big(\E[Z^{-q_j}]\big)^{1/p} \le 4^{1/p}\frac{p}{q_j} \le 4^{1/64} \epsilon.
+\]
+Since $|Z - 1| = (Z-1)_+ + (1-Z)_+$, the triangle inequality gives $\|Z - 1\|_p \le (1 + 1 + \epsilon + 4^{1/64})\epsilon < 5\epsilon$.
+\end{proof}
+
+\section{Concentration About All Translated Means via Tensor Cauchy--Schwarz}\label{sec:tensor}
+
+This section supplies the decisive estimate bypassing shift union bounds: $L^p$ flatness of $F$ on $E^2$ automatically forces $L^p$ concentration of $F(x-y+w)$ around its own translated mean for \emph{every} fixed shift $w \in G$.
+
+\begin{lemma}[Per-shift $L^p$ concentration]\label{lem:tensor}
+At the stopping set $E$ of Lemma~\ref{lem:harmonic}, define $H(w) = \E_{x,y \in E} F(x-y+w)$ for $w \in G$. Then for every fixed $w \in G$,
+\begin{equation}\label{eq:shift-conc}
+ \|F(x-y+w) - H(w)\|_{p, E^2} \le 2^{-15}\sigma.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $x, x', y, y'$ be independent uniform points of $E$, and set $D = v_x - v_{x'}$ and $D' = v_y - v_{y'}$ in $L^2(G)$, where $v_z(t) = \sqrt{\beta}\mu_{A'}(t+z)$ as in Lemma~\ref{lem:boost}. Expanding $\langle D, D'\rangle$, the four means $\sigma$ cancel:
+\[
+ \langle D, D'\rangle = (F(x-y) - \sigma) - (F(x-y') - \sigma) - (F(x'-y) - \sigma) + (F(x'-y') - \sigma).
+\]
+By \eqref{eq:flat} and the triangle inequality in $L^p(E^4)$, $\|\langle D, D'\rangle\|_p \le 4 \|F - \sigma\|_{p, E^2} \le 20\epsilon\sigma$. Also, since $p \le Q$ and $\|F\|_{Q, E^2} \le (1+\epsilon)\sigma$, we have $\|F\|_{p, E^2} \le (1+\epsilon)\sigma$.
+
+Fix any $w \in G$. Because $p$ is even and $v_{y-w} = T_{-w} v_y$, we may rewrite the $p$-th moment in the tensor power $L^2(G)^{\otimes p} \cong L^2(G^p)$ (where $\langle u^{\otimes p}, v^{\otimes p}\rangle = \langle u, v\rangle^p$) and apply Cauchy--Schwarz:
+\begin{align*}
+ \E_{x,x',y \in E} \big|\langle D, v_{y-w} \rangle\big|^p
+ &= \E_{x,x',y \in E} \big\langle D^{\otimes p}, v_{y-w}^{\otimes p} \big\rangle
+  = \left\langle \E_{x,x'\in E} D^{\otimes p},\, \E_{y \in E} v_{y-w}^{\otimes p} \right\rangle \\
+ &\le \left\| \E_{x,x'\in E} D^{\otimes p} \right\| \cdot \left\| \E_{y \in E} v_{y-w}^{\otimes p} \right\| \\
+ &= \left(\E_{x,x',y,y'\in E} \langle D, D'\rangle^p\right)^{1/2} \left(\E_{y,y'\in E} \langle v_{y-w}, v_{y'-w}\rangle^p\right)^{1/2}.
+\end{align*}
+Because $T_{-w}$ is an orthogonal transformation, $\langle v_{y-w}, v_{y'-w}\rangle = \langle v_y, v_{y'}\rangle = F(y-y')$. Notice that $\langle D, v_{y-w}\rangle = F(x-y+w) - F(x'-y+w)$, so taking $p$-th roots gives
+\[
+ \|F(x-y+w) - F(x'-y+w)\|_{p, E^3} \le \sqrt{20\epsilon(1+\epsilon)}\,\sigma.
+\]
+Holding $x, y$ fixed and averaging over $x' \in E$ by Jensen's inequality bounds $\|F(x-y+w) - \E_{x'\in E} F(x'-y+w)\|_{p, E^2} \le \sqrt{20\epsilon(1+\epsilon)}\,\sigma$. Interchanging the roles of $x$ and $y$ (using $F(x-y+w) = \langle v_{x+w}, v_y\rangle$ and isometry of $T_w$) likewise yields $\|\E_{x'\in E} F(x'-y+w) - H(w)\|_{p, E} \le \sqrt{20\epsilon(1+\epsilon)}\,\sigma$. By the triangle inequality and $\epsilon = 2^{-44}$,
+\[
+ \|F(x-y+w) - H(w)\|_{p, E^2} \le 2\sqrt{20\epsilon(1+\epsilon)}\,\sigma < 2^{-15}\sigma. \qedhere
+\]
+\end{proof}
+
+\begin{remark}
+In the companion formalization file \texttt{Cycle5Tensor.lean} (checked under Lean~4.36.0 with standard axioms only), the underlying finite-sum algebraic identities and Cauchy--Schwarz step---namely \texttt{tensor\_representation}, \texttt{moment\_identity}, \texttt{tensor\_cauchy}, and \texttt{difference\_cauchy}---are checked for natural powers $p$. The first two use a commutative ring, the last two a linearly ordered commutative ring. In particular, \texttt{difference\_cauchy} bounds the square of a weighted moment of a one-sided difference. The passage to absolute moments for even $p$, Minkowski on $E^4$, and the two replacements followed by Jensen are analytic steps in this proof.
+\end{remark}
+
+\section{Exponentially Rare One-Difference Sampling}\label{sec:sampling}
+
+\begin{lemma}[Short empirical sampling of a difference]\label{lem:sampling}
+Let $E \subseteq U$ and $p \ge 64$ be as in Lemma~\ref{lem:harmonic}. Take $S$ to be a regular dilation of $U$ at relative scale in $[1/(4000(d+1)), 1/(2000(d+1))]$, where $d = \operatorname{rank}(U)$. Then there exists a nonempty subset $Y \subseteq S$ such that
+\begin{equation}\label{eq:Y-size}
+ h_Y := \ln\frac{|S|}{|Y|} \ll 1 + h + \frac{(1+h)^2}{p},
+\end{equation}
+and for all $t, t' \in Y$,
+\begin{equation}\label{eq:H-Y}
+ H(t - t') > (1 - 2^{-10})\sigma.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Define $P = \{z \in G : F(z) \ge (1 - 2^{-12})\sigma\}$, $f_1(x) = \E_{y \in E} 1_P(x-y)$, and $J(w) = \E_{x \in E} f_1(x+w) = \Pr_{x,y \in E}(x - y + w \in P)$. By \eqref{eq:flat} and Markov's inequality,
+\[
+ 1 - J(0) = \Pr_{x,y\in E}\bigl[\sigma - F(x-y) > 2^{-12}\sigma\bigr] \le \left(\frac{\|F-\sigma\|_{p, E^2}}{2^{-12}\sigma}\right)^p \le (5\epsilon \cdot 2^{12})^p < 2^{-12}
+\]
+(since $5\cdot 2^{-32} < 2^{-29}$ and $p \ge 64$), so $J(0) \ge 1 - 2^{-12}$.
+
+On the other hand, if $w \in G$ satisfies $H(w) \le (1 - 2^{-10})\sigma$, then every pair $(x,y) \in E^2$ with $x - y + w \in P$ has $|F(x-y+w) - H(w)| \ge (2^{-10} - 2^{-12})\sigma = 3 \cdot 2^{-12}\sigma$. By Lemma~\ref{lem:tensor} and Markov's inequality,
+\begin{equation}\label{eq:J-small}
+ J(w) \le \left(\frac{2^{-15}\sigma}{3 \cdot 2^{-12}\sigma}\right)^p = 24^{-p} < e^{-p}.
+\end{equation}
+
+Because $S \subseteq U_{1/(2000(d+1))}$ and $E \subseteq U$, both $E + S$ and $E + S - S$ lie inside $W = U_{1 + 1/(400d)}$. By regularity of $U$, $|W| \le (1 + 100d/(400d))|U| < 2|U|$, and likewise $|E + S| \le |W| \le 2|U|$. Set
+\[
+ \ell = \left\lceil \frac{16}{p} \ln\frac{128|W|}{|E|} \right\rceil.
+\]
+For a tuple $\vec{y} = (y_1, \dots, y_\ell) \in E^\ell$, define the empirical function $f_{\vec{y}}(x) = \frac{1}{\ell}\sum_{i=1}^\ell 1_P(x - y_i)$. Draw $\vec{y} \in E^\ell$ uniformly at random.
+\begin{itemize}
+ \item For any fixed $x \in W$ with $f_1(x) < e^{-p/2}$, the event $f_{\vec{y}}(x) \ge 1/2$ requires at least $k = \lceil \ell/2 \rceil$ indices $i \in \{1,\dots,\ell\}$ to satisfy $x - y_i \in P$. Taking a union bound over subsets of size $k$,
+ \[
+  \Pr_{\vec{y}}\bigl[f_{\vec{y}}(x) \ge 1/2\bigr] \le \binom{\ell}{k} \big(e^{-p/2}\big)^k \le 2^\ell e^{-p\ell/4} \le e^{-p\ell/8},
+ \]
+ since $p \ge 64 > 8\ln 2$. By our choice of $\ell$, $e^{-p\ell/8} \le (|E|/(128|W|))^2$, so the expected number of false positives $\{x \in W : f_1(x) < e^{-p/2} \text{ and } f_{\vec{y}}(x) \ge 1/2\}$ is at most $|W| e^{-p\ell/8} \le |E|/128$.
+ \item For $x \in E$, $\E_{\vec{y}}[1 - f_{\vec{y}}(x)] = 1 - f_1(x)$, so $\E_{\vec{y}}\E_{x \in E}[1 - f_{\vec{y}}(x)] = 1 - J(0) \le 2^{-12}$. Since $f_{\vec{y}}(x) < 1/2$ implies $1 - f_{\vec{y}}(x) > 1/2$, Markov's inequality bounds the expected fraction of $x \in E$ with $f_{\vec{y}}(x) < 1/2$ by $2 \cdot 2^{-12} = 2^{-11}$.
+\end{itemize}
+Applying Markov's inequality to both counts, with probability strictly greater than $1 - (1/128)/(1/16) - 2^{-11}/(1/16) = 1 - 1/8 - 1/128 > 1/2$, a tuple $\vec{y} \in E^\ell$ is \emph{good}, meaning it has at most $|E|/16$ false positives in $W$ and at most $|E|/16$ points $x \in E$ with $f_{\vec{y}}(x) < 1/2$.
+
+Counting pairs $(\vec{y}, t)$ with $\vec{y}$ good and $t \in S$ according to the shifted tuple $\vec{z} = \vec{y} + (t, \dots, t) \in (E+S)^\ell$, pigeonhole yields a single $\vec{z} \in (E+S)^\ell$ and a subset $Y \subseteq S$ of size
+\[
+ |Y| \ge \frac{\frac{1}{2}|E|^\ell |S|}{|E+S|^\ell}
+\]
+such that $\vec{z} - t := \vec{z} - (t,\dots,t)$ is good for every $t \in Y$. Using $|E+S| \le 2|U|$ and $\ln(|U|/|E|) = h$ gives
+\[
+ h_Y = \ln\frac{|S|}{|Y|} \le \ln 2 + \ell \ln\frac{|E+S|}{|E|} \le \ln 2 + \left(1 + \frac{16}{p}\ln\frac{256|U|}{|E|}\right)(h + \ln 2) \ll 1 + h + \frac{(1+h)^2}{p},
+\]
+proving \eqref{eq:Y-size}.
+
+Finally, for any $t, t' \in Y$ and $x \in E$, substitution gives $f_{\vec{z}-t}(x) = f_{\vec{z}-t'}(x + t - t')$, and $x + t - t' \in E + S - S \subseteq W$. Removing the at most $|E|/16$ points $x \in E$ where $f_{\vec{z}-t}(x) < 1/2$ and the at most $|E|/16$ points $x \in E$ where $x + t - t'$ is a false positive for $\vec{z} - t'$ in $W$, at least $(7/8)|E|$ points $x \in E$ satisfy $f_1(x + t - t') \ge e^{-p/2}$. Hence $J(t - t') \ge \frac{7}{8} e^{-p/2} > e^{-p}$ (as $p \ge 64$), which by \eqref{eq:J-small} forces $H(t - t') > (1 - 2^{-10})\sigma$.
+\end{proof}
+
+\section{Greedy Signed-Sum Phase Lemma and Density Increment}\label{sec:phase}
+
+\begin{lemma}[Local phase cover and regular Bohr refinement]\label{lem:phase}
+Let $Y \subseteq S$ be as in Lemma~\ref{lem:sampling}, where $S$ is a regular Bohr set of rank $d = \operatorname{rank}(U)$ and radius $r_S$. Put
+\[
+ \Omega = \bigl\{g \in \widehat{G} : |\E_Y g| \ge 1/2\bigr\}.
+\]
+Then there exists a regular Bohr set $V \subseteq S$ containing the same list of $d$ characters as $S$ together with at most $O(1 + h_Y)$ additional characters, having log-reciprocal-radius loss $\ln(r_S / \rad(V)) = O(\ln(2 + (d+1)M))$, such that
+\begin{equation}\label{eq:phase-V}
+ |1 - g(v)| \le 2^{-14} \qquad \text{for all } g \in \Omega \text{ and all } v \in V.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set $m = \lceil 64(h_Y + 2) \rceil = O(1 + h_Y)$. Since $h_Y = O(M^4)$, $m$ is polynomial in $M$. Choose a regular dilation $R$ of $S$ at relative scale in $[1/(800m(d+1)),\, 1/(400m(d+1))]$, and define $\Gamma = \{g \in \widehat{G} : |\E_R g| \ge 1/2\}$. Let $Z$ be the probability distribution on $G$ given by the sum of one uniform element of $S_{1 + 1/(400(d+1))}$ and $m$ independent uniform elements of $R$. Write $Z(y)$ for the point mass and $\E_Z g=\sum_y Z(y)g(y)$. Then
+\begin{itemize}
+ \item Since $Y \subseteq S$ and $m R \subseteq S_{1/(400(d+1))}$, every shift in $mR$ maps $S$ into $S_{1+1/(400(d+1))}$, and regularity of $S$ gives $|S_{1+1/(400(d+1))}| \le 2|S|$. Hence $\Prob_Y(y) \le 2 e^{h_Y} Z(y)$ pointwise for all $y \in G$.
+ \item For any $g \notin \Gamma$, $|\E_Z g| = |\E_{S_{1+1/(400(d+1))}} g| \cdot |\E_R g|^m \le 2^{-m}$.
+\end{itemize}
+
+Construct a sequence $g_1, g_2, \dots \in \Omega$ greedily as follows: having chosen $g_1, \dots, g_{k-1}$, choose $g_k \in \Omega$ outside $\Gamma + \bigl\{\sum_{i=1}^{k-1} \epsilon_i g_i : \epsilon_i \in \{-1,0,1\}\bigr\}$, stopping when no such $g_k$ exists. Observe that every nonempty signed combination $\sum_{i=1}^k \epsilon_i g_i$ with $\epsilon_i \in \{-1,0,1\}$ lies outside $\Gamma$: otherwise, solving for its last nonzero term $g_{i_0}$ puts $g_{i_0}$ in $\Gamma + \bigl\{\sum_{i < i_0} \epsilon'_i g_i\bigr\}$ (using symmetry $\Gamma = -\Gamma$), contradicting the choice of $g_{i_0}$.
+
+We claim this process terminates in fewer than $m$ steps. If $g_1, \dots, g_m$ could be chosen, rotate each $g_i$ by a unit complex constant $\omega_i$ so that $\E_Y(\omega_i g_i) = |\E_Y g_i| \ge 1/2$, and consider the nonnegative function
+\[
+ \Phi(y) = \prod_{i=1}^m \left(1 + \frac{1}{4}\operatorname{Re}(\omega_i g_i(y))\right).
+\]
+Using $\ln(1+u) \ge u - u^2$ for $|u| \le 1/2$ and Jensen's inequality,
+\[
+ \E_Y \Phi \ge \exp\!\left(\sum_{i=1}^m \E_Y \ln\!\left(1 + \frac{1}{4}\operatorname{Re}(\omega_i g_i)\right)\right) \ge \exp\!\left(\sum_{i=1}^m \left(\frac{1}{8} - \frac{1}{16}\right)\right) = e^{m/16}.
+\]
+On the other hand, expanding $\Phi(y) = \prod_{i=1}^m (1 + \frac{1}{8}\omega_i g_i(y) + \frac{1}{8}\overline{\omega_i g_i(y)})$ expresses $\Phi - 1$ as a sum of $3^m - 1$ nonempty signed combinations of $\{g_1, \dots, g_m\}$ with coefficients of total $L^1$ weight $(1+1/4)^m - 1$. Since every nonempty signed combination lies outside $\Gamma$,
+\[
+ \E_Z \Phi \le 1 + 2^{-m}\left(1 + \frac{1}{4}\right)^m = 1 + \left(\frac{5}{8}\right)^m \le 2.
+\]
+Comparing via $\E_Y \Phi \le 2 e^{h_Y} \E_Z \Phi$ forces $e^{m/16} \le 4 e^{h_Y}$, contradicting $m \ge 64(h_Y + 2)$. Thus the greedy list $\Lambda' = \{g_1, \dots, g_r\}$ has size $r < m = O(1 + h_Y)$.
+
+Now take the absolute constant $c_0 = 2^{-24}$ and set $R' = R_{c_0/(d+1)}$. For any $v \in R'$, regularity of $R$ gives $|(R+v) \setminus R| \le |R_{1+c_0/(d+1)} \setminus R| \le 100d \cdot \frac{c_0}{d+1}|R| \le 100 c_0 |R|$. Since $|R+v| = |R|$, we have $|(R+v) \triangle R| = 2|(R+v)\setminus R| \le 200 c_0 |R|$, whence for every $\chi \in \Gamma$,
+\[
+ |1 - \chi(v)|\,|\E_R \chi| = |\E_R \chi - \E_{R+v} \chi| \le \frac{|(R+v)\triangle R|}{|R|} \le 200 c_0,
+\]
+so $|1 - \chi(v)| \le 400 c_0 < 2^{-15}$ on $R'$. Adjoin $\Lambda'$ to the character list of $S$ with common radius
+\[
+ r_0 = \rad(R') \le \frac{2^{-24} r_S}{400m(d+1)^2} < \frac{2^{-15}}{m}.
+\]
+By Lemma~\ref{lem:bohr-reg}, choose a regular radius $r_V \in [r_0/2, r_0]$ to form $V = B(\Lambda(S) \cup \Lambda', r_V) \subseteq R' \subseteq S$. Since every $g \in \Omega$ decomposes as $g = \chi + \sum_{i=1}^r \epsilon_i g_i$ with $\chi \in \Gamma$ and $\epsilon_i \in \{-1,0,1\}$, the triangle inequality gives for all $v \in V$:
+\[
+ |1 - g(v)| \le |1 - \chi(v)| + \sum_{i=1}^r |1 - g_i(v)| \le 2^{-15} + r \cdot \frac{2^{-15}}{m} \le 2^{-14}.
+\]
+Because $r_S / r_V \le 2 r_S / r_0 \ll m(d+1)^2 \ll (d+1)^2 M^4$, the log-radius loss is $O(\ln(2 + (d+1)M))$.
+\end{proof}
+
+\begin{proposition}[Completed density increment]\label{prop:increment}
+Let $V \subseteq S \subseteq U$ be as in Lemma~\ref{lem:phase}. Then there exists a translate $x_1 \in G$ such that the recentered subset $A^{(t+1)} = (A' - x_1) \cap V$ (which lies inside a translate of $A$ and is therefore 3-AP-free) has relative density
+\[
+ \alpha_{t+1} = \frac{|A^{(t+1)}|}{|V|} \ge (1 + 2^{-12})(1+\epsilon)^{j-1} \alpha.
+\]
+In particular, the net log-density gain $s_t := \ln(\alpha_{t+1}/\alpha)$ satisfies $s_t \ge c_1 j$ for an absolute constant $c_1 > 0$.
+\end{proposition}
+
+\begin{proof}
+By Fourier inversion, $H(w) = \sum_{g \in \widehat{G}} W_g x_g^2 g(w)$, where $W_g = \beta |\E_{A'} g|^2 \ge 0$, $x_g = |\E_E g| \in [0,1]$, and $H(0) = \E_{E^2} F \le (1+\epsilon)\sigma$ by \eqref{eq:flat}. Averaging \eqref{eq:H-Y} over independent $t, t' \in Y$ gives
+\[
+ (1 - 2^{-10})\sigma < \E_{t,t'\in Y} H(t-t') = \sum_{g \in \widehat{G}} W_g x_g^2 |\E_Y g|^2.
+\]
+Subtracting from $H(0) \le (1+\epsilon)\sigma$ and noting $1 - |\E_Y g|^2 \ge 3/4$ for $g \notin \Omega$ gives
+\[
+ \sum_{g \notin \Omega} W_g x_g^2 \le \frac{4}{3}\sum_{g\in\widehat{G}} W_g x_g^2 (1 - |\E_Y g|^2) \le \frac{4}{3}(\epsilon + 2^{-10})\sigma,
+\]
+and hence (note that this conservative bound also holds if $H(0) < \sigma$)
+\[
+ \sum_{g \in \Omega} W_g \ge \sum_{g \in \Omega} W_g x_g^2 \ge \left(1 - 2^{-10} - \frac{4}{3}(\epsilon + 2^{-10})\right)\sigma \ge (1 - 2^{-8})\sigma.
+\]
+By \eqref{eq:phase-V}, every $g \in \Omega$ satisfies $|\E_V g| \ge 1 - 2^{-14}$. Applying Parseval's identity and using $\E_x(\mu_{A'} * \mu_V)(x) = 1$,
+\[
+ \beta \|\mu_{A'} * \mu_V\|_\infty \ge \beta \|\mu_{A'} * \mu_V\|_2^2 = \sum_{g \in \widehat{G}} W_g |\E_V g|^2 \ge (1 - 2^{-14})^2 (1 - 2^{-8})\sigma.
+\]
+Choose $x_1 \in G$ maximizing $(\mu_{A'} * \mu_V)(x_1)$. Then $|(A' - x_1) \cap V| / |V| = a\beta(\mu_{A'} * \mu_V)(x_1)$. Using $a \ge (1 - 2^{-11})\alpha$ and $\sigma \ge (1 + 2^{-7})(1+\epsilon)^{j-1}$ from Lemmas~\ref{lem:prep} and~\ref{lem:harmonic},
+\[
+ \alpha_{t+1} \ge (1 - 2^{-11})(1 - 2^{-14})^2 (1 - 2^{-8})(1 + 2^{-7})(1+\epsilon)^{j-1} \alpha > (1 + 2^{-12})(1+\epsilon)^{j-1} \alpha.
+\]
+Because $(1+2^{-12})(1+\epsilon)^{j-1} \ge (1+\epsilon)^j$ (as $2^{-12} > \epsilon = 2^{-44}$), we obtain $s_t = \ln(\alpha_{t+1}/\alpha) \ge c_1 j$ with $c_1 = \ln(1+\epsilon) > 0$.
+\end{proof}
+
+\section{Global Accounting and Proof of Theorem~\ref{thm:main}}\label{sec:global}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Initialize with $B^{(0)} = G$ ($d_0 = 1, r_0 = 1$) and $A^{(0)} = A$, of density $\alpha_0$. At each step $t \ge 0$, apply Lemma~\ref{lem:prep}:
+\begin{itemize}
+ \item If case~(1) holds, set $(B^{(t+1)}, A^{(t+1)})$ to the winning translate of $B_1^*$ or $B_2^*$ (recentered). This adds $0$ characters, loses at most $O(\ln(2/\lambda)) = O(\ln(2+d_t))$ in log-reciprocal-radius, and gives net log-density gain $s_t \ge \ln(1+2^{-12})$.
+ \item If case~(2a) holds, terminate the iteration with $|B_2^*| \le 2/(a\gamma) \le 2 e^{2M}$.
+ \item If case~(2b) holds, execute Lemmas~\ref{lem:boost}--\ref{lem:phase} and Proposition~\ref{prop:increment} at stopping index $j_t \ge 1$ to obtain $B^{(t+1)} = V$ and $A^{(t+1)}$. By Lemmas~\ref{lem:harmonic}, \ref{lem:sampling}, and \ref{lem:phase}, since $p_t \gg M / ((j_t+1)\ln(2M))$ and $h_t = O(M^2)$, the added rank is
+ \[
+  \Delta d_t = O(1 + h_{Y,t}) = O\!\left(1 + h_t + \frac{(1+h_t)^2}{p_t}\right) = O\bigl(M^3 j_t \ln(2M)\bigr),
+ \]
+ whereas the four dilations before the phase lemma give
+ \[
+  \rad(B^{(t)})/r_S\le(2/\lambda)^3\,4000(d_t+1)\ll(d_t+1)^4.
+ \]
+ Here passing from $B_2^*$ to $2B_2^*$ preserves the radius. Adding the loss from $S$ to $V$, the log-reciprocal-radius increases by $O(\ln(2 + (d_t+1)M))$, and the net log-density gain satisfies $s_t \ge c_1 j_t$.
+\end{itemize}
+
+Because $\alpha_t \le 1$ for every $t$ and $\sum_t s_t = \ln(\alpha_{\mathrm{final}}/\alpha_0) \le \ln(1/\alpha_0) \le M$, there are at most $O(M)$ steps altogether, and summing over all case~(2b) steps gives $\sum_{t \in (2\mathrm{b})} j_t \le c_1^{-1} M = O(M)$. Consequently, the iteration must terminate in case~(2a) with
+\[
+ d_{\mathrm{final}} \le 1 + \sum_{t \in (2\mathrm{b})} O\bigl(M^3 j_t \ln(2M)\bigr) = O\bigl(M^4 \ln(2M)\bigr).
+\]
+In particular, $\ln(2 + d_{\mathrm{final}}) = O(\ln M)$, so each step (as well as the two preparation dilations to $B_2^*$ at termination) increases $\ln(1/\rad(B^{(t)}))$ by $O(\ln(2M))$. Summing over $O(M)$ steps yields $\ln(1/\rad(B_2^*)) = O(M \ln(2M))$.
+
+Applying Lemma~\ref{lem:bohr-reg}(1) to $B_2^*$ at termination and combining with $|B_2^*| \le 2/(a\gamma)$ gives
+\[
+ n\left(\frac{\rad(B_2^*)}{8}\right)^{d_{\mathrm{final}}} \le |B_2^*| \le \frac{2}{a\gamma},
+\]
+and taking logarithms yields
+\[
+ \ln n \le \ln\frac{2}{a\gamma} + d_{\mathrm{final}} \ln\frac{8}{\rad(B_2^*)} \ll M + M^4 \ln(2M) \cdot M \ln(2M) \ll M^5 \ln^2(2M),
+\]
+establishing \eqref{eq:group-bound}.
+
+Finally, for an integer $N \ge 3$ and a maximal 3-AP-free subset $S \subseteq [1,N]$ of size $r_3(N)$, embed $S$ into the odd cyclic group $G = \Z/(2N+1)\Z$. Any congruence $x + z \equiv 2y \pmod{2N+1}$ with $x,y,z \in [1,N]$ satisfies $|x+z-2y| \le 2N - 2 < 2N+1$, so it holds as an integer equality, forcing $x=y=z$. Thus $S$ is 3-AP-free in $G$ with density $\alpha_0 = r_3(N)/(2N+1)$, whence $M = \max(2, \ln((4N+2)/r_3(N))) = O(\ln N)$. If $M > \ln N$, then $r_3(N) < (4N+2)/N < 5$ and \eqref{eq:int-bound} is trivial for large $N$. Otherwise $2 \le M \le \ln N$, so $\ln(2M) \ll \ln\ln N$, and \eqref{eq:group-bound} gives
+\[
+ \ln N \ll \ln(2N+1) \ll M^5 (\ln\ln N)^2 \implies M \gg \left(\frac{\ln N}{(\ln\ln N)^2}\right)^{1/5},
+\]
+which rearranges to \eqref{eq:int-bound}.
+\end{proof}
+
+\section{Concluding Remarks, Verification, and Attribution}
+
+\paragraph{Open Gap Toward Erd\H{o}s Problem \#142.}
+Theorem~\ref{thm:main} raises the best-known upper-bound exponent on $r_3(N)$ from $1/6$ to $1/5$, narrowing the gap against the lower-bound exponent $1/2$ \cite{Beh46,EHPS24,ER26}. Nevertheless, the true exponent in $\ln(N/r_3(N))$ remains unknown, and Erd\H{o}s Problem \#142---asking for a relative-error asymptotic equivalent $r_k(N) = (1+o(1))F_k(N)$ for every fixed $k \ge 3$---remains open even for $k=3$. Our method gives no improvement for progression lengths $k \ge 4$.
+
+\paragraph{Formal and Computational Verification.}
+This is an AI-assisted research manuscript prepared for independent mathematical review. The finite-sum tensor representation and Cauchy--Schwarz inequalities of Section~\ref{sec:tensor} have been formally verified in Lean~4.36.0 in the companion file \texttt{Cycle5Tensor.lean} (using only the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}), and the finite arithmetic, tilted inverse-moment identities, and numerical margin bounds in Sections~\ref{sec:sift}--\ref{sec:phase} have been checked in exact rational arithmetic in \texttt{cycle5\_fifth\_check.py}. The full asymptotic iteration and Theorem~\ref{thm:main} are paper proofs and await external peer review and end-to-end formalization.
+
+\paragraph{Acknowledgments and Attribution.}
+This proof builds directly on the sifting and density-increment architecture of Kelley--Meka \cite{KM23}, Bloom--Sisask \cite{BS20,BS23}, and Raghavan \cite{Rag26}, together with classical Bohr regularity \cite{Bou99,TV06}, Sanders' Bogolyubov--Ruzsa and $L^p$ almost-periodicity methods \cite{San11,San12b}, and Croot--Sisask sampling \cite{CS10}. Earlier internal working notes on single-parent sifting, one-difference rare sampling, and harmonic stopping motivated Sections~\ref{sec:prep}--\ref{sec:sampling}.
+
+\begin{thebibliography}{99}
+
+\bibitem{Beh46}
+F.~A. Behrend,
+\emph{On sets of integers which contain no three terms in arithmetical progression},
+Proc. Nat. Acad. Sci. U.S.A. \textbf{32} (1946), no.~12, 331--332.
+
+\bibitem{Blo16}
+T.~F. Bloom,
+\emph{A quantitative improvement for Roth's theorem on arithmetic progressions},
+J. Lond. Math. Soc. (2) \textbf{93} (2016), no.~3, 643--663.
+
+\bibitem{BS20}
+T.~F. Bloom and O.~Sisask,
+\emph{Breaking the logarithmic barrier in Roth's theorem on arithmetic progressions},
+preprint, arXiv:2007.03528 (2020).
+
+\bibitem{BS23}
+T.~F. Bloom and O.~Sisask,
+\emph{An improvement to the Kelley--Meka bounds on three-term arithmetic progressions},
+preprint, arXiv:2309.02353 (2023).
+
+\bibitem{Bou99}
+J.~Bourgain,
+\emph{On triples in arithmetic progression},
+Geom. Funct. Anal. \textbf{9} (1999), no.~5, 968--984.
+
+\bibitem{Bou08}
+J.~Bourgain,
+\emph{Roth's theorem on progressions revisited},
+J. Anal. Math. \textbf{104} (2008), no.~1, 155--192.
+
+\bibitem{CS10}
+E.~Croot and O.~Sisask,
+\emph{A probabilistic technique for finding almost-periods of convolutions},
+Geom. Funct. Anal. \textbf{20} (2010), no.~6, 1367--1396.
+
+\bibitem{Elk11}
+M.~Elkin,
+\emph{An improved construction of progression-free sets},
+Israel J. Math. \textbf{184} (2011), 93--128.
+
+\bibitem{EHPS24}
+C.~Elsholtz, Z.~Hunter, L.~Proske, and L.~Sauermann,
+\emph{Improving Behrend's construction: Sets without arithmetic progressions in integers and over finite fields},
+preprint, arXiv:2406.12290 (2024).
+
+\bibitem{ER26}
+C.~Elsholtz and A.~Roth,
+\emph{A tower of reducible sets and new lower bounds for three-term progression-free sets in $\mathbb{F}_p^n$},
+preprint, arXiv:2611.40206 (2026).
+
+\bibitem{Erd80}
+P.~Erd\H{o}s,
+\emph{A survey of problems in combinatorial number theory},
+Ann. Discrete Math. \textbf{6} (1980), 89--115.
+
+\bibitem{Erd81}
+P.~Erd\H{o}s,
+\emph{On the combinatorial problems which I would most like to see solved},
+Combinatorica \textbf{1} (1981), no.~1, 25--42.
+
+\bibitem{ET36}
+P.~Erd\H{o}s and P.~Tur\'an,
+\emph{On some sequences of integers},
+J. Lond. Math. Soc. \textbf{11} (1936), no.~4, 261--264.
+
+\bibitem{GW10}
+B.~Green and J.~Wolf,
+\emph{A note on Elkin's improvement of Behrend's construction},
+in \emph{Additive Number Theory}, Springer, New York, 2010, pp.~141--144.
+
+\bibitem{HB87}
+D.~R. Heath-Brown,
+\emph{Integer sets containing no arithmetic progressions},
+J. Lond. Math. Soc. \textbf{35} (1987), 385--394.
+
+\bibitem{Hun24}
+Z.~Hunter,
+\emph{New lower bounds for $r_3(N)$},
+preprint, arXiv:2401.16106 (2024).
+
+\bibitem{KM23}
+Z.~Kelley and R.~Meka,
+\emph{Strong bounds for 3-progressions},
+in \emph{2023 IEEE 64th Annual Symposium on Foundations of Computer Science (FOCS)}, IEEE, 2023, pp.~933--973, arXiv:2302.05537.
+
+\bibitem{OBr11}
+K.~O'Bryant,
+\emph{Sets of integers that do not contain long arithmetic progressions},
+Electron. J. Combin. \textbf{18} (2011), no.~1, Paper~59, arXiv:0811.3057.
+
+\bibitem{Rag26}
+R.~Raghavan,
+\emph{Improved bounds for 3-progressions},
+preprint, arXiv:2603.27045v3 (2026).
+
+\bibitem{Rot53}
+K.~F. Roth,
+\emph{On certain sets of integers},
+J. Lond. Math. Soc. \textbf{28} (1953), 104--109.
+
+\bibitem{San11}
+T.~Sanders,
+\emph{On Roth's theorem on progressions},
+Ann. of Math. (2) (2011), 619--636.
+
+\bibitem{San12a}
+T.~Sanders,
+\emph{On certain other sets of integers},
+J. Anal. Math. \textbf{116} (2012), 53--82.
+
+\bibitem{San12b}
+T.~Sanders,
+\emph{On the Bogolyubov--Ruzsa lemma},
+Anal. PDE \textbf{5} (2012), no.~3, 627--655.
+
+\bibitem{Sch21}
+T.~Schoen,
+\emph{Improved bound in Roth's theorem on arithmetic progressions},
+Adv. Math. \textbf{386} (2021), 107801.
+
+\bibitem{Sze90}
+E.~Szemer\'edi,
+\emph{Integer sets containing no arithmetic progressions},
+Acta Math. Hungar. \textbf{56} (1990), no.~1, 155--158.
+
+\bibitem{TV06}
+T.~Tao and V.~H. Vu,
+\emph{Additive Combinatorics},
+Cambridge Studies in Advanced Mathematics, Vol.~105, Cambridge University Press, 2006.
+
+\end{thebibliography}
+
+\end{document}

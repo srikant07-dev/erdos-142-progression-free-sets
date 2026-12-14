@@ -1,0 +1,120 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{24,53,70}
+\definecolor{accent}{RGB}{0,96,101}
+\usepackage[colorlinks=true,allcolors=accent,pdftitle={Progression-free sets in intervals and finite groups},pdfauthor={Research manuscript}]{hyperref}
+\hypersetup{bookmarksnumbered=true}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus 1pt}
+\setlength{\headsep}{6mm}
+\clubpenalty=9000 \widowpenalty=9000
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\color{ink}\scshape Progression-free sets}
+\fancyhead[R]{\footnotesize\color{ink}\nouppercase{\leftmark}}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection.\ #1}{}}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\dossier}[2]{\href{https://github.com/0thernes/erdos-142-frontier-dossier/blob/9a79fe57fe9f820a6bf9f22bde6a8094e817b2ce/lab/#1}{#2}}
+\setcounter{tocdepth}{1}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{accent}\scshape Erd\H{o}s problem 142 \quad $\cdot$ \quad Research manuscript \quad $\cdot$ \quad 14 December 2026}\\[13pt]
+{\LARGE\bfseries\color{ink} Progression-free sets in intervals\\[4pt] and finite groups}\\[10pt]
+{\large Correlation moments, geometric constructions and carries}
+\end{center}
+\begin{abstract}
+Let $r_k(N)$ denote the largest cardinality of a subset of $\{1,\ldots,N\}$ containing no nonconstant $k$-term arithmetic progression. For three terms a density increment argument gives
+\[
+ r_3(N)\le N\exp\!\left(-c\left(\frac{\ln N}{(\ln\ln N)^2}\right)^{1/5}\right).
+\] The main step transfers concentration of an autocorrelation on a square to concentration about the mean on each translated square. This permits a shorter sample in the almost-periodicity argument. On the construction side, we modify a two-state recursion and obtain an explicit fourth-root correction to its logarithmic loss. We also determine the exponential rate of a class of digit restrictions for triples, prove an optimal two-interval statement for lengths seven and eight, and locate a persistent gap between two consecutive progression lengths. The bounds leave the asymptotic equivalents in Erd\H{o}s's question undetermined.
+\end{abstract}
+
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction}
+\markboth{Introduction}{}
+Write $[N]=\{1,\ldots,N\}$. In an abelian group we count a progression $x,x+h,\ldots,x+(k-1)h$ as nonconstant if $h\ne0$. In an interval we may choose $h>0$. A set avoiding such progressions is called $k$-free. The problem posed by Erd\H{o}s \cite{problem,formal} asks for an asymptotic formula at every fixed $k\ge3$. Put
+\[
+ L=\ln N,\qquad D_k(N)=\ln(N/r_k(N)),\qquad
+ \Phi(N)=\big(L/(\ln L)^2\big)^{1/5}.
+\]
+An independently specified expression $F_k(N)$ gives $r_k(N)\sim N e^{-F_k(N)}$ exactly when $D_k(N)-F_k(N)\to0$. This additive precision in the logarithm is much finer than the estimates obtained here. Logarithms are natural unless the base is indicated.
+
+\begin{theorem}[Density bound]\label{thm:upper}
+There is an absolute $c>0$ such that, for all sufficiently large~$N$,
+\[
+ r_3(N)\le N\exp\big(-c\Phi(N)\big). \tag{1}
+\]
+More generally, if a nonempty subset of density $\alpha_0$ of a finite abelian group of odd order $n$ contains only constant three-term progressions, then
+\[
+ \ln n\ll M^5\ln^2(2M),\qquad M=\max\{2,\ln(2/\alpha_0)\}.
+\]
+\end{theorem}
+
+The proof develops the sifting method of Kelley and Meka \cite{KM}, Bloom and Sisask \cite{BS}, and Raghavan \cite{R}. For comparison, Theorem 1.4 of \cite{R} states $D_3(N)\gg(L/\ln L)^{1/6}$. Theorem~\ref{thm:upper} implies $D_3(N)\gg_b L^b$ for each fixed $b<1/5$, including $b=3/16$. The endpoint $b=1/5$ without logarithmic losses does not follow.
+
+\begin{theorem}[Construction]\label{thm:lower}
+Let $\lambda=0.58050965928$ and $A_*=-\ln\lambda$. For all sufficiently large~$N$,
+\[
+ D_3(N)\le \sqrt{8A_*L}+6.135 L^{1/4}+O(\ln L),
+ \qquad \sqrt{8A_*}<2.08585491039 .
+\]
+\end{theorem}
+
+This is a computer-assisted extension of the two-state construction of Deldor14 and Pokulevskii with the certificate of Donahue \cite{Deldor,Pok,Don}. The improvement of the leading term comes from changing the displacement. The secondary term comes from the starting state, the terminal interval, and the weights in the midpoint inequality. A bound on the growth of a fixed recursion is not a bound on arbitrary constructions.
+
+\begin{theorem}[Digit layers]\label{thm:digits}
+Let $q\ge3$ be odd and $r\ge1$. Choose any subset of the base-$q$ digits and any map from this subset into $\{1,\ldots,r\}$. Select a union of complete classes of $d$-digit words according to their label counts. Require that every ordinary three-term progression among the selected integers be affine in each of the $d$ low digits after doubling modulo $q^d$. For fixed $r$, the maximum density in $[0,q^d)$ over all such alphabets, maps and unions is
+\[
+ \left(\frac{\lceil q/2\rceil}{q}\right)^d \exp(o(d))
+\]
+uniformly in $q$. The same conclusion holds if $r^3 2^r=o(d)$.
+\end{theorem}
+
+\begin{theorem}[Longer progressions]\label{thm:long}
+For $k=7,8$ let $L_2=\log_2 N$, $a=\log_2(48/31)$, $\nu_7=1/3$ and $\nu_8=1/6$. Then
+\[
+ r_k(N)\gg N L_2^{-\nu_k} 2^{-6a^{1/3}L_2^{1/3}} .
+\]
+The support of measure $31/48$ used here has maximum measure among unions of one interval per half-circle satisfying the list condition of Section~\ref{sec:long}.
+\end{theorem}
+
+\begin{theorem}[An adjacent pair]\label{thm:gap}
+For one fixed $j\in\{3,\ldots,32\}$ and some $c_0>0$, each fixed $H\ge2$ admits arbitrarily large $Y$ such that
+\[
+ r_j(n)/r_{j+1}(n)\le e^{-c_0\Phi(n)}
+ \qquad(Y^{1/H}\le n\le Y).
+\]
+For this same $j$, $r_{j+1}(N)-r_j(N)\to\infty$ through all integers.
+\end{theorem}
+
+\paragraph{Organization.}
+Theorem~\ref{thm:upper} is proved in Sections 1--7. Section~\ref{sec:information} isolates two features of the cost of the argument. The geometric construction starts in Section~\ref{sec:geometry}. The subsequent results on digit layers and longer progressions are independent of the numerical tower certificate. The adjacent pair uses Theorem~\ref{thm:upper} and O'Bryant's construction \cite{OB}. A final section gives the precise scope of the numerical and formal checks, including a file-by-file attribution of the external inputs.
+
+\paragraph{Status.}
+This is an AI-assisted research draft for independent review. The arguments have undergone internal checks. Neither external refereeing nor formal verification of the full manuscript is claimed.
+
+\clearpage
+\tableofcontents
+\bigskip
+\noindent\textbf{Idea of the upper bound.}
+Suppose that three-term progressions are scarce. A comparison of Fourier moments detects a large autocorrelation. Repeated intersections with translates then produce a set on whose square the autocorrelation has both a small upper tail and a small lower tail. A tensor inequality controls the effect of translating one of the two variables. The translated mean may vary. What matters is that when it drops, the probability of observing a high value is exponentially small in the order of the moment. The sampling argument, in the spirit of Croot and Sisask \cite{CS}, needs to distinguish this probability from one close to unity. It then costs fewer sample points than an estimate of the mean to fixed absolute accuracy. Only a single difference of shifts is needed. The proof does not invoke the single-shift assertion of Theorem 4.9 of \cite{R}.
+\clearpage
+\input{upper}
+\input{information}
+\input{geometry}
+\input{carries}
+\input{lengths}
+\input{boxes}
+\input{sources}
+\end{document}

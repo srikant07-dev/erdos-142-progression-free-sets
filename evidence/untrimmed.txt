@@ -1,0 +1,2 @@
+Theorem 1 Suite 1 PASS: N=4096, lam_lo=0.58028953 (> 116057/200000), R_hi=0.58029078, osc(v/f)<=2.24e-05, c_root=0.494946
+Theorem 1 Suite 2 PASS: S=0.7789, c_s=0.8024, D_*=5.2729 (< 53/10), leading < 2.08659, fourth-root C_4 < 3.80 (vs 13.57)!

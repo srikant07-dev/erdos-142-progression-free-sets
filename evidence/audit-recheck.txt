@@ -1,0 +1,11 @@
+PASS section 1 Bohr regularity constants
+PASS section 2 preparation and boost inequalities
+PASS section 3 sifting and L^p flatness inequalities
+PASS sections 4-5 tensor and rare-sampling inequalities
+PASS section 6 phase lemma and net density increment
+PASS finite group embedding and 2x automorphism checks
+PASS small-|E| Markov edge cases (|E| = 1..31)
+PASS non-Gram counterexample breaking (6) and (7)
+PASS section 7 exact rank and log-reciprocal-radius recurrence
+PASS pure-Fraction convolution identity, L^inf >= L^2^2, and symmetry recentering
+ALL INDEPENDENT VERIFICATION CHECKS PASSED

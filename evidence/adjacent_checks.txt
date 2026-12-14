@@ -1,0 +1,6 @@
+5000 {'planar': 885, 'exact': 3925, 'branch': 190, 'empty': 0}
+10000 {'planar': 1630, 'exact': 7466, 'branch': 904, 'empty': 0}
+15000 {'planar': 2378, 'exact': 10859, 'branch': 1763, 'empty': 0}
+20000 {'planar': 2970, 'exact': 13632, 'branch': 3398, 'empty': 0}
+25000 {'planar': 3669, 'exact': 15183, 'branch': 6148, 'empty': 0}
+PASS: all 25220 nodes; root covered; exact leaf 8000000 / 46656000 {'planar': 3674, 'exact': 15183, 'branch': 6363, 'empty': 0}

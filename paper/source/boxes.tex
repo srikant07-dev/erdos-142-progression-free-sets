@@ -1,0 +1,112 @@
+\section{Four terms and boxes with antipodal centers}\label{sec:boxes}
+
+A four-term progression admits a different convexity test. For a real function $F$ define
+\[
+ \mathcal D F(x,h)=F(x)+F(x+3h)-F(x+h)-F(x+2h).
+\]
+We study open boxes in $\T^d$ with centers $x/2$, $x\in\{0,1\}^d$, and radii $0<R_{x,i}\le1/4$ on occupied labels. Assume there is a function $F$ on their union $T$ with $\mathcal D F>0$ whenever the progression lies in $T$ and $2h\ne0$. These are restrictions on a geometric model. The value of $r_4$ itself is subject to no such assumption.
+
+\subsection{A sharp product estimate}
+\begin{proposition}
+If all $2^d$ labels are occupied, then $\mu(T)\le(5/9)^d$. Equality is attainable.
+\end{proposition}
+
+\begin{proof}
+On an axis along which a label has an occupied neighbor, its radius cannot exceed $1/6$. Otherwise the points at offsets $1/6,1/2,5/6$ from its center on this axis lie in the union. On the cyclic progression of period three the three defects sum to zero.
+
+For any two distinct occupied labels $x,y$, let $D$ be the coordinates where they differ. For at least one $i\in D$,
+\[
+ R_{x,i}\le 1/9,\qquad\text{or}\qquad
+ R_{y,i}\le 1/9,\qquad\text{or}\qquad
+ R_{x,i}+R_{y,i}\le5/18 .
+\]
+Indeed, if all three inequalities fail on every such axis, put $r=R_{x,i},s=R_{y,i}$ and choose an offset
+\[
+ t_i\in(1/9-r,r-1/9)\cap(1/6-s,s-1/18).
+\]
+The strict assumptions make the intersection nonempty. Relative to the first center, the translates $t_i+j/9$ are in the first interval for $j=-1,0,1$ and the second for $j=3,4,5$. Use the common center elsewhere. The three progressions of indices modulo nine
+\[
+ (4,0,5,1),\qquad (8,1,3,5),\qquad (0,4,8,3)
+\]
+have nonzero doubled steps, yet their defects sum to zero.
+
+With full occupancy the cap $1/6$ makes the last alternative valid on a witnessing coordinate in all cases. Choose one such coordinate for each pair. Raise radii below $1/9$ to $1/9$, preserving all chosen sum inequalities. Write the new radii as $1/9+t_{x,i}/18$, where $0\le t_{x,i}\le1$. Independently for each $i$ draw $U_i$ uniform on $[0,1]$. Round to $1/6$ if $x_i=0$ and $U_i<t_{x,i}$, or if $x_i=1$ and $U_i>1-t_{x,i}$. Otherwise round to $1/9$. The expected volume is unchanged by rounding, and no pair is simultaneously high on its witnessing coordinate.
+
+If $H_x$ denotes the set of high coordinates, at most one vertex of each face with varying coordinates $S$ has $S\subseteq H_x$. Hence the rounded volume is at most
+\[
+ 2^d\sum_{S\subseteq[d]}(1/9)^{d-|S|}(1/18)^{|S|}2^{d-|S|}
+ =(5/9)^d .
+\]
+Taking expectations proves the upper bound.
+
+For equality take the Cartesian power of the union of the arcs $(-1/6,1/6)$ and $1/2+(-1/9,1/9)$. Write a point as $\ell/2+u$ modulo one with $\ell\in\{0,1\}$ and $u$ in the indicated centered interval. The single-coordinate function $f=u^2+\ell$ satisfies
+\[
+ \mathcal D f(x,h)\ge\|2h\|_{\T}^2 .
+\]
+To check this, let $D_j=u_j-2u_{j+1}+u_{j+2}$ for $j=0,1$. They are half-integers of magnitude less than $2/3$. If $D_0=0$ then $|2u_2-u_1|=|(3u_2-u_0)/2|<1/3$, giving $|D_1|<1/2$. Reversal gives the converse. When both vanish the labels two positions apart agree, and the quadratic contribution is $4v^2$ for real offset step $v$, with $2v=2h\bmod1$. Otherwise each triple has opposite endpoint labels. Its middle cannot be in the narrower arc, since then $|D_j|<1/6+3/9=1/2$. Thus the word is $1001$ and the defect is at least $2-2/36$. Sum the coordinate functions.
+\end{proof}
+
+This also gives
+\[
+ r_4(N)\gg N(\ln N)^{1/4}\exp\!\big(-\sqrt{8\ln(9/5)\ln N}\big).
+\]
+Indeed the summed potential has variance $O(d)$ under normalized product measure. Retain a fixed fraction in an interval of length $O(\sqrt d)$ and divide it into bands of width $w=dN^{-2/d}/(64\pi\exp(1))$. Some band has mass $\gg(5/9)^d w/\sqrt d$ when $d$ is nearest $\sqrt{2\ln N/\ln(9/5)}$. As in Section 10, a Haar slope avoids the balls of squared radius $2w$ for every doubled step $2j$ with $1\le j<N$. Translation averaging gives the assertion. Theorem~\ref{thm:lower} and $r_4\ge r_3$ give a better leading coefficient. The interest here is the sharp geometric statement.
+
+\subsection{Six occupied labels in dimension three}
+Encode labels by the integers $0,\ldots,7$ with bit zero least significant. If the missing labels are at Hamming distance two or three, take them to be $\{0,3\}$ or $\{0,7\}$ respectively. We denote these two cases by D2 and D3.
+
+\begin{proposition}[Computer-assisted bounds]
+Under the strict defect hypothesis,
+\[
+ \mu(T)\le236/1215\quad\text{in D2},\qquad
+ \mu(T)\le757/3645\quad\text{in D3}.
+\]
+\end{proposition}
+
+\begin{proof}
+We give the finite reduction so that only a small rational computation is required. In a planar slice through the centers, translate and permute coordinates to write the three occupied centers as $0=(0,0)$, $1=(1/2,0)$ and $2=(0,1/2)$. Put $X_i,Y_i$ equal to 180 times their respective radii. The initial polytopes are given by nonnegativity and
+\[
+ X\le(30,30,45),\quad X_0+X_1\le50,\qquad
+ Y\le(30,45,30),\quad Y_0+Y_2\le50 .
+\]
+These follow from the occupied-neighbor argument and the nine-point test. The following patterns cannot occur. The entries in the last column are labels required at the listed indices of $z+ih/q$.
+\begin{center}\small
+\begin{tabular}{cccc}
+\toprule
+$q$ & $h$ & indices & labels\\
+\midrule
+5 & $(1,1)$ & $0,1,2,3$ & $1122$\\
+9 & $(1,1)$ & $-1,0,1,3,4,5$ & $111222$\\
+5 & $(1,2)$ & $0,1,2,3$ & $1202$\\
+3 & $(1,1)$ & $0,1,2$ & $012$\\
+5 & $(1,2)$ & $0,1,2,3$ & $0211$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $q=3,9$ use the cancellations above. For $q=5$ use $(0,1,2,3)$ and $(1,3,0,2)$. On each axis translate the prescribed center back by $ih/q$, lifting it within distance $1/2$ of the first such center. Feasibility requires an intersection of open intervals on that axis. Since all radii are at most $1/4$, these are the only possible lifts. Nonoccurrence thus requires some pair of centers on one axis to have separation at least the sum of their radii. This gives a finite disjunction of closed linear inequalities.
+
+Let $H(a,b,c)$ be the maximum of $(aX_0Y_0+bX_1Y_1+cX_2Y_2)/8100$ under these five disjunctions and initial constraints. Extra restrictions will be indicated explicitly. On each branch fix one inequality of an unsatisfied disjunction and maximize on the product of the two resulting polytopes. A bilinear objective attains a maximum at a pair of vertices, by optimizing in one factor at a time. Enumerate triples of independent tight inequalities over the rationals and retain feasible vertices. If a maximizing pair violates a disjunction, branch on all its alternatives. Otherwise it certifies the optimum of the branch. This terminates because each selected disjunction is then satisfied throughout that child.
+
+Slice perpendicular to a chosen axis. Its weights are $u=36R$ on this axis, so the total volume is bounded by the sum of the two planar optima divided by 18. Adjacent labels on this axis have weights at most 6 and sum at most 10. Each feasible pair is dominated by a convex combination of $(4,6)$ and $(6,4)$. We may test just these endpoints by convexity and monotonicity of the support function.
+
+In D2, choose a witnessing axis for $(1,2)$, say bit zero by symmetry. The slices are $(6,2,4)$ and $(5,1,7)$, in corner and leaf order. If both witness weights are at most 6, their sum is at most 10. Otherwise exchange the labels by bitwise translation by 3 if needed, so label 2 has weight above 6 and label 1 has weight at most 4. Label 2 then has radius at most $1/6$ on bit one, since otherwise the diagonal with offsets $\pm1/6$ on both differing axes and center 1 gives a period-three contradiction. In the first slice this is the additional constraint $Y_1\le30$.
+
+In D3 each label has one axis lacking an adjacent partner. If some such radius is at most $34/180$, slice perpendicular to that axis. This label is the corner of its slice, of weight at most $34/5$. Otherwise both planar slices satisfy $X_2,Y_1\ge34$ on the unpaired axes. Importantly, we have made no assumption that an antipodal pair admits a nine-point witness on its own unpaired axis.
+
+The exact maxima below use $u,w\in\{4,6\}$ independently, with the indicated modifications only on the marked factors. A superscript $+$ imposes $Y_1\le30$ and a superscript $-$ imposes $X_2,Y_1\ge34$.
+\begin{center}\small
+\begin{tabular}{llr}
+\toprule
+Case & expression before division by 18 & maximum after division\\
+\midrule
+D2 & $H(u,6,w)+H(10-w,4,10-u)$ & $217/1215$\\
+D2 & $H^+(u,9,w)+H(10-w,4,10-u)$ & $236/1215$\\
+D3 & $H(34/5,u,w)+H(9,10-u,10-w)$ & $3784/18225$\\
+D3 & $H^-(9,u,w)+H^-(9,10-u,10-w)$ & $757/3645$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the first row the alternative assignment $(4,6)$ to the witness pair interchanges the two slices by bitwise translation by 3. The supplied \file{box_replay.py} performs this enumeration. Taking the larger entry in each case proves the proposition.
+\end{proof}
+
+The target $(5/9)^3=125/729$ remains below both estimates. The adjacent missing pair has a separate certificate, discussed below. The three distances must be distinguished because a symmetry of the cube preserves the relation between an antipodal pair and its unpaired axis.

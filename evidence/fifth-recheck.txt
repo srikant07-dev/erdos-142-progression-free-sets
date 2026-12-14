@@ -1,0 +1,3 @@
+PASS scalar bounds and failed regularity control
+PASS tilted inverse moment 3030 examples including 1056 with zero pairs
+PASS translated Gram estimates 22437 cases, 16848 changed means. Non-Gram control fails.

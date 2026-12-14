@@ -1,0 +1,9 @@
+# Attribution of sources and data
+
+Appendix B of the paper gives the method-by-method account and the references give the mathematical sources. The links below identify the revisions consulted.
+
+* [State of the Frontier](https://github.com/0thernes/erdos-142-state-of-the-frontier/tree/097e3a6b6105de1cc937644c0be2fc26089846d2) by Alexander Stephen Donahue was used to check scope, conventions and bibliographical context.
+* [Frontier Dossier](https://github.com/0thernes/erdos-142-frontier-dossier/tree/9a79fe57fe9f820a6bf9f22bde6a8094e817b2ce) by Alexander Stephen Donahue supplied the envelope comparison, the five-term lifting method, adjacent windows, persistence and the three-part estimate. Its discussion of differences of shifts also informed the investigation. The angular recursion is due to Deldor14. The displacement and numerical witness are credited to Danil Pokulevskii (555tery).
+* [Ten Frontiers](https://github.com/0thernes/erdos-142-ten-frontiers/tree/30528345af76f4597fff1fab317832fef6ad5cdd) by Alexander Stephen Donahue supplied the finite counting and variance comparisons. Its companion files can be obtained at that revision.
+
+The directory `checks/.replay_9a79fe57/` contains the four source files `Certificate.lean`, `check.py`, `generate.py` and `independent_dual.py` from the [Dossier tower directory](https://github.com/0thernes/erdos-142-frontier-dossier/tree/9a79fe57fe9f820a6bf9f22bde6a8094e817b2ce/lab/tower_envelope), with the Dossier's Apache 2.0 license in `LICENSE-DOSSIER.txt`. The bundled binary was regenerated with the published generator. The modifications to the mathematical construction in Sections 9 and 10 are implemented in separate project files. The upstream license is included for the upstream material. No endorsement by the cited authors is implied.

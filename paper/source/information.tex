@@ -1,0 +1,142 @@
+\section{Moment orders and the entropy of relations}\label{sec:information}
+
+\subsection{A limitation of the moment schedule}
+The two logarithms in the bound for $\ln n$ have different origins. One comes from shrinking inherited radii. For the other, consider the following estimate with all potential stopping positions allowed.
+Bound the initial order by a constant times $M$, write \(S_j=M+\sum_{i=1}^j q_i\) for arbitrary positive orders, and suppose every stopping position up to $J$ is to be covered using the gross estimate \(h\lesssim MS_j\), moment of size at most \(\min(q_j,q_{j+1})\), and logarithmic gain proportional to $j$. Define
+\[
+ K=\max_{1\le j\le J}
+ \frac{S_j^2}{Mj\min(q_j,q_{j+1})}.
+\]
+This is the worst ratio of the quadratic part of the rank estimate to \(M^3j\), with absolute factors suppressed. Then \(K\ge\frac12\sum_{j=1}^J 1/j\). In fact \(b_j=\min(q_j,q_{j+1})\le S_j\) and \(S_{j+1}\ge S_j+b_j\). Hence
+\[
+ \frac{1}{KMj}\le\frac{b_j}{S_j^2}
+ \le 2\left(\frac1{S_j}-\frac1{S_{j+1}}\right).
+\]
+Sum and use \(S_1\ge M\). For \(J\asymp M\) the harmonic choice in the proof attains this order. The argument permits nonmonotone schedules. It bounds what can be certified by these worst-case estimates. It proves no necessity for actual sets or actual stopping times.
+
+
+\subsection{A weighted inequality for signs}
+We next give a complementary estimate for moments supported on sparse relations. This argument is independent of the tensor step in Theorem~\ref{thm:upper}. In this section letters denoting random variables are local to the argument.
+
+\begin{proposition}
+
+
+Let the index set be finite. For every subset $T$ in a finite nonempty family of subsets of size at most $k$, give a positive weight \(w_T\) and a complex coefficient \(c_T\). Allow the empty set. Let the \(\varepsilon_i\) be independent uniform signs. For even integer \(p\ge2\), define
+\[
+ B=\sum_T |c_T|^2/w_T,\qquad
+ \Lambda=\max_{|S|\le k(p-1)}\sum_{T\subseteq S} w_T.
+\]
+Then
+\[
+ \boxed{\displaystyle
+ \left\|\sum_T c_T\prod_{i\in T}\varepsilon_i\right\|_p
+ \le 2^{k/2}\sqrt{B\Lambda}.}                              \tag{8.1}
+\]
+\end{proposition}
+There are no disjointness conditions on the subsets. The linear dependence of the vertex budget on $p$ is necessary for fixed positive $k$, even for degree one. With $p$ singleton sets, all coefficients and weights one, the all-positive event shows the norm is at least \(p/2\). Thus for a fixed prefactor the vertex budget must be at least a constant times $p$.
+
+\paragraph{An entropy inequality.}
+
+Use natural logarithms, finite random variables, and omit zero masses. Write $H$ for Shannon entropy. All entropy inequalities used here follow from the chain rule and nonnegative relative entropy, the latter from Jensen. In particular if a variable $X$ is supported on a set of total weight $W$ with positive weights $w$, then
+\[
+ H(X)+\mathbb E\log w(X)\le\log W                             \tag{8.2}
+\]
+by comparison to the normalized weights.
+
+Suppose $U$,$V$ are two observations of $X$ and \(Z=(X,D)\) augments $X$ by one more variable $D$. Assume $D$ is determined by $X$ and $U$. Draw \(U',V'\) independently conditional on $Z$, from the original respective conditional laws given $Z$. Then
+\[
+ H(X\mid U)+H(X\mid V)-H(X)
+ \ \le\ H(X\mid U',V')+H(D\mid X).                          \tag{8.3}
+\]
+Indeed \(H(X\mid U',V')=H(Z\mid U',V')\) by determinism. Conditional independence and preservation of both marginal pairs give
+\[
+ H(Z\mid U',V')=H(Z\mid U)+H(Z\mid V)-H(Z)+I(U';V').
+\]
+The two conditional terms are at least the corresponding conditional entropies of $X$. Expanding \(H(Z)\) proves (8.3). The observations are resampled conditional on the \emph{full pair} \((X,D)\). Sampling them unconditionally or assuming they were independent in the original experiment would give different formulas.
+
+\paragraph{Proof of the proposition.}
+
+Expand the $p$-th absolute moment and take absolute values termwise. Only ordered lists \((T_1,\ldots,T_p)\) in which each vertex has even multiplicity remain. Let $C$ be the sum of \(\prod_i |c_{T_i}|\) over such lists. We may assume \(C>0\), discard zero coefficients, and use the probability law proportional to these products. Thus
+\[
+ \log C=H(T_1,\ldots,T_p)+\sum_i\mathbb E\log |c_{T_i}|.
+\]
+
+For position $i$ put \(X=T_i,\ U=(T_j)_{j<i},\ V=(T_j)_{j>i}\). Let $D$ be the subset of $X$ occurring in the union of $U$. Every element of \(X\setminus D\) occurs in $V$ by even multiplicity. After the resampling of (8.3), every element of $D$ still occurs in \(U'\), and every element of \(X\setminus D\) still occurs in \(V'\). The combined union has size at most \(k(p-1)\). Thus conditionally on \(U',V'\), the possible $X$ have total weight at most \(\Lambda\). The resampled whole list need not have even multiplicities. Only the inclusion for $X$ is used.
+
+Apply (8.2) conditionally to the weight $w$, use \(H(D\mid X)\le k\log2\), and apply (8.2) to the original marginal of $X$ with weights \(|c_T|^2/w_T\). This gives
+\[
+ H(X\mid U)+H(X\mid V)+2\mathbb E\log|c_X|
+ \le \log\Lambda+k\log2+\log B .
+\]
+Sum over $i$. The two chain rules in opposite orders give \(2\log C\) on the left, proving (8.1). The argument needs only that each occurring vertex occur at least twice, so it bounds the larger positive list sum with no singleton vertex. The entropy of the auxiliary subsets contributes \(\sum_i H(D_i\mid T_i)\), which can be smaller than \(pk\log2\).
+
+
+\subsection{A necessary information cost for a residual spectrum}
+
+We now return to the notation of Sections 2--6. For this auxiliary argument use a fresh even moment order $p$. Our aim is to quantify the dependence required to reconstruct a frequency from two parts of an additive relation when no small family of generators captures enough mass.
+
+
+Take the sets and parameters from Section 3. In particular \(h\ll M^2\) and \(1/a\le e^M\). Put
+\[
+ W_g=\beta|\mathbb E_{A'}g|^2,\qquad x_g=|\mathbb E_E g|.
+\]
+Then \(\sum W_g=1/a\) and \(\sum W_g x_g^2>1.006\) by (5) and the lower bound for \(\sigma\). Fix \(0<\eta<2\), \(m=\lceil M^{4-\eta}\rceil\) and $p$ the smallest even integer at least \(h+2\). We work for sufficiently large $M$. Take \(\ell=\lceil p(2M+20)\rceil\) and $R$ a regular dilation of $U$ at relative width between \(1/(800\ell(d+1))\) and \(1/(400\ell(d+1))\), where $d$ is inherited rank. Write \(\Gamma\) for its half-spectrum. Let $Z$ be the expansion of $U$ by factor \(1+1/(400(d+1))\) obtained by enlarging its radius, with the uniform law on this enlargement convolved with \(\ell\) independent uniforms on $R$. The enlargement need not itself be regular. Then \(\mu_E\le 2e^h Z\) and \(|\mathbb E_Z g|\le2^{-\ell}\) off \(\Gamma\).
+
+Put \(r=p\) or more generally take any integer \(p\le r\le m/4\). Fix an integer coefficient bound \(1\le b\le M^{10}\). For a list $J$ of at most $r$ frequencies put
+\[
+ C(J)=\Gamma+\{\textstyle\sum_{j\in J} n_j j: |n_j|\le b,\ n_j\in\mathbb Z\}.
+\]
+Repeated indices are allowed. There is either a density increment with at most $m$ extra frequencies and net factor \(1+2^{-12}\), or after discarding a set of $W$ mass less than \(1+1/512\) there is a residual family $T$ with
+\[
+ B=\sum_T W_g x_g^2>1/256,\qquad
+ \max_{|J|\le r} W(T\cap C(J))\le \lambda=4r/m.               \tag{8.R1}
+\]
+In the latter case the inequalities below hold. Here and below $W(S)=\sum_{g\in S}W_g$. We call each set $C(J)$ a packet. The sets used in the deletion may be chosen successively.
+
+Indeed remove entire residual packets of mass above \(\lambda\) until the union reaches \(1+1/512\) or no such packet remains. Throughout this argument the initial alphabet consists only of frequencies with positive \(W_g x_g\). This restriction preserves the energy. In the first case at most \(\lfloor(1+1/512)/\lambda\rfloor+1\) lists suffice, using at most $m$ frequencies. On a same-list dilation of $R$ of relative width \(c/(d+1)\) its half-spectrum has phase deviation below \(2^{-16}\) for small absolute $c$, as in Section 6. Impose tolerance \(2^{-16}/(rb)\) on the selected generators and use a common regular radius. Every selected packet has deviation at most \(2^{-15}\), so Parseval and convolution contraction give the net factor at least
+\((1-2^{-11})(1-2^{-15})^2(1+1/512)>1+2^{-12}\).
+Recenter the actual restricted free set. All log-radius costs are \(O(\log(2+(d+1)M))\), including preparation. Otherwise (8.R1) follows by subtracting at most the removed mass from the original energy.
+
+\paragraph{A distribution on relations.}
+
+On $T$ let \(c_g=W_g\overline{\mathbb E_Eg}\), \(f=\sum_T c_g g\). Since \(\mathbb E_E f=B\), the $p$-th absolute moment under $Z$ is at least \((B/e)^p\). Expand it with signs \(s_i=+1\) on the first half and \(-1\) on the rest. The contribution in absolute value outside \(\sum s_i g_i\in\Gamma\) is at most \(2^{-\ell}(\sum|c_g|)^p\le2^{-\ell}e^{Mp}\le (B/e)^p/2\). Thus summing products \(\prod_i|c_{g_i}|\) on just the indicated relations gives a total
+\[
+ C\ge (B/e)^p/2 .
+\]
+We pass to absolute weights only for this necessary condition after the lower estimate using the actual complex coefficients. Let $P$ be the probability proportional to these products on those ordered relations. In particular the prescribed distribution depends on the prepared sets and on the pruning. At each position $i$ write \(X_i=g_i\), \(U_i=(g_j)_{j<i}\), \(V_i=(g_j)_{j>i}\).
+
+\paragraph{Recombining the observations.}
+
+For each $i$ we may choose \emph{any} new joint law of \(X_i,U_i',V_i'\) preserving both \((X_i,U_i)\) and \((X_i,V_i)\) marginal laws of $P$. There is no consistency requirement between different $i$. Choose an arbitrary list \(J_i(u,v)\) of at most $r$ frequencies from the pair of observations. There is no requirement they belong to that pair. The list must be fixed by $u$,$v$ alone. Write
+\[
+ e_i=\Pr[X_i\notin C(J_i(U_i',V_i'))],\quad
+ I_i=I(U_i';V_i'\mid X_i),\quad
+ N_i=I(U_i';V_i').
+\]
+All information quantities use natural logs and the new law. Write \(\bar e=p^{-1}\sum e_i\), \(H_2\) for binary entropy in nats. Then
+\[
+ \boxed{\quad
+ \frac1p\sum_i(I_i-N_i)
+ + H_2(\bar e)+\bar e\log(1/(a\lambda))
+ \ \ge\ \log(B/\lambda)-2-2\log2/p .
+ \quad}                                                     \tag{8.R2}
+\]
+In particular for \(r=p\) every perfect recovery of membership in such a set costs on average at least \((2-\eta)\log M-O(1)\) in \emph{conditional} mutual information. In the independent recombination given \(X_i\) every rule has \(\bar e\gg_\eta(\log M)/M\) for sufficiently large $M$. The theorem is about a quantitative lower bound on failure, with no claim that this probability tends to one.
+
+To prove (8.R2) note the exact identity
+\[
+ H(X_i\mid U_i)+H(X_i\mid V_i)-H(X_i)
+ = H(X_i\mid U_i',V_i')+I_i-N_i.
+\]
+It follows by expanding the entropies, and needs just the two marginals. Conditionally on the new observations, split the alphabet into success and failure. By the entropy inequality for a weight of bounded mass, the successful part uses \(\lambda\), the other part at most \(1/a\). Averaging and using concavity gives
+\[
+ H(X_i\mid U_i',V_i')+\mathbb E\log W_{X_i}
+ \le \log\lambda+H_2(e_i)+e_i\log(1/(a\lambda)).
+\]
+An empty part is ignored. Also
+\(H(X_i)+\mathbb E\log(|c_{X_i}|^2/W_{X_i})\le\log B\).
+Add the bounds, use the identity, and sum both entropy chain rules to get
+\[
+ 2\log C\le p(\log B+\log\lambda+H_2(\bar e)+\bar e\log(1/(a\lambda)))+\sum_i(I_i-N_i).
+\]
+The lower bound on $C$ proves (8.R2). When \(r=p\), \(p=O(M^2)\) implies the stated logarithmic lower bound. As \(\log(1/(a\lambda))\le M+4\log M+1\), independent recombination gives the asserted failure bound even on dropping the nonpositive terms. All quantities remain finite on the indicated domains.

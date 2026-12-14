@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Cite the exact revision reviewed. The repository account identifies the maintainer."
+title: "Progression-free sets in intervals and finite groups"
+type: generic
+authors:
+  - name: "Erdős 142 progression-free sets project"
+repository-code: "https://github.com/srikant07-dev/erdos-142-progression-free-sets"
+version: "2026-12-14-review"

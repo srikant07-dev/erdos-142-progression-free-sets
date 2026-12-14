@@ -1,0 +1,29 @@
+Running lean --version
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Running lean -DwarningAsError=true lean\Cycle1Height.lean
+'Cycle1Height.half_target_impossible' depends on axioms: [propext, Quot.sound]
+'Cycle1Height.negative_wrap_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycle1Height.seam_surplus' depends on axioms: [propext, Quot.sound]
+'Cycle1Height.wrap_surplus' depends on axioms: [propext, Quot.sound]
+'Cycle1Height.rate_separation' does not depend on any axioms
+'Cycle1Height.ordered_negative_wrap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycle1Height.ordered_half_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycle1Height.ordered_seam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycle1Height.ordered_clipped_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycle1Height.square_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Running lean -DwarningAsError=true lean\Cycle2Geometry.lean
+'Cycle2Geometry.centered_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycle2Geometry.diff_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycle2Geometry.same_chart_surplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycle2Geometry.same_chart_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycle2Geometry.other_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Running lean -DwarningAsError=true lean\Cycle5Tensor.lean
+'Cycle5Tensor.tensor_representation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycle5Tensor.moment_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycle5Tensor.tensor_cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycle5Tensor.difference_cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Running lean -DwarningAsError=true lean\FrontierCarry.lean
+'FrontierCarry.exceptional_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierCarry.other_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrontierCarry.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS lean

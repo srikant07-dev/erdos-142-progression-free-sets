@@ -1,0 +1,169 @@
+\section{A two-state construction}\label{sec:geometry}
+
+We prove Theorem~\ref{thm:lower}. We use the geometry of \cite{Deldor}, the parameters and witness of \cite{Pok}, and the enclosure in \cite{Don}. We describe the change in the operator explicitly, since comparison of the two numerical rates is meaningful only after specifying the operator.
+
+\subsection{Displacement and recursion}
+Write $\T=\mathbb R/\mathbb Z$ with representatives in $[0,1)$. In this section $k$ denotes a breakpoint and $d_0$ a scalar parameter. Set
+\[
+ a=.673114,\quad k=4679/16384,\quad r=k+1/256,\quad b=a/(2k),\quad g=b-2a.
+ \]
+\[
+ (e,h,c,d_0)=10^{-6}(-1711,1723,916,-26).
+\]
+For \(s\in[-3/8,5/8]\), \(t\in[-5/4,3/4]\), let \(C=et+b(s-k)\). The original displacement \(v\) equals \(gs+et\) up to \(s=1/4\), then \(C\) to \(k\), then \(et+256(s-k)(ht+cr+d_0)\) to \(r\), then \((e+h)t+cs+d_0\). For \(s\ge1/4\) we have \(v\le C\).
+
+Put \(\ell=.00081\), \(u=.00084\). For \(s\ge1/4\) use
+\[
+             v'=\min\{C,\ \max\{\ell s,\ \min\{us,v\}\}\}.
+\]
+Keep \(v'=v\) below that strip. The pieces of $v$ agree at the joins by $bk=a/2$ and $256(r-k)=1$. Denote the original operator by \(T\) and the new one by \(P\). Both have integrals of the form
+\[
+ \frac1{2a}\int_A^B f(z,s)\,dz+\frac1{4a}\int_E^D f(z,-2s)\,dz
+\]
+with \(A=v-a/3,\ B=A+2a(1/2+\min(0,s)),\ D=-2A,\ E=D-4a\min(1/4,\max(0,s))\) and \(v'\) substituted in \(P\).
+
+The new angular offset \(p'=(v'-gs-et)/(2a)\) is a minimum or maximum of the corresponding offsets for \(C,\ell s,us,v\). The first is \(s-1/4\), and both linear candidates give positive offsets below \(1/4\) on this strip by their corner values. Thus \(0\le p'\le(s-1/4)_+\) and \(p'<1/4\). Each offset is 2-Lipschitz in the sup norm there, and \(p'=0\) at the left boundary. All state updates in terms of the legal angular coordinate are unchanged. Where the displacement changes on \([1/4,k]\), \(v=C>\ell s\), so \(|v|\le .0022\). On \([k,5/8]\) this bound follows at the old piece corners. Therefore whenever there is a change, the full segment from \(v\) to \(v'\) lies in \([-.0022,.0022]\). All four resulting endpoints remain in the state interval, since they are within .005 of \(-a/3\) or \(2a/3\). Elsewhere original legality applies.
+
+For completeness we describe the angular region underlying $P$. At state $q=(s,t)$ write the remaining point as $(y,x)$, where $y\in[0,1)$ is the current angular coordinate and $x$ is the tail. Let
+\[
+ Mq=(gs+et,s),\quad b_0=(a,0),\quad \tau=(1/2,\ldots,1/2).
+\]
+On a nonterminal row require $p'(q)<y<\min(3/4+p'(q),1/2+s)$. Split at $1/2+p'(q)$ and omit the dividing point. The maps on the two branches are
+\[
+ \begin{array}{c|cc}
+ & \text{new tail} &\text{new state}\\ \hline
+ \text{low}&x&Mq+b_0(2y-1/3)\\
+ \text{high}&\tau-2x&-2Mq+b_0(8/3-4y).
+ \end{array}
+\]
+The angular widths are $1/2+\min(0,s)$ and $\min(1/4,\max(0,s))$, by the bounds on $p'$. The tail maps preserve Haar probability. Changing variables from $y$ to the first coordinate of the new state gives exactly the two integrals defining $P$. We trim each nonempty interval by $\epsilon=4.9\cdot10^{-13}$ at both ends, discarding it if its width is at most $2\epsilon$, and write $P_\epsilon$ for the resulting operator.
+
+\subsection{The original interpolation certificate}
+We recall how the finite comparison of \cite{Don} is used. Let $f_{\rm raw}$ be the bilinear interpolation of the $32769\times129$ nodal array, before normalization. In the next three items only, write $f=f_{\rm raw}$ and $b_{\rm ref}=.58050965$.
+\begin{itemize}
+\item For a row of values \(w_j\), the integral up to grid position \(i+d/q_0\) in grid units is half the sum of the previous adjacent pairs plus \(w_i d/q_0+(w_{i+1}-w_i)d^2/(2q_0^2)\). Use no fractional term at the last knot. Linear interpolation of the two child rows commutes with integration. Child row coordinates at column $i$ are \(56+i/512\) and \(128-i/256\), hence do not cross an interior child knot inside a parent grid cell. The factor for converting the weighted sum of primitives to $T$ is \(1/(4a\cdot32768)\). The replay computes exact nodal residuals \(Tf-b_{\rm ref}f\), rounded outward to hundred-thousandths.
+\item In grid coordinates a primitive with endpoint $X$ and child ordinate $u$ has pure column second derivative \(f_1(X,u)X_1^2+2 f_2(X,u)X_1u'\) and pure row second derivative \(f_1(X,u)X_2^2\) within each smooth piece. Both $X$ and $u$ are affine along a coordinate line, the latter constant in the second direction. At endpoint crossings the first line derivatives agree by continuity of $f$ and the integrated row interpolation. At a child knot use the one-sided formula on the closed parent cell. A constant endpoint at a grid knot causes no derivative term from endpoint motion. For a unit interval, a second derivative bounded above by $C$ puts the chord at most \(\max(C,0)/8\) above the function, by subtracting a quadratic. Interpolating each coordinate consecutively adds the two bounds. For a lower bound use the maximum of zero and both signed extremal slopes multiplied by the endpoint coefficient, and absolute values for the mixed term. The four coefficients are \(-2,2,-1,1\), their common factor \(1/(4a\cdot32768)\). Apply the other sign for the upper bound. The term \(b_{\rm ref} f\) interpolates exactly. Corner ranges contain every endpoint on the entire band. These are the operations in the source replay's band routine, with no estimate across a strip cut.
+\item A step correction depending only on $s$ has a continuous piecewise linear primitive. Its extrema on each endpoint range are attained at endpoints or intervening knots, including when the correction changes sign. The source checker encloses each signed endpoint contribution in this way. Using a half-open band convention with the final right endpoint included does not change the integrals.
+\end{itemize}
+
+The parent cells have width $1/32768$ and height $1/64$. If $m,M_0$ bound $f_{\rm raw}$ in one of the 514 bands and $R_-,U,S_-$ are fields $4,6,8$ of the certificate row (counting from zero), put
+\[
+ f=10^{-10} f_{\rm raw},\qquad G=f+10^{-13}U,\qquad \rho=.58050965794 .
+\]
+The fields bound the residual, specify the correction and bound its image, respectively. The check is
+\[
+ 10^{10}(TG-\rho G)\ge
+ \frac{R_-+S_-}{10^6}-(\rho-b_{\rm ref})M_0-\frac{\rho U}{1000}\ge0 .
+\]
+Together with the band extrema this gives $0<\inf G\le G\le1$. The integral comparison uses worst-case interpolation errors throughout each cell. A check at the nodes alone would not suffice.
+
+\subsection{The gain from changing the displacement}
+The step correction has absolute value at most \(23/10^{10}\). On \(s\ge1/4\), denote \(A_0=-a/3,\ B_0=2a/3\), and view the operator at a point as a function of displacement \(z\). Its derivative applied to \(f\) is
+\[
+ J(z)=\frac{f(B_0+z,s)-f(A_0+z,s)+f(A_0-2z,-2s)-f(B_0-2z,-2s)}{2a}.
+\]
+The verifier checks \(.002744s\le J(0)\le .002746s\) for \(s=i/128\), \(32\le i\le80\). These include every child row knot for either child ordinate. Affine interpolation gives the bounds in between. It checks on every intersecting grid cell that the slopes in the first variable within .005 of \(A_0\) belong to \([1.477,1.503]\), and those near \(B_0\) to \([-.00002,0]\). Hence
+\[
+                  -3.36\le J'(z)\le-3.28
+\]
+almost everywhere for \(|z|\le.0022\), by differentiating all four terms. For \(G\) the derivative of the operator differs from \(J\) by at most \(4\cdot23/(2a\,10^{10})\) almost everywhere. The integral primitives are absolutely continuous even at jumps of the step correction.
+
+Now \(J(\ell s)\) exceeds this error and \(J(us)\) is below its negative. The derivative for \(G\) is therefore at least \(3.28(\ell s-z)\) when \(z<\ell s\), and at most \(-3.28(z-us)\) when \(z>us\), within the stated range. Integrating between old and new displacements, and writing \(x_+=\max(x,0)\), gives
+\[
+ PG-TG\ge H,\quad
+ H=1.64\left((v-us)_+^2+(\ell s-v)_+^2-(\ell s-C)_+^2\right)
+ \quad(s\ge1/4).
+\]
+Set \(H=0\) elsewhere. For the unchanged case \(C<\ell s\) with \(v=C\), the two terms cancel exactly. In general \(C\ge v\) and \(0\le H\le .00002\) by the displacement bounds at changed points.
+
+\subsection{Transporting the gain}
+
+Let \(W=G+\sum_{j=0}^{3}\lambda^{-j-1}P^jH\). The row mass is at most \(3/4\), hence \(0\le W-G<.00025\). By cancellation,
+\[
+ PW-\lambda W\ \ge\ \lambda^{-4}P^4 H-(\lambda-\rho)G.
+\]
+For trim \(\epsilon=4.9\cdot10^{-13}\) the operator \(P_\epsilon\) removes at most \(4\epsilon\) of angular measure in one row. The rational computation in \file{cycle5_retrim.py} gives, uniformly in the state,
+\[
+ \lambda^{-4}P^4 H-(\lambda-\rho)G-4\epsilon\sup W
+ \ >\ 1.5\cdot10^{-14}.
+\]
+The following details specify its lower enclosure.
+
+\begin{enumerate}
+\item Partition the first state interval into 2048 uniform cells \([x,y]\), half-open except at the last right endpoint. Keep all \(t\) in each cell. Below \(1/4\) bound \(v'\) between \(gy+e(3/4)\) and \(gx+e(-5/4)\). Above it use the lower bound \(\min\{b(x-k)+e(3/4),\ell x\}\) and upper bound \(\min\{b(y-k)+e(-5/4),uy\}\). These imply common child intervals by taking upper left endpoints and lower right endpoints, using \(x\) in both width formulas. Treat reversed intervals as empty.
+\item To bound \(PH\), use only branches whose common interval contains \([k-1/512,r]\). For these, bound the integral of \(H\) over that interval with child second coordinate in \([x,y]\) or \([-2y,-2x]\). In each case evaluate the affine functions \(v,C\) at the midpoint of that ordinate interval. Add or subtract \(|e|\) times its half-width for upper or lower bounds, since \(|e+h|\le |e|\). On each side of \(k\), integrate the positive-part squares using the affine endpoint formula \(((z_1)_+^3-(z_0)_+^3)/(3(z_1-z_0))\) for the mean, with its continuous extension at equality. Use the lower \(v\) for the high excess, the upper \(v\) for the low deficit, and the lower \(C\) for the subtracted cap correction. The exact last two terms cancel below \(k\). Above it replace a negative lower estimate for their combined integral by zero. All omitted contributions are nonnegative.
+\item Round the lower values down to multiples of \(10^{-18}\). Apply three more integrations of the resulting nonnegative step functions on the common child intervals, using exact prefix sums and fractional endpoints, rounding down after each step. Bound \(G\) above on each coarse cell by the maximum of its original band bounds. Test the displayed inequality on each cell with the bound \(\sup W\le1.00025\) in the trim term. The minimum post-trim margin is about \(1.69\cdot10^{-14}\).
+\end{enumerate}
+
+In particular $P_\epsilon W\ge\lambda W$. This use of four iterations is an algebraic cancellation followed by an inequality. It requires no convergence assumption on an eigenfunction algorithm.
+
+\subsection{Terminal interval and starting state}
+At the last row we take an open interval centered at $1/3$ of length
+\[
+ w(s)=\min(1/2,1/3+0.731s).
+\]
+This length is positive even at \(s=-3/8\). Every terminal interval lies in \((1/12,7/12)\). A modular midpoint with all three representatives there is an ordinary real midpoint, since the second difference lies strictly between -1 and 1. Also, for three states with sum zero, the three widths sum to at most one. The sum of the three representatives is then strictly between \(1/2\) and \(3/2\), excluding a sum congruent to \(1/2\). 
+
+For three states summing to zero, their legal angular vectors cannot sum to the all-halves vector. Indeed on a nonterminal row the first row sum lies strictly between 0 and 3/2, so it would equal 1/2. All three points must use the low update, which preserves zero state sum and leaves the suffix unchanged. Here we used the strict row caps \(y<1/2+s\). Iteration reaches the terminal contradiction just proved.
+
+Start every block at \(q_*=(3/10,0)\). The midpoint argument needs the three initial states to obey the midpoint identity, which holds for any common state. At a negative carry with low endpoints and high middle the state combination \(M(q_X+q_Z-2q_Y)\) vanishes. Only \emph{then} do we use the three-state zero-sum exclusion. There is no need for the starting state itself to vanish.
+
+The band computation checks \(w(s)\ge .4906 W(s,t)\) on every band, using the minimum width at the left endpoint and the maximum original band value plus .00025 for the four correction terms. At the root the original lower band bound alone gives \(W(q_*)\ge9999999274011/10^{13}\). Thus the trimmed volume at depth $d$ is at least
+\[
+ (P_\epsilon^{d-1}w)(q_*)\ge .4906\,\lambda^{d-1}W(q_*)>.8451\,\lambda^d .
+\]
+Here only the \(d-1\) preceding rows are trimmed. The checker includes a negative control for .4907 with this particular band test.
+
+\section{A weighted midpoint inequality and its transfer}
+
+In fact the offset \(p'\) of the clipped displacement is 1-Lipschitz for the sup norm. The original first pieces have slopes 0 and 1. The sum of absolute partial derivatives of the ramp is at most one at each corner, hence throughout by separate affinity and convexity of absolute value. The remaining affine piece and both clipping candidates also have derivative sum at most one. Pointwise maxima and minima preserve the bound, and the pieces agree at the joining boundary.
+Write $y_i(X)$ for the successive representatives of a legal point $X$, after all preceding tail maps. A terminal row has no branch. In particular the first exceptional row in the argument below cannot be terminal.
+
+
+Number rows from 0. Set \(\theta=\epsilon^2/5\), \(w_i=\theta^i\), \(F=\sum w_i y_i^2\). For $X$ define the diagonal integer map \(K(X)\) with entry \(2^{h_i}\), where \(h_i\) counts the high branches strictly before $i$ in the block of $X$. We claim for every legal modular midpoint \(X+Z=2Y\) that
+\[
+ F(X)+F(Z)-2F(Y)\ \ge\sum_{i<d} \theta w_i\,\|[K(X)(X-Z)]_i\|_{\mathbb T}^2. \tag{10.1}
+\]
+Until the first row $i$ that wraps or takes mixed branches, states are ordinary midpoint triples by affinity and the angular suffixes remain modular midpoints. Earlier rows have defect \(w_j\delta_j^2/2\), where \(\delta_j=y_j(X)-y_j(Z)\). Their covered distances are at most \(|\delta_j|\), since the same affine update multiplies differences by 1 or -2. Reserve half their defect to pay their terms on the right. If there is no exception this suffices.
+
+At the first exception let \(Q=\|q_X-q_Z\|_\infty\). Each preceding update has state norm at most 4 and row forcing coefficient at most 3. Weighted Cauchy--Schwarz gives
+\[
+ w_i Q^2 \le \frac{9\theta}{1-16\theta}\sum_{j<i}w_j\delta_j^2
+ \le 9.1\theta\sum_{j<i}w_j\delta_j^2 .
+\]
+Thus the unused half of the earlier defect, in units of $w_i$, is at least $Q^2/(36.4\theta)$. The suffix strictly after row $i$ costs at most $2\theta/(1-\theta)$ in these units. At the exceptional row the integer $y_X+y_Z-2y_Y$ belongs to $\{-1,0,1\}$, where subscripts abbreviate the current representatives.
+\begin{itemize}
+\item If it is $1$, convexity gives a defect at least $1/2$ before the suffix.
+\item If it is $-1$ and the endpoints are low and the middle high, the three new tails sum to $\tau$ and the states sum to zero. Indeed the linear parts cancel and
+$2(y_X+y_Z)-2/3+8/3-4y_Y=0$.
+This contradicts the target exclusion. Otherwise put $z=y-p'(q)$. The trim gives $2z_Y-z_X-z_Z\le1-4\epsilon$ because the middle is low or an endpoint is high. Hence
+\[
+ 4\epsilon\le2p'_Y-p'_X-p'_Z\le Q
+\]
+by the state midpoint identity and the Lipschitz estimate. The reserved defect exceeds $2/(1-\theta)+.09\epsilon^2$, enough even after charging the current row.
+\item In the ordinary mixed case $|\delta_i|+Q\ge2\epsilon$ by the branch separation. If $Q\ge\epsilon$, use the reserved defect. Otherwise the current defect is at least $\epsilon^2/2$. In either case subtracting the suffix leaves more than $.09\epsilon^2$.
+\end{itemize}
+The right side still unpaid costs at most $\theta/(4(1-\theta))<.09\epsilon^2$ in these units. This proves (10.1) even when all subsequent branches differ.
+
+\subsection{Passage to the integers}
+Take total dimension $D$ in $J$ blocks of balanced sizes \(d_j\ge2\), \(J\asymp\sqrt D\). Multiply the legal sets and add the heights. The product volume is at least \(0.8451^J \lambda^D\), the height at most \(J/(1-\theta)\). Let $P$ be the geometric mean of all $D$ weights on the right of (10.1). Each block starts its weights afresh. Therefore with \(T=-\ln\theta\),
+\[
+ -\ln P= T +\frac{T}{2D}\sum_j d_j(d_j-1)
+         = TD/(2J)+O(1).
+\]
+There are at most \(2^D\) diagonal maps from all branch strings. For any fixed such map and any nonzero integer difference of absolute value below $N$, the image of a uniform slope in $\T^D$ multiplied by the difference is uniform by surjectivity. For band width \(w=DP N^{-2/D}/(64\pi\exp(1))\), the weighted ball of squared radius \(2w\) has measure at most \((4\pi\exp(1) w/(DP))^{D/2}\), by extending nearest representatives to Euclidean space and using the Gaussian integral. Indeed the volume bound follows by integrating $\exp(-D\sum a_i x_i^2/(4w))$ over $\mathbb R^D$, where $a_i$ are the distance weights. On the ball this integrand is at least $\exp(-D/2)$. A union bound over fewer than $N$ positive differences and all maps costs at most \(2^{-D}\). Fix a slope avoiding all these balls. This is why using a map depending on an endpoint is legitimate.
+
+Partition by the summed height into at most \(2+J/((1-\theta)w)\) bands. Choose a band $B$ of largest measure. For the fixed slope $\omega$ and a uniform translate $t$, the expected size of $\{n\in[N]: n\omega+t\in B\}$ equals $N\mu(B)$. A nonconstant progression would have height defect at most $2w$ in this band, forcing the corresponding endpoint difference into a forbidden ball by (10.1). Thus
+\[
+ r_3(N)\ge \frac{N(.8451)^J\lambda^D}{2+J/((1-\theta)w)} .
+\] Write \(\beta=-\ln(0.8451)\). With \(D\) nearest \(\sqrt{2L/A_*}\) and \(J\) nearest \(\sqrt{TD/(2\beta)}\), the estimate becomes
+\[
+\begin{aligned}
+ \ln(N/r_3(N))&\le A_*D+2L/D+\beta J+TD/(2J)+O(\ln D)\\
+ &=\sqrt{8A_*L}+\sqrt{2\beta T}(2/A_*)^{1/4} L^{1/4}+O(\ln L).
+\end{aligned}
+\]
+Both rounded choices are admissible eventually. Substituting $T=\ln5+26\ln10-2\ln4.9$ in the logarithm bounds of Appendix A gives
+\[
+ \sqrt{2\beta T}(2/A_*)^{1/4}<6.135 .
+\] This completes the proof of Theorem~\ref{thm:lower}.

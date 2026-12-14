@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.log
+*.aux
+*.out
+*.toc
+*.xdv
+.venv/
+.env
+regenerated.bin
+.DS_Store

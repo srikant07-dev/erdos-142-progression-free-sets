@@ -1,0 +1,145 @@
+\section{Two intervals for lengths seven and eight}\label{sec:long}
+The induction on prefixes and the auxiliary numeral used below come from Donahue's construction for five terms \cite{Five}. The local inequality is different. At length seven it eliminates exactly two exceptional patterns. At length eight the projection is already affine.
+
+\subsection{A rule on the circle}
+
+Represent the circle by \([0,1)\). Put \(p(u)=\lfloor2u\rfloor\), \(g(u)=2u-p(u)\). We say a support passes the list test at length $k$ under the following condition. For any finite nonempty list of modular $k$-term progressions in the support, if the sum of their $p$ labels is constant across positions, each individual $g$ sequence must be affine over the reals. Arbitrary lists are allowed here. Nested digit prefixes are a special case.
+
+Take
+\[
+ T=[0,16/48)\ \cup\ [28/48,43/48).
+\]
+At length seven, every word has \(p_1+p_5-2p_3\ge0\) with indices starting at zero. If equality holds then $g$ is affine. Thus summing over the list proves the test. At length eight every word already gives affine $g$ without a label condition.
+
+Here is an exact finite proof. Write a progression as \(48u_i=x+ih-48v_i\) for \(0\le x,h<48,\ v_0=0\). Winding increments are zero or one. For proposed labels and windings set
+\(A_i=48v_i+(0,28)_{p_i}\), \(B_i=48v_i+(16,43)_{p_i}\).
+One must have \(A_i\le x+ih<B_i\). For fixed $h$, the intervals in $x$ intersect precisely when all lower endpoints are below all upper endpoints. Thus some $h$ exists precisely when
+\[
+ \max\left(0,\max_{i<j}\frac{A_j-B_i}{j-i}\right)
+ <
+ \min\left(48,\min_{i<j}\frac{B_j-A_i}{j-i}\right).
+\]
+Strictness concerns existence of a slope. The particular slope zero can be used if all strict pair inequalities allow it. The rational checker enumerates all \(2^{2k-1}\) choices and tests whether \(2v_i+p_i\) is affine, equivalently whether $g$ is. The survivors are listed here, with winding alternatives separated by commas.
+\begin{center}
+\small
+\begin{tabular}{clll}
+\toprule
+$k$ & labels & windings & $g$ affine\\
+\midrule
+7 & \texttt{0000000} & \texttt{0000000, 0123456} & yes \\
+7 & \texttt{1111111} & \texttt{0000000, 0123456} & yes \\
+7 & \texttt{0101010} & \texttt{0011223} & yes \\
+7 & \texttt{1010101} & \texttt{0112233} & yes \\
+7 & \texttt{0000111} & \texttt{0123345} & no, defect 1 \\
+7 & \texttt{1110000} & \texttt{0001111} & no, defect 1 \\
+8 & \texttt{00000000} & \texttt{00000000, 01234567} & yes \\
+8 & \texttt{11111111} & \texttt{00000000, 01234567} & yes \\
+8 & \texttt{01010101} & \texttt{00112233} & yes \\
+8 & \texttt{10101010} & \texttt{01122334} & yes \\
+\bottomrule
+\end{tabular}
+\end{center}
+For comparison, the support $[0,27/90)\cup[50/90,80/90)$ gives only six affine patterns at either length. The two new exceptions at seven are precisely what the weighted layer must remove.
+
+
+\subsection{Optimality within the two-interval class}
+
+Allow any one interval per half circle, and either endpoint convention within each half. Suppose the test holds and total length exceeds \(31/48\). Denote the larger width by $A$, the smaller by $C$, and the successive gaps around the circle by $b$,$d$ beginning after $A$. Then \(A\le1/2,\ C>7/48,\ b+d<17/48\).
+
+If either gap is smaller than \(C/3\), take a positive step $h$ just larger than that gap. Place the gap symmetrically between points four and five of an eight-term progression, counting from one. On each side the four points fit strictly inside their arc since \(3h+(h-\mathrm{gap})/2<C\). The word is four identical labels followed by four opposite labels. The doubled representatives are nonlinear, since adjacent differences within a half equal \(2h\) and the transition subtracts one from that difference, including at a wrap. For eight terms take this word and its reversal. For seven take the first seven and last seven and both reversals. At each position the total label is constant in either list. This violates the test, so both gaps are at least \(C/3\), and each is less than \(17/48-7/144<1/3\).
+
+Measure positions from the beginning of \(A\), leaving the original half labels and $g$ unchanged. If \(A>1/3\), choose
+\[
+ x\in(0,A-1/3)\cap(A+b-2/3,1/3-d).
+\]
+The intersection is nonempty by the gap bounds and \(C>0\). The grid with spacing \(1/3\) starting at $x$ has two points in $A$ and one in $C$. Take the $k$-term progressions starting at each of its three points with this same step. Their label sum is constant. Doubling gives a nonconstant periodic sequence, impossible for real affine values containing a repeat. Thus \(A\le1/3\).
+
+Now \(C>5/16\), so both gaps are less than \(17/48-5/48=1/4\). Choose
+\[
+ x\in(0,A-1/4)\cap(A+b-1/2,1/4-d).
+\]
+This is possible since both widths exceed \(1/4\) and both gaps are smaller than \(1/4\). The quarter grid has two points in each arc. The four starting points give the same contradiction since doubling has period two. This proves the claimed maximum. It leaves open supports with several components per half, different transformations, or arguments exploiting compatibility between prefixes.
+
+\subsection{Passage to integers}
+
+In this section put \(L=\log_2 N\) and \(a=\log_2(48/31)\). Choose an odd base $q$ and \(q^d\le N\). Use all digits $e$ whose full cell \([e/q,(e+1)/q)\) lies in $T$. There are at least \(31q/48-3\) such digits by rounding the endpoints. Let $X$ consist of the nonnegative integers formed with $d$ such digits, including leading zeros. At each \(1\le j\le d\) the normalized prefix
+\(P_j(x)=(x\bmod q^j)/q^j\) belongs to $T$, and its label depends only on its leading digit. Write \(W(x)=\sum_j p(P_j(x))\).
+
+For a progression in $X$, each prefix is a modular progression. At length seven restrict to a fixed $W$, so the list test applies. At length eight omit $W$. In either case \(R_j(x)=q^jg(P_j(x))=2x\bmod q^j\) is real affine along the progression. With \(R_0=0\), the coordinates of \(V(x)=((R_j-R_{j-1})/q^{j-1})_{j=1}^d\) are the base $q$ digits of \(2x\bmod q^d\), hence affine. Oddness makes $V$ injective on $X$. This step deals with carries before extracting individual digits.
+
+For a vector $z$ let \(E(z)=\sum z_i^2\). Use auxiliary $t$-tuples $u$ of integers with \(0\le u_i<m/4\), and \(Y(u)=\sum_{i=0}^{t-1}u_i m^i\), where $m$ is an integer at least two. Partition pairs \((x,u)\) by
+\[
+ W(x)\ \text{(only for seven)},\qquad E(u),\qquad E(V(x))-Y(u)+m^t .
+\]
+Within a cell $x$ determines $u$ by injectivity of $Y$. If the $x$ values form a progression, $V$ is affine so $Y$ along it is quadratic. Each third difference of the lowest digits of $Y$ is zero modulo $m$ and strictly smaller than $m$ in absolute value because the positive and negative coefficient sums have magnitude four. Stripping digits repeatedly proves each coordinate of $u$ is quadratic. For quadratic sequences $z$ one has \(\Delta^4(z^2)=6(\Delta^2 z)^2\). Constant energy forces every second difference of $u$ to vanish. For affine $z$ use \(\Delta^2(z^2)=2(\Delta z)^2\) to force $u$ constant. Then \(E(V)\) is constant, hence $V$ and $x$ are constant. Translating by one gives an admissible subset of \([1,N]\).
+
+\subsection{Counting and optimization}
+
+Choose $x$ and $u$ independently and uniformly. The label sum $W$ has variance at most \(d/4\) by independence of digits. The energy of $u$ has variance at most \(tm^4\). By Chebyshev, restricting each used statistic to within twice the respective standard deviation bound retains at least \(9/16\) of pairs by independence. This uses \(O(\sqrt d)\) labels for seven, one for eight, and \(O(\sqrt t\,m^2)\) energies. The last entry has at most \(dq^2+m^t+1\) values. With \(\delta=1\) for seven and 0 for eight, pigeonholing gives
+\[
+ r_k(N)\gg
+ \frac{(31q/48-3)^d(m/4)^t}{d^{\delta/2}\sqrt t\,m^2(dq^2+m^t+1)}
+\]
+for large $q$.
+
+Take $d$ nearest \(2a^{-2/3}L^{1/3}\), $q$ the largest odd integer at most \(N^{1/d}\), \(H=\log_2(dq^2)\), $t$ nearest \(\sqrt H\), and \(m=\lfloor2^{H/t}\rfloor\). Then \(q^d/N\to1,\ d/q\to0,\ m^t/(dq^2)\to1\) by the exponential sizes of both bases relative to their digit counts. The binary exponential cost is
+\[
+ ad+2t+2\log_2m\le ad+4\sqrt H+O(1)
+ =6a^{1/3}L^{1/3}+O(1),
+\]
+since \(H=2L/d+O(\log L)\), and rounding $d$ changes the displayed cost by at most a constant. Both $d$ and $t$ have order \(L^{1/3}\), giving the stated powers of $L$.  In particular $5.14565564<6a^{1/3}<5.14565565$. This proves Theorem~\ref{thm:long}.
+
+\section{Adjacent lengths and changes of scale}\label{sec:adjacent}
+
+\subsection{One index for both conclusions}
+We combine the interval and gluing arguments of \cite{Windows,Gaps} with Theorem~\ref{thm:upper}. Write $G_k=D_k$ and return to natural logarithms. For the index in Theorem~\ref{thm:gap}, we shall also show that, throughout the indicated intervals, every maximum $(j+1)$-free set contains at least
+\[
+ \frac{(j-1)^{j-1}}{j^j} e^{(j-1)c\Phi(n)}r_{j+1}(n)
+\]
+distinct increasing $j$-term progressions, with $c=c_0$.
+
+
+Indeed \(G_3\gg\Phi\), whereas \(G_{33}=O((\ln n)^{1/6})=o(\Phi)\), by Corollary 1 of \cite{OB}, since \(2^5<33\le2^6\). Choose the smallest index \(j+1\ge4\) with \(\liminf G_{j+1}/\Phi=0\). Then \(G_j\ge 2c\Phi\) eventually for some fixed \(c>0\). For the given $H$ choose arbitrarily large $Y$ with \(G_{j+1}(Y)+\ln2\le cH^{-1/5}\Phi(Y)\). Partitioning a set on $Y$ into blocks of length at most $n$ gives \(r_{j+1}(Y)\le\lceil Y/n\rceil r_{j+1}(n)\), so \(G_{j+1}(n)\le G_{j+1}(Y)+\ln2\). In the stated interval \(\Phi(n)\ge H^{-1/5}\Phi(Y)\), which proves the interval estimate.
+
+Put \(s=r_{j+1}(n), b=r_j(n)\). Independently keep each point of a maximum \((j+1)\)-free set with probability \(p=jb/((j-1)s)\le1\) for large $Y$. Remove one point of each surviving progression of length $j$, skipping those already destroyed. If the original count is $T$, expectation gives \(b\ge ps-p^jT\). Rearranging proves the progression count.
+
+For \(N\ge2Y-1\) take an optimal $j$-free prefix of length \(N-2Y+1\), leave \(Y-1\) sites empty and append an optimal \((j+1)\)-free suffix of length $Y$. A crossing progression would have step at least $Y$, hence only one suffix term and $j$ prefix terms. This is impossible. Subadditivity of \(r_j\), with \(r_j(0)=0\), now gives
+\[
+ r_{j+1}(N)-r_j(N)\ge r_{j+1}(Y)-2r_j(Y).
+\]
+The right side is arbitrarily large along the good $Y$ since \(r_{j+1}(Y)\ge Y\exp(-c\Phi(Y))\) there. Choosing one $Y$ for each desired lower threshold proves the limit.
+This proves Theorem~\ref{thm:gap}. We have not identified the index $j$.
+
+\subsection{How fast can the exponent vary?}
+Put $\theta(n)=\ln D_k(n)/\ln\ln n$ when defined. For $2\le m<n$, $x=\ln m$ and $y=\ln n$, we have
+\[
+ D_k(m)\le D_k(n)+\ln2,\qquad
+ D_k(n)\le (y/x+1)(D_k(m)+\ln2)+\ln2 .
+\]
+For the first bound partition the longer interval. For the second use $j=\lceil y/x\rceil$ copies of an optimal set in $[0,m)$ as digits with radix $2m$. All second differences at the lowest digit have absolute value less than $2m$, so the digit projection of a progression is affine. Strip digits to prove freeness. The product fits in length $2^{j-1}m^j\ge n$ and partitioning gives the estimate.
+
+Suppose that $m,n$ tend to infinity along a sequence with $\theta(m)\to a$, $\theta(n)\to b$, where $0<a,b<1$. Taking logarithms yields
+\[
+ \liminf\frac{\ln y}{\ln x}\ \ge\
+ \max\left\{\frac ab,\frac{1-a}{1-b}\right\}.
+\]
+For instance an excursion from exponent $1/5$ to $1/2$ and back requires an asymptotic factor of at least four in $\ln\ln n$. These inequalities alone do not imply convergence. For $0<a<b<1$ let $h=(1-a)/(1-b)$, $g=hb/a$, $t_1\ge10$, $t_{j+1}=t_j^g$. Consider
+\[
+ H(s)=\frac1{40}\min\left(s,\inf_j(t_j^a+s t_j^{a-1})\right),
+ \qquad R(n)=\left\lceil n e^{-H(\ln n)}\right\rceil .
+\]
+The function $H$ is increasing and concave, with $H(0)=0$ and slopes at most $1/40$. The unrounded deficit therefore satisfies both comparisons, even without the additive errors and with the multiplier $y/x$. Rounding changes it by at most $n^{-39/40}$, so the displayed comparisons hold for sufficiently large $m$. On $[t_j,t_{j+1}]$, $40H(s)$ lies between $\min(s t_j^{a-1},t_{j+1}^a)$ and twice this minimum, by splitting the infimum at $j$. The branches cross at $t_j^h$ with value $(t_j^h)^b$. Thus the model attains exponents $a,b$ along the corresponding sequences. It is a model for the comparisons alone.
+
+\subsection{Cuts of maximum sets}
+For $r=r_k$ and $r(0)=0$ let
+\[
+ L_j=\max_{2^j\le x+y\le2^{j+1}}
+ \left(\frac{r(x)+r(y)}{r(x+y)}-1\right)
+ \qquad (x,y\text{ nonnegative integers}).
+\]
+By the three-part splitting theorem of Donahue \cite{Splits},
+$\sum_{j=0}^{H-1} L_j\le 9/5+7D_k(2^H)$. Since $r_k\ge r_3$, Theorem~\ref{thm:lower} bounds this by
+\[
+ 9/5+7\sqrt{8 A_* H\ln 2}+O(H^{1/4}).
+\]
+Thus for $0<\gamma<1/2$, at most $O(H^{1/2+\gamma})$ of these shells have $L_j>H^{-\gamma}$. On any other shell, for every cut of a maximum set the sum of the deficits of the two pieces from the two individual optima is at most $H^{-\gamma}r(x+y)$. For a set short of the optimum by $b$ one adds $b$ to this bound. This deduction uses the cited splitting theorem as a separate input.
