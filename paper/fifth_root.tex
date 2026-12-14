@@ -25,20 +25,20 @@
 \newcommand{\rad}{\operatorname{rad}}
 
 \title{\bfseries A Fifth-Root Upper Bound for Sets Free of\\ Three-Term Arithmetic Progressions}
-\author{Research Manuscript $\cdot$ Erd\H{o}s Problem \#142}
+\author{Unrefereed Research Manuscript $\cdot$ Erd\H{o}s Problem \#142}
 \date{14 December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-For an integer $N \ge 1$, let $r_3(N)$ denote the maximum cardinality of a subset of $\{1,\dots,N\}$ containing no nonconstant three-term arithmetic progression. We prove that there exists an absolute constant $c > 0$ such that for all sufficiently large $N$,
+For an integer $N \ge 1$, let $r_3(N)$ denote the maximum cardinality of a subset of $\{1,\dots,N\}$ containing no nonconstant three-term arithmetic progression. We present an argument for the existence of an absolute constant $c > 0$ such that for all sufficiently large $N$,
 \[
  r_3(N) \le N \exp\!\left(-c \left(\frac{\ln N}{(\ln \ln N)^2}\right)^{1/5}\right).
 \]
 More generally, in any finite abelian group $G$ of odd order $n$, any nonempty subset $A \subseteq G$ of density $\alpha_0 = |A|/n$ with only constant three-term arithmetic progressions satisfies $\ln n \ll M^5 \ln^2(2M)$, where $M = \max(2, \ln(2/\alpha_0))$.
 
-This improves the exponent from $1/6$ in the recent density-increment bound of Raghavan to $1/5$ (up to a $(\ln\ln N)^{2/5}$ factor). Our proof keeps both detector endpoints inside a single regular Bohr parent and bypasses the single-shift assertion in Theorem~4.9 of Raghavan via a padded autocorrelation boost. Along a decreasing harmonic schedule of moment orders, a tilted selection argument controls both a positive moment and an inverse moment of the normalized autocorrelation $F$ on the same survivor square $E^2$, forcing two-sided $L^p$ flatness around the selected moment norm $\sigma$. Crucially, viewing $F(x-y) = \langle v_x, v_y\rangle$ as a real Hilbert-space Gram kernel and applying tensor Cauchy--Schwarz yields $L^p$ concentration of $F(x-y+w)$ around \emph{every individual translated mean} $H(w)$, without any union bound over shifts. This enables an exponentially rare one-difference empirical sampling step whose sample length shrinks by a factor of $p$, reducing the total rank accumulated over the iteration from $O(M^5)$ to $O(M^4 \ln(2M))$.
+This proposed estimate improves the exponent from $1/6$ in the recent density-increment bound of Raghavan to $1/5$ (up to a $(\ln\ln N)^{2/5}$ factor). Our proof keeps both detector endpoints inside a single regular Bohr parent and bypasses the single-shift assertion in Theorem~4.9 of Raghavan via a padded autocorrelation boost. Along a decreasing harmonic schedule of moment orders, a tilted selection argument controls both a positive moment and an inverse moment of the normalized autocorrelation $F$ on the same survivor square $E^2$, forcing two-sided $L^p$ flatness around the selected moment norm $\sigma$. Crucially, viewing $F(x-y) = \langle v_x, v_y\rangle$ as a real Hilbert-space Gram kernel and applying tensor Cauchy--Schwarz yields $L^p$ concentration of $F(x-y+w)$ around \emph{every individual translated mean} $H(w)$, without any union bound over shifts. This enables an exponentially rare one-difference empirical sampling step whose sample length shrinks by a factor of $p$, reducing the total rank accumulated over the iteration from $O(M^5)$ to $O(M^4 \ln(2M))$.
 \end{abstract}
 
 \section{Introduction and Main Results}
@@ -62,9 +62,9 @@ Over the past seven decades, upper and lower bounds on $r_3(N)$ have been dramat
 \multicolumn{3}{@{}l}{\emph{Upper bounds}} \\
 \raggedright Roth (1953) \cite{Rot53} & \raggedright $O(N / \ln \ln N)$ & Fourier density increment \\
 \raggedright Heath-Brown (1987) \cite{HB87}; Szemer\'edi (1990) \cite{Sze90} & \raggedright $O(N / (\ln N)^{c})$ & Simultaneous frequency increment \\
-\raggedright Bourgain (1999, 2008) \cite{Bou99,Bou08} & \raggedright $O(N / (\ln N)^{1/2 - o(1)})$, $(\ln N)^{-2/3+o(1)}$ & Regular Bohr sets \\
-\raggedright Sanders (2011, 2012) \cite{San11,San12a} & \raggedright $O(N (\ln\ln N)^{6}/\ln N)$, $O(N (\ln N)^{-3/4+o(1)})$ & Bogolyubov--Ruzsa / $L^p$ almost-periodicity \\
-\raggedright Bloom (2016) \cite{Blo16}; Schoen (2021) \cite{Sch21} & \raggedright $O(N (\ln\ln N)^{4}/\ln N)$, $O(N (\ln\ln N)^{3}/\ln N)$ & Almost-periodic spectral covering \\
+\raggedright Bourgain (1999, 2008) \cite{Bou99,Bou08} & \raggedright $O(N / (\ln N)^{1/2 - o(1)})$, $O(N(\ln N)^{-2/3+o(1)})$ & Regular Bohr sets \\
+\raggedright Sanders (2011, 2012) \cite{San11,San12a} & \raggedright $O(N (\ln N)^{-1+o(1)})$, $O(N (\ln N)^{-3/4+o(1)})$ & Bogolyubov--Ruzsa / $L^p$ almost-periodicity \\
+\raggedright Bloom (2016) \cite{Blo16}; Schoen (2021) \cite{Sch21} & \raggedright $O(N (\ln\ln N)^{4}/\ln N)$, $O(N (\ln\ln N)^{3+o(1)}/\ln N)$ & Almost-periodic spectral covering \\
 \raggedright Bloom--Sisask (2020/2021) \cite{BS20} & \raggedright $O(N / (\ln N)^{1+c})$ & Breaking the logarithmic barrier \\
 \raggedright Kelley--Meka (2023) \cite{KM23} & \raggedright $N \exp(-c (\ln N)^{1/12})$ & Physical-space sifting \& unbalancing \\
 \raggedright Bloom--Sisask (2023) \cite{BS23} & \raggedright $N \exp(-c (\ln N)^{1/9})$ & Improved almost-periodicity sampling \\
@@ -82,7 +82,7 @@ Over the past seven decades, upper and lower bounds on $r_3(N)$ have been dramat
 \end{table}
 
 \subsection{Main Theorem}
-Our main result improves the upper-bound exponent in the quasipolynomial regime from $1/6$ to $1/5$, up to a double-logarithmic factor.
+Our proposed estimate improves the upper-bound exponent in the quasipolynomial regime from $1/6$ to $1/5$, up to a double-logarithmic factor.
 
 \begin{theorem}\label{thm:main}
 Let $G$ be a finite abelian group of odd order $n$, and let $A \subseteq G$ be a nonempty subset of density $\alpha_0 = |A|/n$ containing only constant three-term arithmetic progressions. Set $M = \max(2, \ln(2/\alpha_0))$. Then
@@ -95,7 +95,7 @@ where the implied constant is absolute. Consequently, there exists an absolute c
 \end{equation}
 \end{theorem}
 
-\subsection{Why Prior Sifting Iterations Stalled at $1/6$ and How $1/5$ Is Achieved}
+\subsection{Rank costs in the proposed fifth-root argument}
 In the sifting framework of Kelley--Meka \cite{KM23}, Bloom--Sisask \cite{BS23}, and Raghavan \cite{Rag26}, a progression-free set $A$ of density $\alpha$ inside a regular Bohr set $B$ of rank $d$ and radius $r$ produces (after passing to a slice $A' \subseteq B_1^*$ with $a = |A'|/|B_1^*| \ge (1-2^{-11})\alpha$ and $\beta = |B_1^*|/n$) an autocorrelation $F = \beta (\mu_{A'}^\circ * \mu_{A'})$ whose high $L^{O(M)}$ norm inside a common parent $U$ forces a density increment on a refined Bohr set $V$.
 
 In typical density-increment arguments reaching exponent $1/6$:
@@ -541,7 +541,7 @@ which rearranges to \eqref{eq:int-bound}.
 \section{Concluding Remarks, Verification, and Attribution}
 
 \paragraph{Open Gap Toward Erd\H{o}s Problem \#142.}
-Theorem~\ref{thm:main} raises the best-known upper-bound exponent on $r_3(N)$ from $1/6$ to $1/5$, narrowing the gap against the lower-bound exponent $1/2$ \cite{Beh46,EHPS24,ER26}. Nevertheless, the true exponent in $\ln(N/r_3(N))$ remains unknown, and Erd\H{o}s Problem \#142---asking for a relative-error asymptotic equivalent $r_k(N) = (1+o(1))F_k(N)$ for every fixed $k \ge 3$---remains open even for $k=3$. Our method gives no improvement for progression lengths $k \ge 4$.
+The proposed estimate in Theorem~\ref{thm:main} has exponent $1/5$, compared with $1/6$ in Theorem~1.4 of \cite{Rag26}. Both have logarithmic losses. The construction exponent is $1/2$ \cite{Beh46,EHPS24,ER26}. Nevertheless, the true exponent in $\ln(N/r_3(N))$ remains unknown, and Erd\H{o}s Problem \#142---asking for a relative-error asymptotic equivalent $r_k(N) = (1+o(1))F_k(N)$ for every fixed $k \ge 3$---remains open even for $k=3$. Our method gives no improvement for progression lengths $k \ge 4$.
 
 \paragraph{Formal and Computational Verification.}
 This is an AI-assisted research manuscript prepared for independent mathematical review. The finite-sum tensor representation and Cauchy--Schwarz inequalities of Section~\ref{sec:tensor} have been formally verified in Lean~4.36.0 in the companion file \texttt{Cycle5Tensor.lean} (using only the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}), and the finite arithmetic, tilted inverse-moment identities, and numerical margin bounds in Sections~\ref{sec:sift}--\ref{sec:phase} have been checked in exact rational arithmetic in \texttt{cycle5\_fifth\_check.py}. The full asymptotic iteration and Theorem~\ref{thm:main} are paper proofs and await external peer review and end-to-end formalization.
@@ -598,7 +598,7 @@ preprint, arXiv:2406.12290 (2024).
 
 \bibitem{ER26}
 C.~Elsholtz and A.~Roth,
-\emph{A tower of reducible sets and new lower bounds for three-term progression-free sets in $\mathbb{F}_p^n$},
+\emph{A tower of reducible sets and new lower bounds for three-term progression-free sets in $\mathbb{F}_p^n$ and in the integers},
 preprint, arXiv:2611.40206 (2026).
 
 \bibitem{Erd80}
@@ -654,7 +654,7 @@ J. Lond. Math. Soc. \textbf{28} (1953), 104--109.
 \bibitem{San11}
 T.~Sanders,
 \emph{On Roth's theorem on progressions},
-Ann. of Math. (2) (2011), 619--636.
+arXiv:1011.0104.
 
 \bibitem{San12a}
 T.~Sanders,
