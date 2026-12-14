@@ -1,5 +1,7 @@
 # Red-Team Audit 1 (`bohr-preparer`): Bohr Regularity, Preparation, Diagonal Stop & Autocorrelation Moment
 
+> Historical review. Quoted wording, line numbers and command paths refer to the reviewed revision. See the [equation crosswalk and current checks](../VERIFICATION.md#equation-crosswalk).
+
 **Scope audited (read-only):**
 - [`cycle5_fifth_root.md`](../supplement/cycle5_fifth_root.md) (§§1–2)
 - [`fifth_root.tex`](../paper/fifth_root.tex) (§§2–3: `def:bohr`, `lem:bohr-reg`, `lem:prep`, `lem:boost`)

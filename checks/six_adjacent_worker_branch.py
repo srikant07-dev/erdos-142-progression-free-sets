@@ -2,6 +2,10 @@
 Resource-bounded local component vertex enumeration, using established
 five-label cyclic generator and lifted certificate in a private module.
 """
+if not __debug__:
+    raise RuntimeError("Run without -O. This check requires assertions.")
+
+from pathlib import Path
 from itertools import combinations, permutations
 from fractions import Fraction as F
 from functools import lru_cache
@@ -229,7 +233,7 @@ def run(seconds,nodes,setup_seconds,shared=False):
     except TimeoutError as e:ok=False;failure={"reason":str(e)}
     out=dict(labels=L,closed=ok,nodes=len(seen),max_leaf=str(F(leaf,3960**3)),failure=failure,clauses=len(C),lifted=len(lift),symmetries=len(acts),used=len(used),basis_cache=str(bases.cache_info()),shared=shared)
     print("RESULT",json.dumps(out),"elapsed",round(monotonic()-start,2),flush=True)
-    with open("six_adjacent_worker_shared_result.json" if shared else "six_adjacent_worker_result.json","w") as f:json.dump(out,f,indent=2)
+    with open(Path(__file__).with_name("six_adjacent_worker_shared_result.json" if shared else "six_adjacent_worker_result.json"),"w") as f:json.dump(out,f,indent=2)
     return out
 
 if __name__=="__main__":

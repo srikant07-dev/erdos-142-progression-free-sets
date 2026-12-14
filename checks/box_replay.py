@@ -1,4 +1,7 @@
 
+if not __debug__:
+    raise RuntimeError("Run without -O. This check requires assertions.")
+
 from fractions import Fraction as Q
 from functools import lru_cache
 from itertools import product

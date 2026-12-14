@@ -1,5 +1,7 @@
 # Independent check of the tensor concentration argument for triples
 
+> Historical review. Quoted wording, line numbers and command paths refer to the reviewed revision. See the [equation crosswalk and current checks](../VERIFICATION.md#equation-crosswalk). This alternative uses \(\epsilon=2^{-60}\), zero-based indexing and \(10\epsilon\). The published schedule uses \(2^{-44}\), starts the harmonic loop at 1 after the initial sift, and uses \(5\epsilon\).
+
 13 December 2026. Internal mathematical review of the proposed argument, with an alternative two-sided sift and a smaller schedule of moment orders. The argument below assumes only the preparation, Bohr regularity and local phase lemma from cycle 1 (earlier working note), together with the one-difference sampling lemma from cycle 2 (earlier working note), §1. Their use is specified below. The [original problem](https://www.erdosproblems.com/142) and [formal statement](https://raw.githubusercontent.com/google-deepmind/formal-conjectures/main/FormalConjectures/ErdosProblems/142.lean) ask for an asymptotic equivalent. The result here is an upper bound for \(r_3\). It has no matching lower bound, and the proof has no external review or formal verification yet.
 
 **Finding.** I find no obstruction to the proposed fifth-root argument. In particular the order used to test the output must be the order used to define the next input. With a slightly different schedule one obtains

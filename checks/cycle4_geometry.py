@@ -79,6 +79,7 @@ def shape():
             assert abs(v)<=F('.0022')
     assert U*S1<F('.0022')
     assert (U-g+abs(e))/(2*a)<1
+    assert (L/4-g/4-e*T0)/(2*a)>0
     assert (U*S1-g*S1-e*T1)/(2*a)<F('.25')
     assert F('1.64')*(F('.0022')+U*S1)**2<F('.00002')
     print("Derivative bounds, correction jumps and displacement checks pass.")
@@ -134,6 +135,10 @@ def intervals_and_first(x,y):
     E=-2*(lo-a/3)-4*a*max(0,min(F(1,4),x))
     D=-2*(hi-a/3)
     assert all(S0<=z<=S1 for z in (A,B,E,D))
+    # Opposite extremes enclose the full range of each child endpoint.
+    outer=(lo-a/3, hi-a/3+2*a*(F(1,2)+min(0,y)),
+           -2*(hi-a/3)-4*a*max(0,min(F(1,4),y)), -2*(lo-a/3))
+    assert all(S0<=z<=S1 for z in outer)
     first=integral_gain(x,y)/(2*a) if A<=left and r<=B else 0
     if E<=left and r<=D:
         first+=integral_gain(-2*y,-2*x)/(4*a)

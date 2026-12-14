@@ -48,20 +48,22 @@ Write $[N]=\{1,\ldots,N\}$. In an abelian group we count a progression $x,x+h,\l
  L=\ln N,\qquad D_k(N)=\ln(N/r_k(N)),\qquad
  \Phi(N)=\big(L/(\ln L)^2\big)^{1/5}.
 \]
-An independently specified expression $F_k(N)$ gives $r_k(N)\sim N e^{-F_k(N)}$ exactly when $D_k(N)-F_k(N)\to0$. This additive precision in the logarithm is much finer than the estimates obtained here. Logarithms are natural unless the base is indicated.
+An independently specified expression $\mathcal D_k(N)$ gives $r_k(N)\sim N e^{-\mathcal D_k(N)}$ exactly when $D_k(N)-\mathcal D_k(N)\to0$. This additive precision in the logarithm is much finer than the estimates obtained here. Logarithms are natural unless the base is indicated.
 
 \begin{theorem}[Density bound]\label{thm:upper}
 There is an absolute $c>0$ such that, for all sufficiently large~$N$,
 \[
  r_3(N)\le N\exp\big(-c\Phi(N)\big). \tag{1}
 \]
-More generally, if a nonempty subset of density $\alpha_0$ of a finite abelian group of odd order $n$ contains only constant three-term progressions, then
+The interval estimate follows by embedding in $\mathbb Z/(2N+1)\mathbb Z$. More generally, if a nonempty subset of density $\alpha_0$ of a finite abelian group of odd order $n$ contains only constant three-term progressions, then
 \[
  \ln n\ll M^5\ln^2(2M),\qquad M=\max\{2,\ln(2/\alpha_0)\}.
 \]
 \end{theorem}
 
-The proof develops the sifting method of Kelley and Meka \cite{KM}, Bloom and Sisask \cite{BS}, and Raghavan \cite{R}. For comparison, Theorem 1.4 of \cite{R} states $D_3(N)\gg(L/\ln L)^{1/6}$. Theorem~\ref{thm:upper} implies $D_3(N)\gg_b L^b$ for each fixed $b<1/5$, including $b=3/16$. The endpoint $b=1/5$ without logarithmic losses does not follow.
+The proof develops the sifting method of Kelley and Meka \cite{KM}, Bloom and Sisask \cite{BS,BSimp}, and Raghavan \cite{R}. For comparison, Theorem 1.4 of \cite{R} states $D_3(N)\gg(L/\ln L)^{1/6}$. Theorem~\ref{thm:upper} implies $D_3(N)\gg_b L^b$ for each fixed $b<1/5$, including $b=3/16$. The endpoint $b=1/5$ without logarithmic losses does not follow.
+
+Stronger bounds for triples appear in \cite{SubQ,Lewis}. For every fixed $s<1/4$ these works give $r_3(N)\le N\exp(-c_s(\ln N)^s)$ for sufficiently large $N$ depending on $s$. The first repository includes an end-to-end Lean proof. The second formalizes selected deductions. Our interest here is the translated Gram estimate and its use in rare sampling.
 
 \begin{theorem}[Construction]\label{thm:lower}
 Let $\lambda=0.58050965928$ and $A_*=-\ln\lambda$. For all sufficiently large~$N$,
@@ -82,7 +84,7 @@ uniformly in $q$. The same conclusion holds if $r^3 2^r=o(d)$.
 \end{theorem}
 
 \begin{theorem}[Longer progressions]\label{thm:long}
-For $k=7,8$ let $L_2=\log_2 N$, $a=\log_2(48/31)$, $\nu_7=1/3$ and $\nu_8=1/6$. Then
+For $k=7,8$ and all sufficiently large $N$, let $L_2=\log_2 N$, $a=\log_2(48/31)$, $\nu_7=1/3$ and $\nu_8=1/6$. Then
 \[
  r_k(N)\gg N L_2^{-\nu_k} 2^{-6a^{1/3}L_2^{1/3}} .
 \]

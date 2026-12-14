@@ -3,6 +3,9 @@
 Only five explicit forbidden patterns, exact Gaussian elimination,
 and exhaustive disjunction branching. No imports from discovery code.
 """
+if not __debug__:
+    raise RuntimeError("Run without -O. This check requires assertions.")
+
 from fractions import Fraction as F
 from itertools import product, combinations
 from functools import lru_cache

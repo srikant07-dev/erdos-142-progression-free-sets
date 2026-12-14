@@ -1,7 +1,7 @@
 """Independent red-team exact rational & combinatorial audit for erdos142
 Sections 4-5 (cycle5_fifth_root.md) / Sections 5-6 (fifth_root.tex) & Cycle5Tensor.lean.
 
-Runs under `python -B erdos142/audit5_tensor_sampling.py` with assertions enabled.
+Runs under `python -B checks/audit5_tensor_sampling.py` with assertions enabled.
 Zero floating-point steps are used in any inequality proof.
 """
 

@@ -1,6 +1,9 @@
 """Checkpointable, planar-profile-pruned six-label adjacent-complement search.
 Only new traversal; old runs have no frontier. Exact integer arithmetic.
 """
+if not __debug__:
+    raise RuntimeError("Run without -O. This check requires assertions.")
+
 from itertools import combinations,product
 from functools import lru_cache
 from fractions import Fraction as F
@@ -21,7 +24,7 @@ assert all((v*360**2).denominator==1 for v in PROFILES.values())
 SL=((4,0,2),(5,1,3))
 TARGET=8000000
 VERSION="planar-dual-v1"
-PATH=Path("six_adjacent_reduced_worker_checkpoint.json.gz")
+PATH=Path(__file__).with_name("six_adjacent_reduced_worker_checkpoint.json.gz")
 
 def planar_upper6(X,caps):
     """6 times an upper bound on objective, at one or more x vertices.
@@ -66,6 +69,10 @@ def run(seconds,nodes,setup,resume):
         stats=rec['stats'];leaf=rec['max_exact_leaf']
         assert len(frontier)==len(set(frontier)) and not (set(frontier)&done)
         assert len(done)==stats['nodes']
+        if rec['closed']:
+            assert not frontier and rec['witness'] is None
+            print("Already closed. Use six_adjacent_closed_dag_check.py for verification.")
+            return
     else:
         assert not PATH.exists(),"checkpoint exists; use --resume"
         frontier=[canon(sum(S.base,()))];done=set();leaf=0

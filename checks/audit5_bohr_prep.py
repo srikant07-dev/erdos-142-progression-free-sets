@@ -1,10 +1,14 @@
 """
 Red-Team Audit 1 (bohr-preparer): Exact rational and combinatorial stress tests
-for Sections 1-2 of erdos142/cycle5_fifth_root.md and Sections 2-3 of erdos142/fifth_root.tex.
+for Sections 1-2 of supplement/cycle5_fifth_root.md and Sections 2-3 of paper/fifth_root.tex.
 
 Zero floating-point proof steps: all numerical inequalities and finite-group
 checks use exact integers and fractions.Fraction.
+Run with: python -B checks/audit5_bohr_prep.py
 """
+
+if not __debug__:
+    raise RuntimeError("Run without -O. This check requires assertions.")
 
 from fractions import Fraction
 import math
@@ -166,20 +170,6 @@ def test_analytic_inequalities_sec2() -> None:
 # Finite abelian group exact Bohr & convolution arithmetic
 # ---------------------------------------------------------------------------
 
-def exact_bohr_elements(moduli: list[int], freqs: list[tuple[int, ...]], r_sq_limit: Fraction) -> list[tuple[int, ...]]:
-    """
-    Compute B(Lambda, r) exactly for G = prod (Z / m_i Z).
-    We represent |1 - g(x)| <= r via exact rational approximation or exact trig check?
-    Wait: for exact zero-float checks in finite groups of small size, we can define
-    a purely rational phase metric OR use exact integer sin^2 comparison!
-    Wait: |1 - exp(2*pi*i * theta)|^2 = 4 * sin^2(pi * theta).
-    To stay 100% exact without floats in the proof logic, let's compute the exact
-    order-N rational bound using algebraic/rational Taylor bounds on 4*sin^2(pi*k/m)
-    so every membership test is exact!
-    """
-    raise NotImplementedError
-
-
 def sin_sq_pi_bounds(k: int, m: int, terms: int = 16) -> tuple[Fraction, Fraction]:
     """
     Exact rational (lower, upper) bounds on 4 * sin^2(pi * k / m) = 2 * (1 - cos(2*pi*k/m)).
@@ -189,6 +179,8 @@ def sin_sq_pi_bounds(k: int, m: int, terms: int = 16) -> tuple[Fraction, Fractio
     k = k % m
     if k == 0:
         return Fraction(0), Fraction(0)
+    if 2*k == m:
+        return Fraction(4), Fraction(4)
     # 2*pi*k/m vs 2*pi*(m-k)/m have same cos
     if 2 * k > m:
         k = m - k
@@ -319,62 +311,46 @@ def is_regular_exact(radii_sq: dict[tuple[int, ...], tuple[Fraction, Fraction]],
         if abs(Fraction(len(Bu), size_B) - 1) > 100 * d * abs(u):
             return False
 
-    # Collect all thresholds in [lo_sq, hi_sq]
-    for x, (t_lo, t_hi) in radii_sq.items():
-        # Ensure precision is enough that thresholds don't touch endpoints ambiguously
-        if t_hi < lo_sq or t_lo > hi_sq:
-            continue
-        # Test exact element threshold: we use sqrt lower/upper bound on 1+u = sqrt(t)/r
-        # Wait: if B_{(1+u)r} includes elements with |1-g|^2 <= t, the worst |u| for a jump UP (u > 0)
-        # is the SMALLEST u >= 0 such that ((1+u)r)^2 >= t_hi (using t_hi as conservative upper bound on |u|?
-        # No, we want to know if there EXISTS u where regularity fails!).
-        # For exact testing on finite groups with algebraic radii: we check u just below/above sqrt(t)/r.
-        if t_hi == 0:
-            continue
-        # Rational Newton approximation to sqrt(t_lo)/r and sqrt(t_hi)/r:
-        # Since any distinct nonzero values |1-g(x)| in finite group of small order are well-separated,
-        # we can test at midpoint between consecutive thresholds or rational sqrt within 10^-15.
-        pass
-
-    # Better: sort all distinct non-zero threshold intervals (t_lo, t_hi) and verify they don't overlap,
-    # then for each threshold inside (lo_sq, hi_sq) test u at (s_lo - eps) for u < 0 and (s_hi + eps) for u > 0.
-    vals = sorted(set(radii_sq.values()))
-    # Check distinct intervals don't overlap (unless identical, i.e., identical threshold)
-    for i in range(len(vals) - 1):
-        assert vals[i][1] < vals[i + 1][0], f"Overlapping threshold intervals: {vals[i]} vs {vals[i+1]}"
-
-    def isqrt_frac_bounds(q: Fraction) -> tuple[Fraction, Fraction]:
-        # Return rational (a, b) with a <= sqrt(q) <= b and b - a < 10^-18
-        if q == 0:
-            return Fraction(0), Fraction(0)
-        scale = 10**36
-        n = (q.numerator * scale) // q.denominator
-        s = math.isqrt(n)
-        return Fraction(s, 10**18), Fraction(s + 1, 10**18)
-
-    for (t_lo, t_hi) in vals:
-        if t_lo == 0:
-            continue
-        s_lo, s_hi = isqrt_frac_bounds(t_lo)
-        _, s_hi2 = isqrt_frac_bounds(t_hi)
-        s_hi = max(s_hi, s_hi2)
-        # Candidate radius r_cand just above s_hi (for u > 0 jump) or just below s_lo (for u < 0 drop)
-        if lo_sq <= t_hi <= hi_sq:
-            # If threshold is > r_sq, u > 0 jump happens at u = s_hi / r
-            if t_lo > r_sq:
-                u = s_hi / r
-                if u <= u_max:
-                    Bu = bohr_set_exact(radii_sq, (1 + u) * r)
-                    if abs(Fraction(len(Bu), size_B) - 1) > 100 * d * u:
-                        return False
-            # If threshold is <= r_sq, u < 0 drop happens just below s_lo / r
-            if t_hi <= r_sq:
-                u = (s_lo / r) - 1 - Fraction(1, 10**14)
-                if -u_max <= u < 0:
-                    Bu = bohr_set_exact(radii_sq, (1 + u) * r)
-                    if abs(Fraction(len(Bu), size_B) - 1) > 100 * d * (-u):
-                        return False
+    # Work in squared radii. At an upward jump use the new count,
+    # and at a downward jump use the left limit. The minimum |u|
+    # on a constant-count interval is attained at one of these limits.
+    from collections import Counter
+    counts = Counter(radii_sq.values())
+    below = 0
+    last = None
+    for (low, high), multiplicity in sorted(counts.items()):
+        assert last is None or last < low, "Unresolved threshold ordering"
+        last = high
+        above = below + multiplicity
+        if low > r_sq and low <= hi_sq:
+            # u = sqrt(threshold)/r - 1, not sqrt(threshold)/r.
+            needed = Fraction(above-size_B, 100*d*size_B)
+            cutoff = ((1+needed)*r)**2
+            if high < cutoff:
+                return False
+            assert low >= cutoff, "Insufficient precision at positive jump"
+        elif high <= r_sq and high > lo_sq:
+            needed = Fraction(size_B-below, 100*d*size_B)
+            cutoff = ((1-needed)*r)**2
+            if low > cutoff:
+                return False
+            assert high <= cutoff, "Insufficient precision at negative jump"
+        below = above
     return True
+
+
+def test_regular_jumps():
+    # Two points enter or leave at a relative change of 1/1000.
+    for sign in (-1, 1):
+        threshold = (1 + Fraction(sign, 1000))**2
+        # Both endpoint tests pass. Only an interior jump violates regularity.
+        radii = {(0,): (0, 0), (1,): (threshold, threshold), (2,): (threshold, threshold),
+                 (3,): (Fraction(1,4), Fraction(1,4)), (4,): (Fraction(1,4), Fraction(1,4))}
+        base = len(bohr_set_exact(radii, Fraction(1)))
+        for end in [Fraction(99,100), Fraction(101,100)]:
+            assert abs(len(bohr_set_exact(radii,end))-base) <= base
+        assert not is_regular_exact(radii, 1, Fraction(1))
+    assert is_regular_exact({(0,): (0, 0)}, 1, Fraction(1))
 
 
 def test_bohr_lemma_on_groups() -> None:
@@ -670,6 +646,7 @@ def test_case_2b_end_to_end() -> None:
 if __name__ == "__main__":
     test_analytic_inequalities_sec1()
     test_analytic_inequalities_sec2()
+    test_regular_jumps()
     test_bohr_lemma_on_groups()
     test_prep_and_diagonal_stop()
     exact_dft_conv_moments_test()

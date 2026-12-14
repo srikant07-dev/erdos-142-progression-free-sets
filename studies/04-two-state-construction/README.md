@@ -12,6 +12,7 @@ Check the interpolation, trimming and integer transfer separately. The original 
 
 ## Proof and evidence
 
+- [FrontierCarry.lean](../../lean/FrontierCarry.lean) covers the two-state negative-carry algebra only.
 - [geometry.tex](../../paper/source/geometry.tex)
 - [cycle5_retrim.md](../../supplement/cycle5_retrim.md)
 - [cycle5_retrim.py](../../checks/cycle5_retrim.py)

@@ -1,9 +1,9 @@
 """Independent exact-rational and combinatorial verification for the fifth-root
-upper bound proof (erdos142/cycle5_fifth_root.md and erdos142/fifth_root.tex).
+upper bound proof (supplement/cycle5_fifth_root.md and paper/fifth_root.tex).
 
 Zero floating-point proof steps: uses only integer and fractions.Fraction arithmetic
 with explicit monotonic rational bounds for logs and exponentials.
-Run with `python -B erdos142/audit5_fifth_root_verify.py` (assertions enabled).
+Run with `python -B checks/audit5_fifth_root_verify.py` (assertions enabled).
 """
 
 from collections import Counter

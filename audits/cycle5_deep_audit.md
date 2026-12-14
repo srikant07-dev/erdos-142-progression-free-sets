@@ -1,5 +1,7 @@
 # Erdős 142 • What survives the audit
 
+> Historical review. Quoted wording, line numbers and command paths refer to the reviewed revision. See the [equation crosswalk and current checks](../VERIFICATION.md#equation-crosswalk).
+
 13 December 2026. Internal critical review. [Problem](https://www.erdosproblems.com/142) · [formal statement](https://raw.githubusercontent.com/google-deepmind/formal-conjectures/main/FormalConjectures/ErdosProblems/142.lean) · [reviewed upper manuscript](../paper/cycle5_reviewed_upper.pdf) · verification (earlier working note).
 
 ## 1. Bottom line

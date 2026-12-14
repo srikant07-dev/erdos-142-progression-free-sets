@@ -1,13 +1,9 @@
 # Extract from cycle5_tower_constructions.py for Appendix A
-from array import array
 from fractions import Fraction as F
 from functools import lru_cache
-from hashlib import sha256
 from itertools import accumulate, product
 from math import ceil, floor
 from pathlib import Path
-import re
-import sys
 
 if not __debug__:
     raise RuntimeError("Assertions must be enabled (run without -O).")
@@ -184,8 +180,6 @@ def verify_theorem1_operator_and_root():
     # Fast exact integer/Fraction PWL discovery (35 rounds from linear seed)
     # Precompute integer endpoints scaled by exact grid factor
     fk = [floor((F(4, 10) + F(6, 10) * (s - S0)) * scale_f) for s in knots]
-    A_den = (2 * A_PARAM).numerator
-    A_num = (2 * A_PARAM).denominator
     # Note (prim(B)-prim(A))/(2a) + (prim(D)-prim(E))/(4a) = (2*(prim(B)-prim(A)) + (prim(D)-prim(E))) / (4a)
     for _ in range(35):
         pref_i = [0]
@@ -265,8 +259,6 @@ def verify_theorem1_operator_and_root():
         ranges, _ = cell_range_endpoints(knots[i], knots[i + 1])
         assert ranges[0][1] <= I0 and I1 <= ranges[1][0]
     # Exact integral of fk_F over [I0, I1]
-    j_start = round((I0 - S0) * N)
-    j_end = round((I1 - S0) * N)
     # Check exact rational match or use exact primitive:
     trap_fk = [(fk_F[i] + fk_F[i + 1]) * ds / 2 for i in range(N)]
     pref_fk = list(accumulate(trap_fk, initial=0))
@@ -342,7 +334,7 @@ def verify_theorem1_perspective_and_drift(fk_F, lam_lo, R_hi, osc_bound, c_root)
     eps_y = F(8, 100)
     p_max = p_convex(S1)
     eta_coeff = C1_PARAM / (8 * DELTA_PARAM)
-    assert eta_coeff == F(13, 25) * 3 / 2 or eta_coeff == C1_PARAM / (8 * DELTA_PARAM)
+    assert eta_coeff == F(13, 25) * 3 / 2
 
     def g_fn(A_c, T_c, x):
         ax = abs(x)
@@ -384,9 +376,11 @@ def verify_theorem1_perspective_and_drift(fk_F, lam_lo, R_hi, osc_bound, c_root)
     g_mult = max(mL_max * 2 * G_PARAM * G_PARAM, mH_max * 8 * G_PARAM * G_PARAM)
     assert g_mult < F(1, 10)
     c_s = (shift_coeff + 6 * b_star * C1_PARAM * C1_PARAM + b_star * C1_PARAM * C1_PARAM / (eps_loss * eps_loss) + F(1, 1000)) / (1 - g_mult)
+    # Reserve the height contribution explicitly from the 1/1000 slack.
+    assert (1-g_mult)*c_s >= shift_coeff + 6*b_star*C1_PARAM**2 + b_star*C1_PARAM**2/eps_loss**2 + b_star
     # Check opposite-branch & same-branch d^2 terms:
     assert eps_y / (2 * S_const) >= 6 * b_star
-    assert eps_y / (2 * S_const) >= max(mL_max * 8 * A_PARAM * A_PARAM, mH_max * 32 * A_PARAM * A_PARAM) * c_s + b_star / (eps_loss * eps_loss)
+    assert eps_y / (2 * S_const) >= max(mL_max * 8 * A_PARAM * A_PARAM, mH_max * 32 * A_PARAM * A_PARAM) * c_s + b_star / (eps_loss * eps_loss) + b_star
     # Check Delta=+1 pays 3*b_star (plus any c_s * (s'_X - s'_Z)^2? No, Delta=+1 stops induction!)
     assert (1 - g1_max + eps_y / 2) / S_const > 3 * b_star
 

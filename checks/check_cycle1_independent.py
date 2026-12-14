@@ -4,6 +4,10 @@ from fractions import Fraction as F
 from math import comb, factorial
 from pathlib import Path
 
+if not __debug__:
+    raise RuntimeError("Run with assertions enabled")
+
+
 
 def taylor(p, x, step):
     """Coefficients of p(x+step*t) from the binomial theorem."""
@@ -59,8 +63,6 @@ def exp_bracket(coef):
 
 
 if __name__ == '__main__':
-    if not __debug__:
-        raise RuntimeError('run without -O')
     data = json.loads(Path(__file__).with_name('cycle1_witness.json').read_text())
     for key, last, lo, hi, eps in [
         ('1.590885',596,'2.087396825661881108','2.087396825661881112',0),

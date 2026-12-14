@@ -1,6 +1,6 @@
 # Antipodal boxes
 
-[All studies](../../docs/STUDY_INDEX.md) · [Paper, §§15.2](../../paper/Erdos142-Unified.pdf) · [Reproduction](../../REPLICATION.md)
+[All studies](../../docs/STUDY_INDEX.md) · [Paper, §15.2](../../paper/Erdos142-Unified.pdf) · [Reproduction](../../REPLICATION.md)
 
 ## What can be certified with six occupied labels?
 

@@ -1,4 +1,8 @@
 """Exact five-label continuous relaxation, one bounded orbit only."""
+if not __debug__:
+    raise RuntimeError("Run without -O. This check requires assertions.")
+
+from pathlib import Path
 from itertools import combinations,product,permutations
 from collections import deque
 from functools import lru_cache
@@ -108,7 +112,7 @@ def actions():
     return out
 
 def lifted_cuts():
-    with open('four_next_worker_cut.json') as f:rec=json.load(f)
+    with open(Path(__file__).with_name('four_next_worker_cut.json')) as f:rec=json.load(f)
     out=set()
     for p in permutations(range(3)):
         for t in range(8):
@@ -221,7 +225,7 @@ def main(seconds,nodes,fast=False,lift=False):
     ok=dfs(tuple(v*scale for v in sum(base,())))
     out=dict(labels=L,closed=ok,nodes=len(seen),max_leaf=str(F(leaf,(360*scale)**3)),failure=failure,clauses=len(C),bases=len(I),symmetries=len(acts),used=len(used),fast=fast,lift=lift)
     print("RESULT",json.dumps(out),"elapsed",round(monotonic()-start,2),flush=True)
-    with open("five_label_worker_lift_result.json" if lift else "five_label_worker_fast_result.json" if fast else "five_label_worker_result.json","w") as f:json.dump(out,f,indent=2)
+    with open(Path(__file__).with_name("five_label_worker_lift_result.json" if lift else "five_label_worker_fast_result.json" if fast else "five_label_worker_result.json"),"w") as f:json.dump(out,f,indent=2)
     return out
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--seconds",type=int,default=30);p.add_argument("--nodes",type=int,default=30000);p.add_argument("--fast",action="store_true");p.add_argument("--lift",action="store_true")

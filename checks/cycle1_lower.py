@@ -4,6 +4,10 @@ from math import comb
 from decimal import Decimal as D, getcontext, localcontext
 from itertools import zip_longest
 
+if not __debug__:
+    raise RuntimeError("Run with assertions enabled")
+
+
 
 def add(p, q, r=1):
     return [x+r*y for x,y in zip_longest(p,q,fillvalue=0)]
@@ -94,8 +98,6 @@ def coefficient(rate):
 
 
 if __name__=='__main__':
-    if not __debug__:
-        raise RuntimeError("assertions required")
     r0,R0,r1,R1=(Q(580042914029400000+x,10**18) for x in (596,597,614,615))
     trim=Q(1,10**20)
     certify(Q('1.590885'),r0,R0,0)

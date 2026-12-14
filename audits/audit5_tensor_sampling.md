@@ -1,5 +1,7 @@
 # Red-Team Audit 3 (`tensor-sampler`): Gram Tensor Concentration & Rare Empirical Sampling
 
+> Historical review. Quoted wording, line numbers and command paths refer to the reviewed revision. See the [equation crosswalk and current checks](../VERIFICATION.md#equation-crosswalk).
+
 **Scope:** Independent from-scratch audit of [cycle5_fifth_root.md](../supplement/cycle5_fifth_root.md) (§§4–5), [fifth_root.tex](../paper/fifth_root.tex) (§§5–6), and [Cycle5Tensor.lean](../lean/Cycle5Tensor.lean).  
 **Verification script:** [audit5_tensor_sampling.py](../checks/audit5_tensor_sampling.py) (`python -B erdos142/audit5_tensor_sampling.py` passed, exit code 0, zero floating-point proof steps).  
 **Verdict:** **PASS** — No mathematical gaps, broken constants, or failing edge cases found.

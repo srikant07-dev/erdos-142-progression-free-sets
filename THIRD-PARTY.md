@@ -18,3 +18,13 @@ The four local Dossier source files each include one extra trailing line feed. T
 | check.py | 5f117789e84a4a9a910b39540ff2acd45b6a74cf |
 | generate.py | ad6620da2d3579d5f85ba276503f3d2ee7a3708a |
 | independent_dual.py | 857621ff180e84d330ca2f7647829d281b52a190 |
+
+## Upper-bound comparisons and experimental inputs
+
+The fifth-root paper cites the following works for comparison. The [experimental note](experimental/adaptive.tex) also uses their methods.
+
+- [c0ldzy17, Roth Subquarter](https://github.com/c0ldzy17/roth-subquarter/tree/cc026e0360d8784eb2946418d7cdb51074fe3eab) supplies the weighted posterior sampling and compression arguments used in §§2 and 4 and the method of changing orders developed further in §5.
+- [Zachary J. Lewis, Repeated smoothing](https://github.com/ZachL111/repeated-smoothing/tree/29afc11f829779b9bca3a8c6802ca752a184997c) supplies the two-law sifting argument in §2. The note identifies the specific hypotheses needed in the arithmetic step.
+- [Raghavan](https://arxiv.org/abs/2603.27045v3) and [Sanders](https://arxiv.org/abs/1011.0107) provide the local arithmetic and spectral background. The note cites the earlier version of this project's arithmetic argument at commit b630333.
+
+The local verification commands do not rebuild the external subquarter projects.

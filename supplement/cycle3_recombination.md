@@ -4,11 +4,11 @@
 
 ## 1. Statement and pruning
 
-Use the actual \(A',\beta,a,U,E,h,\sigma,M\) after Section 4 of that proof, in particular \(h\ll M^2\) and \(1/a\le e^M\). Put
+Use the actual \(A',\beta,a,U,E,h,\sigma,M\) after the inverse-moment sift in the [upper-bound argument](../paper/source/upper.tex), in particular \(h\ll M^2\) and \(1/a\le e^M\). Put
 \[
  W_g=\beta|\mathbb E_{A'}g|^2,\qquad x_g=|\mathbb E_E g|.
 \]
-Then \(\sum W_g=1/a\) and \(\sum W_g x_g^2>1.006\) by (A). Fix \(0<\eta<2\), \(m=\lceil M^{4-\eta}\rceil\) and p the least even integer at least \(h+2\). We work for sufficiently large M. Take \(\ell=\lceil p(2M+20)\rceil\) and R a regular dilation of U at relative width between \(1/(800\ell(d+1))\) and \(1/(400\ell(d+1))\), where d is inherited rank. Write \(\Gamma\) for its half-spectrum. Let Z be the regular expansion of U by factor \(1+1/(400(d+1))\) in the sense of enlarging the radius of the original regular set, with the uniform law on this enlargement convolved with \(\ell\) independent uniforms on R. The enlargement need not itself be regular. Then \(U_E\le 2e^h Z\) and \(|\mathbb E_Z g|\le2^{-\ell}\) off \(\Gamma\).
+Then \(\sum W_g=1/a\) and \(\sum W_g x_g^2>1.006\) by (5) there and the lower bound for \(\sigma\). Fix \(0<\eta<2\), \(m=\lceil M^{4-\eta}\rceil\) and p the least even integer at least \(h+2\). We work for sufficiently large M. Take \(\ell=\lceil p(2M+20)\rceil\) and R a regular dilation of U at relative width between \(1/(800\ell(d+1))\) and \(1/(400\ell(d+1))\), where d is inherited rank. Write \(\Gamma\) for its half-spectrum. Let Z be the regular expansion of U by factor \(1+1/(400(d+1))\) in the sense of enlarging the radius of the original regular set, with the uniform law on this enlargement convolved with \(\ell\) independent uniforms on R. The enlargement need not itself be regular. Then \(\mu_E\le 2e^h Z\) and \(|\mathbb E_Z g|\le2^{-\ell}\) off \(\Gamma\).
 
 Put \(r=p\) or more generally take any integer \(p\le r\le m/4\). Fix an integer coefficient bound \(1\le b\le M^{10}\). For a list J of at most r frequencies put
 \[
@@ -21,7 +21,7 @@ Repeated indices are allowed. There is either a completed density increment with
 \]
 In the latter case the inequalities below hold. This pruning is deterministic. It does not require a representation of T or the entire spectrum in advance.
 
-Indeed remove entire residual packets of mass above \(\lambda\) until the union reaches \(1+1/512\) or no such packet remains. One can initially omit symbols of zero \(W_g x_g\) without charging them or including them in the discarded set. In the first case at most \(\lfloor(1+1/512)/\lambda\rfloor+1\) lists suffice, using at most m frequencies. On a same-list dilation of R of relative width \(c/(d+1)\) its half-spectrum has phase deviation below \(2^{-16}\) for small absolute c, as in cycle 1. Impose tolerance \(2^{-16}/(rb)\) on the selected generators and use a common regular radius. Every selected packet has deviation at most \(2^{-15}\), so Parseval and convolution contraction give the net factor at least
+Indeed remove entire residual packets of mass above \(\lambda\) until the union reaches \(1+1/512\) or no such packet remains. One can initially omit symbols of zero \(W_g x_g\) without charging them or including them in the discarded set. In the first case at most \(\lfloor(1+1/512)/\lambda\rfloor+1\) lists suffice, using at most m frequencies. On a same-list dilation of R of relative width \(c/(d+1)\) its half-spectrum has phase deviation below \(2^{-16}\) for small absolute c, by the regular-translate comparison in the upper-bound argument. Impose tolerance \(2^{-16}/(rb)\) on the selected generators and use a common regular radius. Every selected packet has deviation at most \(2^{-15}\), so Parseval and convolution contraction give the net factor at least
 \((1-2^{-11})(1-2^{-15})^2(1+1/512)>1+2^{-12}\).
 Recenter the actual restricted free set. All log-radius costs are \(O(\log(2+(d+1)M))\), including preparation. Otherwise (1) follows by subtracting at most the removed mass from the original energy.
 
@@ -87,6 +87,6 @@ An explicit arithmetic choice is to use \(J_i(u,v)\) consisting of the other let
 
 ## 5. Consequence and limitations
 
-If on all but \(O(M^{1-\delta})\) expensive stages one can violate (2) or (3) on every possible output of the pruning with \(r=p\), the cheap move is forced there. For example it suffices that the left side of (3) is at most \((2-\eta-\epsilon)\log M\) with fixed \(\epsilon>0\). Charging actual restrictions gives total rank \(O(M^{5-\min(\eta,\delta)})\), log radius \(O(M\log M)\), and the corresponding conditional exponent \(1/(6-\min(\eta,\delta))\) on \(\log N/\log\log N\) by the cycle 1 terminal count. This is independent of the fixed-order clipped proof.
+If on all but \(O(M^{1-\delta})\) expensive stages one can violate (2) or (3) on every possible output of the pruning with \(r=p\), the cheap move is forced there. For example it suffices that the left side of (3) is at most \((2-\eta-\epsilon)\log M\) with fixed \(\epsilon>0\). Charging actual restrictions gives total rank \(O(M^{5-\min(\eta,\delta)})\), log radius \(O(M\log M)\), and the corresponding conditional exponent \(1/(6-\min(\eta,\delta))\) on \(\log N/\log\log N\) by the diagonal count (2) in that argument. This is independent of the fixed-order clipped proof.
 
 The new necessary condition is about the internal laws of a single stage. Information in different stages is not added or credited to the path. It remains open whether the required decoding price is feasible repeatedly for actual progression-free sets. The [finite checks](../checks/cycle3_recombination.py) test the identities and a nontrivial gap between couplings.

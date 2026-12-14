@@ -1,6 +1,6 @@
 # Entropy and recombination
 
-[All studies](../../docs/STUDY_INDEX.md) · [Paper, §§8](../../paper/Erdos142-Unified.pdf) · [Reproduction](../../REPLICATION.md)
+[All studies](../../docs/STUDY_INDEX.md) · [Paper, §8](../../paper/Erdos142-Unified.pdf) · [Reproduction](../../REPLICATION.md)
 
 ## Can changing the moment orders alone improve the exponent?
 

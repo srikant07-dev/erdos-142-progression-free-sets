@@ -1,8 +1,8 @@
 \section{Conventions and regular neighborhoods}
 
-Write the ambient group additively. We also use additive notation for its dual, so that addition of characters corresponds to pointwise multiplication. Use uniform probability on the group, convolution $(f*g)(x)=\mathbb E_t f(t)g(x-t)$, \(\mu_D=1_D/\mathbb P(D)\) and \(f^\circ(x)=f(-x)\) for real functions. A subscript on a norm denotes the indicated probability measure, uniform when specified by a set. We use the same notation for a probability and its density relative to uniform measure. Expectations indexed by sets use independent uniform draws unless stated otherwise. Fourier coefficients are \(\widehat f(g)=\mathbb E_x f(x)\overline{g(x)}\). We use Fourier inversion, character orthogonality, Parseval, and the convolution formula on finite abelian groups.
+Write the ambient group additively. We also use additive notation for its dual, so that addition of characters corresponds to pointwise multiplication. Use uniform probability on the group, convolution $(f*g)(x)=\mathbb E_t f(t)g(x-t)$, \(\mu_D=1_D/\mathbb P(D)\) and \(f^\circ(x)=f(-x)\) for real functions. A subscript on a norm denotes the indicated probability measure, uniform when specified by a set. We use the same notation for a probability and its density relative to uniform measure. Expectations indexed by sets use independent uniform draws unless stated otherwise. We use \(\langle f,g\rangle=\mathbb E_x f(x)\overline{g(x)}\) and its induced norm. Fourier coefficients are \(\widehat f(g)=\mathbb E_x f(x)\overline{g(x)}\). We use Fourier inversion, character orthogonality, Parseval, and the convolution formula on finite abelian groups.
 
-A Bohr set of radius $r$ and rank $d$ is given by \(|1-g(x)|\le r\) for a list of $d$ characters including the trivial one. We keep \(0<r\le1,\ d\ge1\). Subscripts on a Bohr set multiply its radius. By the triangle inequality \(B_s+B_t\subset B_{s+t}\), and each is symmetric. The map \(x\mapsto2x\) is bijective. The image \(2B\) uses the characters \(x\mapsto g(x/2)\), with the same radius, size and regularity. This is distinct from doubling the radius. Partitioning each phase circle into \(\lceil 2\pi/r\rceil\) arcs and subtracting a fixed element of the most populous joint cell gives \(|B|\ge n(r/8)^d\).
+A Bohr set of radius $r$ and rank $d$ is given by \(|1-g(x)|\le r\) for a list of $d$ characters including the trivial one. We keep \(0<r\le1,\ d\ge1\). Subscripts multiply the radius, with the same defining inequalities even when the dilated radius exceeds one. By the triangle inequality \(B_s+B_t\subset B_{s+t}\), and each is symmetric. The map \(x\mapsto2x\) is bijective. The image \(2B\) uses the characters \(x\mapsto g(x/2)\), with the same radius, size and regularity. This is distinct from doubling the radius. Partitioning each phase circle into \(\lceil 2\pi/r\rceil\) arcs and subtracting a fixed element of the most populous joint cell gives \(|B|\ge n(r/8)^d\).
 
 Regularity means \(\left||B_{1+u}|/|B|-1\right|\le100d|u|\) for \(|u|\le1/(100d)\). At any prescribed radius \(r\le1\) we can choose a regular radius in \([r/2,r]\). Here is a proof for these constants. For \(|1-e^{it}|\le2r,\ |t|\le\pi\), one has \(|t|\le\pi r\). Partition the parameter interval \([-\pi r,\pi r]\), including when \(r=1\), into at most 26 intervals of length at most \(r/4\). Subtracting within each occupied joint cell shows \(|B_2|\le26^d|B_{1/4}|\). Thus \(t\mapsto\ln |B_{\exp t}|\) is nondecreasing with variation at most \(d\ln26\) on \([-\ln4,\ln2]\). If every \(t\in[-\ln2,0]\) were bad, for each there would be a segment from $t$ to \(t+\ln(1+u)\) of length $l$ with variation \(>60d\,l\). Indeed put \(x=100d|u|\le1\). For positive $u$ use \(\ln(1+x)\ge x\ln2\) and \(l\le u\). For negative $u$ use \(-\ln(1-x)\ge x\) when \(x<1\) and \(l\le |u|/0.99\). A negative test at \(x=1\) cannot fail. Enlarge each to an open interval of length \(2l\) with the same center, still within the variation domain since \(2l\le2/99<\ln2\). Take a finite subcover, then greedily choose longest remaining disjoint intervals, removing all that intersect each chosen one. Triple expansions of the chosen intervals cover the original domain of length \(\ln2\), but have total length at most \(6\ln26/60<\ln2\). This contradiction proves the assertion.
 
@@ -10,7 +10,7 @@ Regularity means \(\left||B_{1+u}|/|B|-1\right|\le100d|u|\) for \(|u|\le1/(100d)
 
 At each step we have a nonempty $3$-free set $A$ inside a regular Bohr set $B$ of rank $d$, with relative density \(\alpha\ge\alpha_0\). Start with the entire group, using just the trivial character and radius one. Every completed restriction will have net density factor at least \(1+2^{-12}\) relative to \(\alpha\), including preparation. The child consists of the actual points in the chosen translate, recentered.
 
-Put \(\lambda=10^{-12}/(d+1)\). Choose regular \(B_1^*,B_2^*\) by two successive relative dilations in \([\lambda/2,\lambda]\). Here the stars distinguish the two sets from radius multipliers. If either has a translate of relative density at least \((1+2^{-12})\alpha\), complete the step there. Otherwise average both relative densities over centers in \(B_{1+\lambda}\). Each mean is \(\alpha|B|/|B_{1+\lambda}|\), by containment. At a center \(x_0\in B_{1+\lambda}\) attaining at least their mean sum, each is at least \((1-2^{-11})\alpha\) by the individual caps and regularity. Replace \(A\) by \(A-x_0\) and put
+Put \(\lambda=10^{-12}/(d+1)\). Choose regular \(B_1^*,B_2^*\) by two successive relative dilations in \([\lambda/2,\lambda]\). Thus \(B_2^*\subseteq(B_1^*)_\lambda\subseteq B_1^*\). Here the stars distinguish the two sets from radius multipliers. If either has a translate of relative density at least \((1+2^{-12})\alpha\), complete the step there. Otherwise average both relative densities over centers in \(B_{1+\lambda}\). Each mean is \(\alpha|B|/|B_{1+\lambda}|\), by containment. At a center \(x_0\in B_{1+\lambda}\) attaining at least their mean sum, each is at least \((1-2^{-11})\alpha\) by the individual caps and regularity. Replace \(A\) by \(A-x_0\) and put
 \[
  A'=A\cap B_1^*,\quad a=|A'|/|B_1^*|,\quad \beta=|B_1^*|/n,\quad
  D=2B_2^*,\quad C=2(A'\cap B_2^*),\quad \gamma=|C|/|D|.
@@ -39,7 +39,7 @@ In particular $F$ is a real Gram kernel. The vectors \(v_x(t)=\sqrt\beta\,\mu_{A
 
 \section{An inverse moment on the surviving square}
 
-For a nonempty \(X\subset U\) and positive integer $q$ let \(T=\|F(x-y)\|_{q,X\times X}>0\). Intersect $X$ with $q$ independent uniform ambient translates of \(A'\), getting $E$ of survival fraction $s$. The chance for a fixed pair to survive one translate is \(a^2\beta F(x-y)\). Thus \(\mathbb E s^2=(a^2\beta T)^q\) and \(\mathbb E s=(a\beta)^q\). Tilt the experiment by \(s^2/\mathbb E s^2\). It then has
+For a nonempty \(X\subseteq U\) and positive integer $q$ let \(T=\|F(x-y)\|_{q,X\times X}>0\). Intersect $X$ with $q$ independent uniform ambient translates of \(A'\), getting $E$ of survival fraction $s$. The chance for a fixed pair to survive one translate is \(a^2\beta F(x-y)\). Thus \(\mathbb E s^2=(a^2\beta T)^q\) and \(\mathbb E s=(a\beta)^q\). Tilt the experiment by \(s^2/\mathbb E s^2\). It then has
 \[
  \mathbb E_{\rm tilt}(1/s)=\frac{\mathbb E s}{\mathbb E s^2}=(aT)^{-q},\qquad
  \mathbb E_{\rm tilt}\mathbb E_{x,y\in E}(T/F(x-y))^q=\Pr_{X^2}(F>0)\le1 .
@@ -50,7 +50,7 @@ The tilt assigns zero mass to \(s=0\). For the second identity cancel the surviv
 \]
 In particular \(\mathbb E_{E^2}F\ge4^{-1/q}T\) by Jensen.
 
-First sift $U$ using \(q_0=16p_0+10000\). By (3), (4) and moment monotonicity on the resulting square \(E_0^2\) the mean of $F(x-y)$ is at least \(1+2^{-7}\). Fix \(\epsilon=2^{-44}\). For \(j=1,2,\ldots\) let
+First sift $U$ using \(q_0=16p_0+10000\). By (3) and moment monotonicity on \(U^2\), the \(q_0\)-norm is at least \(1+1/32\). Applying (4) and Jensen gives a mean of \(F(x-y)\) on \(E_0^2\) of at least \(1+2^{-7}\). Thus \(\sigma_1\ge\mathbb E_{E_0^2}F(x-y)\ge1+2^{-7}\) for the first order below. Fix \(\epsilon=2^{-44}\). For \(j=1,2,\ldots\) let
 \[
  q_j=\text{smallest even integer at least }\max(2^{50},M/(j\ln(2M))).
 \]
@@ -75,7 +75,7 @@ Let \(H(w)=\mathbb E_{x,y\in E}F(x-y+w)\). We claim for every fixed $w$ that
 \]
 The probability space in (6) is two fresh independent uniform points of $E$ for each $w$. No common exceptional set over $w$ is required.
 
-For independent \(x,x',y,y'\) in $E$ let \(D=v_x-v_{x'}\), \(D'=v_y-v_{y'}\). By expanding \(\langle D,D'\rangle\), the four constant terms cancel and (5) gives \(\|\langle D,D'\rangle\|_p\le20\epsilon\sigma\). In a real tensor power, evenness and Cauchy--Schwarz give
+For independent \(x,x',y,y'\) in $E$ let \(D=v_x-v_{x'}\), \(D'=v_y-v_{y'}\). By expanding \(\langle D,D'\rangle\), the four copies of \(\sigma\) cancel with signs \(+,-,-,+\) and (5) gives \(\|\langle D,D'\rangle\|_p\le20\epsilon\sigma\). In a real tensor power, evenness and Cauchy--Schwarz give
 \[
  \begin{aligned}
  \mathbb E|\langle D,v_{y-w}\rangle|^p
@@ -121,13 +121,13 @@ The Fourier coefficients of $H$ are \(W_g x_g^2\ge0\), with \(W_g=\beta|\mathbb 
 \]
 The conservative subtraction also works when \(H(0)<\sigma\).
 
-For completeness, a local phase argument gives a regular $V$ with at most \(O(1+h_Y)\) added characters and \(|1-g(v)|\le2^{-14}\) for \(g\in\Omega,v\in V\). Take \(m=\lceil64(h_Y+2)\rceil\), $R$ regular inside $S$ at relative width between \(1/(800m(d+1))\) and \(1/(400m(d+1))\), and \(\Gamma=\{g:|\mathbb E_Rg|\ge1/2\}\). Let $Z$ be the law of a uniform point of \(S_{1+1/(400(d+1))}\) plus $m$ independent uniform $R$ points. The law on $Y$ is pointwise bounded by \(2e^{h_Y} Z\) by containment and regularity. Off \(\Gamma\) the character expectations satisfy \(|\mathbb E_Z g|\le 2^{-m}\), where \(\mathbb E_Z g=\sum_y Z(y)g(y)\).
+For completeness, a local phase argument gives a regular $V$ with at most \(O(1+h_Y)\) added characters and \(|1-g(v)|\le2^{-14}\) for \(g\in\Omega,v\in V\). Take \(m=\lceil64(h_Y+2)\rceil\), $R$ regular inside $S$ at relative width between \(1/(800m(d+1))\) and \(1/(400m(d+1))\), and \(\Gamma=\{g:|\mathbb E_Rg|\ge1/2\}\). Let $Z$ be the density of the law of a uniform point of \(S_{1+1/(400(d+1))}\) plus $m$ independent uniform $R$ points. The density $\mu_Y$ is pointwise bounded by \(2e^{h_Y} Z\) by containment and regularity. Off \(\Gamma\) the character expectations satisfy \(|\mathbb E_Z g|\le 2^{-m}\), where \(\mathbb E_Z g=\mathbb E_y Z(y)g(y)\).
 
 Successively choose each new \(g\in\Omega\) outside \(\Gamma\) plus all sums of the previous choices with coefficients \(0,\pm1\). Every nonempty such signed sum avoids \(\Gamma\), by solving for its last term and using symmetry. If $m$ choices were possible, rotate each by a unit constant so its $Y$-mean is real at least \(1/2\). The product of \(1+\frac14\Re(g_{\rm rotated})\) has $Y$-mean at least \(e^{m/16}\) by \(\ln(1+x)\ge x-x^2\) for \(|x|\le1/2\) and Jensen. Its $Z$-mean is at most \(1+2^{-m}(1+1/4)^m\le2\) by expansion. This contradicts the domination since \(e^{m/16}>4e^{h_Y}\).
 
 Take \(c_0=2^{-24}\) and \(R'=R_{c_0/(d+1)}\). For \(v\in R'\), regularity gives \(|(R+v)\triangle R|\le200c_0|R|\). Dividing the character sum comparison by \(|R|/2\) gives \(|1-g(v)|\le400c_0<2^{-15}\) for \(g\in\Gamma\). Adjoin the chosen generators at the inherited radius
 \[
- r_0=\operatorname{rad}(R')\le\frac{2^{-24}r_S}{400m(d+1)^2}<\frac{2^{-15}}m,\qquad r_S=\operatorname{rad}(S).
+ r_0=\operatorname{rad}(R')\le\frac{2^{-24}r_S}{400m(d+1)^2}<\frac{2^{-15}}m,\qquad r_S=\operatorname{rad}(S)\le1.
 \]
 Regularize within a factor two. Each signed representation costs at most \(2^{-15}+m(2^{-15}/m)=2^{-14}\). The radius ratio from \(S\) to \(V\) is \(O(m(d+1)^2)\). The four earlier dilations cost at most \((2/\lambda)^3\,4000(d+1)\) in radius ratio since the image under doubling preserves radius. Thus the full log loss is \(O(\ln(2+(d+1)M))\).
 

@@ -1,6 +1,6 @@
 # Interval splits
 
-[All studies](../../docs/STUDY_INDEX.md) · [Paper, §§14.3](../../paper/Erdos142-Unified.pdf) · [Reproduction](../../REPLICATION.md)
+[All studies](../../docs/STUDY_INDEX.md) · [Paper, §14.3](../../paper/Erdos142-Unified.pdf) · [Reproduction](../../REPLICATION.md)
 
 ## How much does a cut change the maximum?
 

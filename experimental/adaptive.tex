@@ -1,0 +1,308 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue}
+\newtheorem{theorem}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\supp}{\mathrm{supp}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\rad}{\mathrm{rad}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\HH}{\mathcal H}
+\setlength{\emergencystretch}{2em}
+\title{Tracking the loss below the quarter exponent\\[3pt]\large A uniform moment-order argument for three-term progressions}
+\author{Research note for the Erd\H{o}s 142 project}
+\date{14 December 2026 \quad$\cdot$\quad Working proof for review}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a quantitative variant of the order-changing argument in
+\cite{Q}, using the inverse moment from \cite{O} and the two weighted outputs of \cite{L}.
+An integer representation count keeps the dependence on the restart order explicit.
+Balancing the number of source changes against the cost of returning to an order close to one gives a proposed loss $\exp(O((\log\log N)^{2/3}(\log\log\log N)^{1/3}))$ in the exponent of the density bound. The proof uses the local smoothing estimate of \cite{Q}. It has not been formalized or independently refereed. The exact quarter remains open in this analysis.
+\end{abstract}
+
+\section{Statement and interpretation}
+Write $r_3(N)$ for the largest size of a subset of $[1,N]\cap\mathbb Z$ containing no three terms $a,a+d,a+2d$ with $d>0$.
+\begin{theorem}\label{prop}
+For some absolute $C$ and sufficiently large $N$,
+\[
+ r_3(N)\le N\exp\{-X^{1/4}\exp[-C(\log X)^{2/3}(\log\log X)^{1/3}]\},\qquad X=\log N .
+\]
+\end{theorem}
+All logarithms are natural. The power of $X$ here is $1/4-C(\log\log X/\log X)^{1/3}$, greater eventually than any fixed $s<1/4$. The ratio of the saving in the outer exponent to $X^{1/4}$ tends to zero. Neither a limiting argument in the fixed-$s$ theorems nor this proof yields a positive constant times $X^{1/4}$. We make no priority claim.
+
+Throughout, use point probabilities on the odd cyclic group of order $2N+1$, counting convolution, $u_T=\one_T/|T|$, and $\check f(x)=f(-x)$. For a probability $f$ and a reference size $W$, set
+\[
+ A_t(f)=\frac{\log(W^{-1}\sum_z (W f(z))^t)}{t-1},\quad t>1 .
+\]
+Then $e^{A_t}$ is the power mean of $Wf$ of order $t-1$ under $f$. In particular $A_t$ increases weakly with $t$ and is bounded by $\log(W\|f\|_\infty)$. These assertions hold even if $W$ is smaller than the support size.
+
+\section{The two analytic inputs}
+A Bohr set of rank $d\ge1$ and radius $\rho\le1$ imposes $|1-\chi(z)|\le\rho$ for $d$ characters. Subscripts multiply the radius. We use regular scales, with relative size change at most $100d|s|$ at relative dilation $1+s$ for $|s|\le 1/(100d)$. A regular scale exists in every factor-two interval and $|B|\ge (2N+1)(\rho/8)^d$ \cite[\S1 of the upper-bound argument]{O}. We use $2\cdot B$ for the image under doubling, which preserves rank, size, radius and regularity by precomposition with halving.
+
+Let $\alpha_0$ be the initial positive density in the group. Take
+$L=\max(L_0,3+\log(2/\alpha_0))$ with a sufficiently large absolute $L_0$.
+Initialize with the whole group, radius one and just the trivial character. At each arithmetic step our progression-free set has density $\alpha\ge\alpha_0$ in a regular rank-$d$ host of radius $R$.
+
+\paragraph{Initial moment.}
+We spell out the input from \cite{O} to fix normalizations. Take two successive regular dilations by factors in $[\lambda/2,\lambda]$, $\lambda=10^{-12}/(d+1)$, giving $B$ and $B'$. A translate with density at least $(1+2^{-12})\alpha$ completes the step. Otherwise average the sum of both densities over centers in the host dilated by $1+\lambda$. Each mean equals $\alpha$ times the ratio of host size to enlarged size. Regularity and the individual upper bounds give a common center at which both densities are at least $(1-2^{-11})\alpha$.
+Recenter, let $A$ be the points in $B$, $W=|B|$, $\beta=|A|/W$, $D_0=2\cdot B'$, $D_1=2\cdot (A\cap B')$, and $\gamma=|D_1|/|D_0|$.
+
+If $\E_{z\in D_1} W(u_A*u_A)(z)\ge1/2$, the sum over $D_1$ counts only equal endpoints, at most $|A|$ ordered pairs. Hence $|B'|\le 2/(\beta\gamma)$ and the process stops.
+Otherwise take a further regular dilation $C_0$ of $D_0$ at relative scale in $[\lambda/2,\lambda]$, and $\sigma=u_{C_0}*\check u_{C_0}$.
+Write $B^+=B_{1+10^{-8}/d}$, $u=W/|B^+|$, $f=u_A-u_{B^+}$ and $F=W\check u_A*u_A$.
+On $D_0$ and $\supp\sigma$, the cross terms with $B^+$, multiplied by $W$, equal $u$ by containment, and its self term lies between $u^2$ and $u$. Thus
+$\E_{D_1}W(f*f)<-3/8$. For the least even $p_0\ge2$ with $\gamma^{-1/p_0}\le3/2$, H\"older gives $\|W(f*f)\|_{p_0,D_0}\ge1/4$.
+Regularity gives $u_{D_0}\le 2u_{(D_0)_{1+1/(400d)}}*\sigma$.
+The absolute Fourier coefficients of $f*f$ equal those of $\check f*f$, which are nonnegative. Expanding the even power and using $\widehat\sigma\ge0$ therefore bounds its mean on any translate of $\sigma$ by the corresponding correlation moment on $\sigma$. In particular $g=W\check f*f$ has $p_0$-norm at least $1/8$ there, and all its integer moments are nonnegative.
+The $p_0$ term of the expansion gives $\E_\sigma(1+g)^{16p_0}\ge2^{p_0}$. Since $0\le1+g-F\le1-u\le10^{-6}$ on this support, $\|F\|_{16p_0,\sigma}\ge 1+1/32$.
+
+Intersect $C_0$ with $p=16p_0+10000=O(L)$ independent uniform group translates of $A$. Write $E$ for the intersection, $s=|E|/|C_0|$ and $T=\|F\|_{p,\sigma}$.
+Tilting by $s^2/\E s^2$ gives
+\[
+ \E_{\rm tilt}s^{-1}=(\beta T)^{-p},\qquad
+ \E_{\rm tilt}\E_{x,y\in E}(T/F(x-y))^p\le1 .
+\]
+Indeed the one-translate survival probabilities are $|A|/(2N+1)$ for a point and $\beta^2 W F(x-y)/(2N+1)$ for a pair. Zero pairs never survive. Markov at factor four on each quantity leaves probability at least one half. Jensen on the surviving square then gives one outcome satisfying
+\[
+ \log(|C_0|/|E|)\ll L^2,\qquad
+ e^{A_2(u_A*u_E)}=\E_{E^2}F(x-y)\ge4^{-1/p}T\ge1+2^{-7}.
+\]
+Only this first sift of \cite{O} is needed.
+
+\paragraph{Local smoothing.}
+Use Shannon entropy $\HH$ and the sum $\|\cdot\|_{\rm A}$ of absolute Fourier coefficients with the uniform averaging convention for functions. Write $mE$ for an $m$-fold sumset in this lemma.
+\begin{lemma}[Local transfer, {\cite[\S5, prescribed additive error]{Q}}]\label{transfer}
+For probabilities $\nu,\pi$, $0\le v\le1$, put $g(y)=\E_{\nu,\pi}v(a+b+y)$.
+Take $0<e\le1/10$, an integer $k\ge C\log(2+\|g\|_{\rm A}/e)$, a regular rank-$d$ anchor $S$ and $D=\lceil C_* k\rceil(S-S)$.
+If
+\[
+ Q\ge1+\log|\supp\nu+D-S|-\HH(\nu),\qquad
+ P_o\ge1+\log|\supp\pi+D|-\HH(\pi),
+\]
+there are an auxiliary probability and a regular $V\subset S$ such that adding independent shifts from this probability and $u_V$ retains the hit expectation to within a one-sided loss $e$. An upper bound $r$ on added rank satisfies
+\[
+ r\ll e^{-2}QP_o\log(2+k/e),\qquad
+ \rad(V)\gg\rad(S)e/[d^2(1+r)] .
+\]
+All constants are absolute.
+\end{lemma}
+
+\paragraph{Proof with uniform constants.}
+We track the error and rank, following \cite[\S\S1,2,5]{Q}. Conditional on a uniform $Y$, observe $Y+u_S$ and $m$ independent emissions $Y+\nu$ (the notation means independent random draws). Resample $Y'$ from the posterior independently of $Y$ given the observations. The displacement kernel $K_m$ is translation invariant, symmetric, supported in $S-S$, with Fourier multipliers equal to expected squared posterior character means.
+For $f(y)=\E_\nu v(y+a)$ and $t$ transitions,
+\[
+ |\E_{\pi*K_m^{*t}} f-\E_\pi f|
+ \ll \sqrt{t[\HH(\pi*K_m^{*t})-\HH(\pi)]/m}.
+\]
+Indeed the forward and reverse sums of empirical means minus the conditional means at the respective starting states telescope upon subtraction. The forward sum has expectation zero. Relative to the reversed experiment starting in the terminal distribution, the forward likelihood ratio is the initial point mass divided by the terminal point mass, by exchangeability given the observations. Its expected logarithm is the entropy increase. The reverse sum under the reversed experiment has log moment generating function $O(tz^2/m)$ at $z$ by conditional Hoeffding. The entropy variational inequality, optimized in $z$ for both signs, proves the estimate.
+
+Take dyadic $M\asymp C_1 kP_o/e^2$. While some dyadic $m\le M$ has $\HH(\nu*K_m)-\HH(\nu)>C_2 QP_o/(me^2)$, convolve both laws with that kernel and recompute. In any allowed prefix $\sum1/m\le e^2/(C_2P_o)$, so there are $O(C_1 k/C_2)$ steps. This closes the support allowance by taking $C_*$ large. The entropy increase on applying the same kernel twice is at most twice that for one application by data processing for the mutual information of the added noise and the sum. The updated hit uses the old sampler against the outer law convolved twice with the same kernel. Thus the path inequality and Cauchy--Schwarz bound total movement by $O(e/\sqrt{C_2})$.
+
+At stopping, the conditional information $I_m$ in the $m$ emissions beyond the anchor costs at most $mQ$ initially. Moreover
+$I_{2m}-I_m\le m(\HH(\nu*K_m)-\HH(\nu))$.
+Given the old data, subtract an independent posterior draw from each new observation. Its conditional entropy given the data and the draw is unchanged and its unconditional law is $\nu*K_m$. Use subadditivity and subtract the independent noise entropy. Starting the dyadic sum at $m\asymp P_o$ gives $I_M\ll QP_o e^{-2}\log(2+k/e)$. The information $I_M$ equals the expected relative entropy of the centered posterior against $u_{-S}$, because before the emissions the centered posterior is uniform there. The final $k$ transitions cost $O(e/\sqrt{C_1})$ in movement.
+For completeness, for a list of half-spectrum characters with all Riesz products of mean at most $\exp(1)$ under $u_{-S}$, use factors $1+\Re(\overline{\E_\xi\chi}\chi)/2$ for the posterior $\xi$ centered at the anchor observation. The inequality $\log(1+x)\ge x-x^2$ and the entropy variational bound give $\sum|\E_\xi\chi|^2/4\le1+D_{\rm KL}(\xi\Vert u_{-S})$. Taking expectations bounds list length by $8(1+I_M)$.
+To see the radius and rank directly, let $R_1=\lceil8(1+I_M)\rceil$, $m=2R_1+10$ and take a regular $S_\theta$ at $\theta\asymp c/(dm)$ with small absolute $c$. Write $\Gamma=\{\chi:|\E_{S_\theta}\chi|\ge1/2\}$.
+Greedily list characters from the half-spectrum outside the sum of $\Gamma$ and the signed span of the earlier ones. No nonempty signed sum lies in $\Gamma$, by isolating its last term. The probability
+$u_{S_{1+m\theta}}*u_{S_\theta}^{*m}$ dominates $u_S/(1+O(c))$ and has absolute character means at most $2^{-m}$ off $\Gamma$. Thus on any prefix of length at most $R_1+1$ every Riesz product with factors $1+\Re(c_\chi\chi)$, $|c_\chi|\le1$, has $u_S$-mean at most $(1+O(c))(1+2^{R_1+1-m})<\exp(1)$ by expansion. The entropy bound precludes length $R_1+1$. Every half-spectrum frequency is therefore in $\Gamma$ plus the signed span of at most $R_1$ generators.
+
+For $\xi=ce$ take old constraints at relative scale $c'\xi\theta/d$ and generator widths $\xi/(2R_1)$. On the old constraints, translation of $u_{S_\theta}$ costs at most $\xi/4$ in $\ell^1$ by regularity for small $c'$. Hence each character of $\Gamma$ changes by at most $\xi/2$ from one. Taking the smaller common radius and regularizing gives $V$ of the required size in radius, with $|1-\chi(z)|\le\xi$ for all half-spectrum characters and $z\in V$. This uses the local argument of \cite{S,Q}.
+
+After the last $k$ transitions the Fourier tail outside this spectrum has supremum at most $2^{-k}\|g\|_{\rm A}$, since earlier convolutions do not increase the algebra norm. The retained polynomial has supremum at most two. Restricted to $y+i z$ for $z\in V$ of order $b$, it is sampled at $i/b$ from a circle polynomial of degree $O(\xi b)$, by choosing least residues. Bernstein's derivative bound $2\pi$ times degree times circle supremum shows first that the circle supremum is at most twice the grid supremum (use a nearest grid point), and then that one grid step costs $O(\xi)$. This includes the degree-zero case. Taking $c$ small, the lower constant in $k$ large and $C_1,C_2$ large makes the total loss at most $e$. Earlier convolutions are absorbed in the auxiliary law. \hfill$\square$
+
+\section{One arithmetic step}
+Suppress the arithmetic step index. Put
+\[
+ n=\log L,\quad J=\left\lfloor(n/(10^{12}\log n))^{1/3}\right\rfloor,\quad
+ D=n/J,\quad m_*=\lceil J/\log J\rceil,\quad t_0=1+1/m_* .
+\]
+Write $a_*=\log(1+2^{-7})$. Here $D\asymp J^2\log J$, $D\ge10^{12}J^2\log J$. When counting consecutive discarded high-order windows since the most recent discarded low-order window, let $i$ denote their number so far (initially zero). Put
+\[
+ \delta_i=\frac{1}{1000(i+1)\log J},\qquad
+ \delta_{\min}=\frac{1}{1000(J+1)\log J}.
+\]
+The subscript always refers to discarded windows, regardless of the number of changes between them.
+We maintain a probability $\nu$ obtained from $u_A$ by convolution with the uniform laws of discarded windows, and a probability $\iota$ in a regular rank-$d$ window $C$ nested in $C_0$. Set
+\[
+ h=W\nu*\iota,\quad a=A_t(\nu*\iota)\ge a_*,\quad
+ W\|\nu\|_\infty\le e^K,\quad |C|\|\iota\|_\infty\le e^P .
+\]
+Start with $\nu=u_A,\ \iota=u_E,\ C=C_0,\ t=2,\ K=L,\ P=C_3 L^2$ for an absolute $C_3\ge1$. Carry $P$ nondecreasing. We work provisionally with $P\le L^3$, $t_0\le t\le 100m_*$ and at most $J$ discarded windows. We verify these bounds on all prefixes below.
+An output window $V$ gives
+\[
+ G(V)=W\|u_A*u_V\|_\infty,\qquad
+ \text{actual density gain factor}\ \ge(1-2^{-11})G(V)
+\]
+by taking the best translate and recentering the actual points.
+
+\paragraph{Window convention.}
+Every transfer uses $k=\lceil L^6\rceil$ and a regular anchor of relative scale $\asymp c/(d L^9)$ in the current $C$. Consequently the enlargement in Lemma~\ref{transfer} lies inside $C_{c'/(d L^3)}$ for a small absolute $c'$. The sum of all retained shifts within one arithmetic step, including $O(n)$ trials below, lies in $C_0$ by nesting and the triangle inequality. Hence the wide supports, including those of the positive levels of $h$, enlarged by the permitted shifts, have size $O(W)$ by regularity of $B$ and $B+O(C_0)\subset B_{1+1/(100d)}$ for the bounded number of copies used here. The narrow supports enlarged as indicated below have size at most $2|C|$. Auxiliary shifts may be fixed by averaging, translating the test set instead of moving the source. No discarded window supplies the frequency list of a later anchor.
+For an indicator test on $F_0$, Parseval and Cauchy--Schwarz give $\|g\|_{\rm A}\le\sqrt{|F_0|\|\nu_{\rm sampler}\|_\infty}$. The bounds below verify the prescribed $k$ before any use of the output.
+
+\paragraph{Selecting a level.}
+The region $h\ge e^{a/2}$ carries fraction at least $1-e^{-(t-1)a/2}\gg 1/J$ of the $t$th moment, by $\sum h=W$. If at least half this guaranteed fraction lies in $H=\{e^{a/2}\le h< e^{D/t}\}$, then
+\[
+ p_0=(\nu*\iota)(H)\gg e^{-D}/J,\qquad Wp_0/|H|\ge e^{a/2}.
+\]
+Make $m=\lceil 24+\log_2(2+L)\rceil$ successive trial calls to Lemma~\ref{transfer} with $e=10^{-4}p_0/m$, fixed $\iota$ and test on a translate of $H$. Retain only the uniform convolution on the source and translate the test after each call to absorb the auxiliary shift. The hit stays at least $(1-10^{-4})p_0$. Thus
+$G_i=G(V_i)\ge(1-10^{-4})e^{a/2}$ for every trial, by the cap on the smoothed law. In particular $g_i=\log((1-2^{-11})G_i)$ is at least $2^{-9}$ by $a\ge a_*$. The host rank stays $d$ during all trials.
+Since $|H|\le W$ and $W\|\nu\|_\infty\le e^L$, the choice of $k$ suffices. The outer entropy budget is $P+O(1)$, and the sampler budget is $O(1+L)$ initially and $O(1+\log G_{i-1})$ subsequently by the cap after convolution. With $g_0=L$, some $g_i\ge g_{i-1}/2$ since otherwise $g_m<2^{-24}$, contrary to the displayed lower bound for $G_m$. Its added rank is at most
+\[
+ P\exp(O(D))g_i.
+\]
+This ends the step.
+
+Otherwise partition the part above both cutoffs into bins $e^j\le h<e^{j+1/t}$ with $j=k_0/t$, $k_0$ a nonnegative integer, intersected with the remaining region. Since $\sum_{k_0\ge0}(2+k_0/t)^{-2}\le2t$, some bin $T$ carries fraction at least $c/[Jt(2+j)^2]$ of the total moment for an absolute $c>0$. Thus, with $b=\log(W/|T|)$,
+\begin{equation}\label{bin}
+ j\le b\le tj-(t-1)a+E_j,\quad E_j=1+\log(Jt(2+j)^2/c),
+ \quad D/t-1\le j\le K .
+\end{equation}
+Indeed $|T|e^{tj+1}\ge c W e^{(t-1)a}/[Jt(2+j)^2]$ and $|T|e^j\le W$. Also $a\le2(j+1)$. In particular
+\[
+ j\ge10^9 J(\log J)^2,\qquad E_j+10\le\delta_{\min}j/2
+\]
+for all sufficiently large $J$. For the first inequality use $t\le100m_*\le200J/\log J$. For the second, $(E_j+10)/j$ is decreasing in $j$ on this range, and at the lower endpoint $E_j+10\le 10\log J$ eventually. A bin of unit logarithmic width would give an additional error of order $t$ here.
+
+\paragraph{Two outputs of one sift.}
+Take a regular $C'=C_\rho$ with $\rho\asymp c/d$ and $U=C_{1+2\rho}$ for small absolute $c$. Let
+\[
+ \mathcal F(z)=W\sum_w \nu(w+z)u_T(w),\quad
+ M_p=\E_{x\in U,y\in C'}\mathcal F(x-y)^p .
+\]
+For $z\in C$ the difference $x-y$ has mass $1/|U|$. Since $\E_{z\sim\check\iota}\mathcal F(z)=\E_T h\ge e^j$, Jensen gives $M_p\ge e^{pj-P}/2$.
+For $0<x_0<1/2$ take $p=\lceil(P+\log 2)/(x_0j)\rceil$. The argument of Lewis \cite[\S2]{L} gives laws $X_1,Y_1$ on $U,C'$ satisfying
+\begin{align}
+ P_X:=\log(|U|\|X_1\|_\infty)&\le P+p(K-j)+\log(16t),\nonumber\\
+ P_Y:=\log(|C'|\|Y_1\|_\infty)&\le P+p(b-j)+\log(16t),\label{sift}\\
+ W\sum_z(\nu*Y_1)(z)(u_T*X_1)(z)&\ge e^{(1-x_0)j}/(1+1/t).\nonumber
+\end{align}
+Indeed use $p$ common independent uniform shifts $s_i$, multiplying the uniform laws by products of $We^{-K}\nu(x-s_i)$ and $We^{-b}u_T(y-s_i)$ respectively. Tilt by the product of their masses. Each normalized law has relative cap at most the reciprocal mass. Under the tilt these reciprocals have means at most $e^{pK}/M_p$ and $e^{pb}/M_p$ by cancellation. The conditional mean of $1/\mathcal F(x-y)$ has tilted mean at most $M_{p-1}/M_p$, with zero pairs excluded. Apply Markov at factor $8t$ on each reciprocal mass and at factor $1+1/t$ on the reciprocal pairing. The failure probability is at most $1/(4t)+t/(t+1)<1$. This asymmetric choice keeps the pairing loss bounded after multiplication by $q\le t$. Jensen and $M_p/M_{p-1}\ge M_p^{1/p}$ give the pairing, with $M_0=1$.
+
+\section{Compression with explicit order dependence}
+Let $q>1$, $k'=q/(q-1)$, $r=\lceil k'\rceil$, and choose $0<\ell<1$. Call the level rich if
+$A_{k'}(u_T*X_1)\ge b-\ell j$. On this branch $A=A_r(u_T*X_1)\ge b-\ell j$. We will only use $r\le J+1$ and $x_0^{-1}\ll J^2$.
+We need the following explicit version of \cite[\S7, compression lemma]{Q}:
+\begin{equation}\label{card}
+ \begin{split}
+ \#\{z:(h*u_V)(z)\ge e^{(1-\ell)j}/32\}
+    &\ge W\exp[-b-r\ell j-O(1)],\\
+ \text{added rank of }V&\ll J^{O(1)}PK\log L .
+ \end{split}
+\end{equation}
+The absolute constant inside the first line is independent of $r$.
+
+To prove this, put $\psi=W u_T*X_1$, $M=W^{-1}\sum\psi^r=e^{(r-1)A}$.
+The set $F_0=\{\psi\ge e^A/2\}$ carries at least fraction $1-2^{1-r}$ of this moment and has size at most $2W$. With $v_1=0$ set
+\[
+ T_v=\bigcap_i(T-v_i),\quad b_v=\sum_z\prod_i X_1(z-v_i),
+ \quad \eta_v(z)=b_v^{-1}\prod_i X_1(z-v_i).
+\]
+Give $v$ weight $|T_v|b_v/(MW^{1-r}|T|^r)$, ignoring zero weights. Expanding $r$ representations of a sum, with the $i$th summands $t+v_i,z-v_i$, shows that these weights sum to one and the mixed law of $u_{T_v}*\eta_v$ is $\psi^r/(WM)$. For the enlargement $D'$ in Lemma~\ref{transfer},
+\begin{align*}
+ \E W/|T_v|&\le e^{rb}/M,\\
+ \E[|\supp\eta_v+D'|\|\eta_v\|_\infty]
+ &\le e^{(r-1)b} (2 e^{P_X})^r/M .
+\end{align*}
+The first bound uses $\sum_v b_v=1$. For the second, cancel $b_v$, bound $|T_v|$ by $|T|$, and sum the sizes of $\bigcap_i(U+D'+v_i)$ over $v$. This gives $|U+D'|^r\le (2|U|)^r$. The hit has expectation at least $1/2$, so some $v$ has hit at least $1/4$ and both costs at most 16 times these bounds (the probability of either excessive cost is at most $1/8$ in total).
+
+The sampler and outer entropy budgets are therefore $O(1+b+(r-1)\ell j)$ and $O(1+r(P_X+1+\ell j))$, using $\HH(\pi)\ge-\log\|\pi\|_\infty$. The algebra norm is at most $\sqrt{2W/|T_v|}$, so the common $k$ suffices. Because $P_X\ll PK/(x_0j)$, $b\ll Jj$ and $j\le K\le L$, Lemma~\ref{transfer} at error $1/10$ gives the asserted rank and a law $\omega$ such that $(u_{T_v}*\eta_v*\omega*u_V)(F_0)\ge1/8$.
+For $Z=u_{T_v}*\eta_v*\omega*\check X_1$, symmetry of $V$ gives
+\[
+ \E_Z W(u_T*u_V)\ge e^A/16 .
+\]
+The integrand is at most $e^b$, so its level $\ge e^A/32$ has $Z$-mass at least $e^{A-b}/32$. As $\|Z\|_\infty\le1/|T_v|$, the cardinality is at least
+\[
+ W e^{-rb+(r-1)A}e^{A-b}/512
+ = W e^{-b-r(b-A)}/512 .
+\]
+Finally $h\ge e^j\one_T$, giving \eqref{card}. This calculation keeps the factor $M$ in both estimates instead of treating the order as fixed.
+
+\section{Choice of orders and proof of the bounds on all prefixes}
+Use the following two rules, writing $\delta=\delta_i$.
+\[
+\begin{array}{c|ccc}
+ \text{current order}&q&\ell&x_0\\ \hline
+ t>3/2 &t-\delta&4\delta&\delta/q\\
+ t_0\le t\le3/2 &t_0&3/4&1/16
+\end{array}
+\]
+The first row has $r\le4$, the second $r=m_*+1$. In both cases $x_0^{-1}\ll J^2$.
+
+\paragraph{If the level is not rich.}
+Keep $\nu$, set $\iota'=Y_1$, $C\gets C'$, $t'=q$. By H\"older with reference measure $1/W$ per point, \eqref{sift} implies
+\[
+ (q-1)a'+A_{k'}(u_T*X_1)\ge q((1-x_0)j-\log(1+1/t)),
+ \qquad a'=A_q(\nu*Y_1).
+\]
+Using \eqref{bin}, $q\le t$ and failure of richness gives
+\[
+ (q-1)a'\ge(t-1)a+(q-t+\ell-qx_0)j-E_j-1.
+\]
+In the first row this is at least $(t-1)a+\delta j$, so $a'\ge a$. The budget $P$ need only be multiplied by $J^{O(1)}$, by \eqref{sift}. In the second row $q-t+\ell-qx_0\ge3/16$, so
+\[
+ a'\ge m_*j/8\ge m_*a/24 .
+\]
+The first change to $t_0$ from a larger order costs at most a constant factor in $P$ since $b-j\le j/2+E_j$. While already at $t_0$, $b-j\le j/m_*+E_j\le 2j/m_*$ gives $P'\le(1+C_4/m_*)P$. The ceiling and $\log(16t)$ errors are absorbed since $P\ge L^2$.
+
+\paragraph{If the level is rich.}
+Since $\nu$ is a smoothing of $u_A$, \eqref{card} gives $\log G(V)\ge(1-\ell)j-\log32$. If $\log G(V)\ge K e^{-D}$, finish with $V$. Its added rank per unit of actual log gain is at most $P\exp(O(D))$, using \eqref{card} and the fact that the actual log gain is at least $\tfrac12\log G(V)$.
+Otherwise discard the window as an arithmetic output, update $\nu\gets\nu*u_V$, $K\gets K e^{-D}$, and keep $\iota,C,P$. The source cap holds by convolution. For every $s>1$ the new strength satisfies
+\[
+ (s-1)A_s(\nu*\iota)\ge
+  s((1-\ell)j-\log32)-b-r\ell j-\log512 .
+\]
+In the first row take
+\[
+ s=\frac{t+(4r+4)\delta}{1-5\delta}.
+\]
+Then $s(1-4\delta)-t-4r\delta=(4+s)\delta$.
+Hence the lower bound on $(s-1)A_s$ is at least
+$(4+s)\delta j-E_j-s\log32-\log512\ge s\delta j/2$,
+since $\delta j\ge\delta_{\min}j\to\infty$. In the second row take $s=16m_*$. Here $b\le2j$, $r=m_*+1$ and the right side is at least $sj/8$ for large $J$.
+Thus $t'=s$ keeps strength at least $a_*$, and even $a'\ge a/(C_5 J^2)$ by $a\le 2(j+1)$. Increase $i$ by one after a first-row discard and reset it to zero after a second-row discard. Changes without a discard leave $i$ unchanged.
+
+\paragraph{Closing the induction.}
+After $J$ discarded windows $K=L e^{-JD}=1$. A bin with $j\ge10^9 J(\log J)^2$ is then impossible.
+Divide the sequence into intervals separated by second-row discards. In an interval with $h_1$ first-row discards, the order starts at $2$ or $16m_*$. Each first-row discard increases it by a factor at most $1+30\delta_i$ by the formula for $s$, since $t>3/2$ and $r\le4$. Other changes within the interval never increase it. As
+\[
+ \sum_{i=0}^{h_1-1}\delta_i\le (1+\log J)/(1000\log J),
+\]
+the order never exceeds $100m_*$, even at a first putative violation.
+The total of the positive increases within this interval is $O(m_*)$, by summing $30\delta_i t$. Thus the total downward movement is $O(m_*)$ too. Each first-row change without a discard decreases the order by at least $1/[1000(h_1+1)\log J]$. There are $O(m_*(h_1+1)\log J)$ such changes in the interval. Summing uses $\sum(h_1+1)\le 2J+1$, so their total count is $O(J^2)$. The number of changes from the second row to $t_0$ from strictly above it without a discard is at most $J+1$.
+
+If $m_0$ counts all second-row changes without a discard, the lower bounds on strength give
+\[
+ (m_*/24)^{m_0}\le (L/a_*)(C_5J^2)^J
+\]
+since $a\le K\le L$. Hence $m_0=O(n/\log J)$ on every prefix. Taking logarithms of the budget multipliers gives
+\[
+ \log(P/(C_3L^2))\ll J^2\log J+J+\frac{n}{m_*\log J}\ll D .
+\]
+In particular $P\le C_3L^2\exp(O(D))<L^3$. We use the sharper first inequality for the final rank estimate, and the second only to close the induction. All provisional bounds now hold by a first-violation argument, and the finite step counts force termination. A uniform use of the smallest decrement would overcharge the many intervals with few first-row discards.
+
+\section{Iteration and limitations}
+Each step has $O(n)$ auxiliary changes, including trials. Each shrinking narrow window loses at most $O(\log(2+d))$ in log radius. The transfer parameters and inverse errors are polynomial in $L$ by the proved bounds. Thus the whole step costs $O(n\log(2+dL))$ in log radius, including the initial preparation. Its added rank per unit log density gain is at most $L^2\exp(O(D))$, and the gain is bounded below by a fixed positive constant. There are $O(L)$ steps with total log gain at most $L$, so rank is at most $L^3\exp(O(D))$ and total log radius loss is $O(Ln^2)$. Growth cannot continue indefinitely. At the counting stop the same bounds cover the two preliminary dilations. The Bohr volume bound and $|B'|\le2/(\beta\gamma)$ imply
+\[
+ \log N\ll L^4\exp(O(D)).
+\]
+The cyclic embedding is valid since $|a+c-2b|<2N+1$ on the interval. Apply this estimate to a largest progression-free subset. For $X=\log N$ sufficiently large the fixed minimum $L_0$ cannot apply. If $L>X$ then $r_3(N)=O(1)$ and the claim follows, and otherwise $D\ll(\log X)^{2/3}(\log\log X)^{1/3}$. Since $L=\log(N/r_3(N))+O(1)$, rearranging proves Proposition~\ref{prop}.
+
+\paragraph{Why this stops short.}
+Even an ideal rank cost $O(L^2)$ per unit log gain, combined with the current common-radius loss $O(L(\log L)^2)$ and volume estimate, would only give an upper estimate of order $L^4(\log L)^2$ for $\log N$. One sufficient replacement is to control the total increase of $-\log(|B|/|G|)$ directly by $O(L^3)$ per unit log gain, including preparation and the final count. Summation would give the constant quarter. The present proof does not supply that estimate. For a power beyond a quarter one would need a power saving in this total cost or a different argument.
+
+The shifted Gram argument of \cite{O} needs a correlation of one law with itself. The mixed sifts here need not have this structure. For instance on $\mathbb Z/7$ let $\nu$ be uniform on $\{-1,0,1\}$ and $\pi$ a point mass at zero. On differences of $\{0,1\}$ the mixed correlation $7\nu*\check\pi$ is constant $7/3$, but after translation by one it takes both zero and $7/3$. Thus an estimate controlling every translated deviation from that constant by the unshifted deviation fails for general mixed inputs. This is a limitation of a proposed shortcut, not a counterexample to either paper.
+
+\begin{thebibliography}{9}
+\bibitem{Q} c0ldzy17, \emph{A subquarter upper bound for sets without three-term arithmetic progressions}, November 2026.
+\href{https://github.com/c0ldzy17/roth-subquarter/tree/cc026e0360d8784eb2946418d7cdb51074fe3eab}{Repository at cc026e0}. Sections 1--2 and 5--7 supply the posterior transfer, trials, rich representation count and order changes.
+\bibitem{L} Z.\ J.\ Lewis, \emph{Repeated smoothing and a bound for three-term arithmetic progressions}, December 2026.
+\href{https://github.com/ZachL111/repeated-smoothing/tree/29afc11f829779b9bca3a8c6802ca752a184997c}{Repository at 29afc11}. Sections 2 and 5 supply the two-law sift and the original-source test.
+\bibitem{O} Erd\H{o}s 142 project, \href{https://github.com/srikant07-dev/erdos-142-progression-free-sets/blob/b63033346040c83d0bff585bd8e8a70ab58351ed/paper/source/upper.tex}{upper-bound argument at b630333}. Regularity, midpoint alternatives, positive Fourier moments and inverse-moment sift.
+\bibitem{R} R.\ Raghavan, \href{https://arxiv.org/abs/2603.27045v3}{\emph{Improved Bounds for 3-Progressions}}, 2026. Local arithmetic framework underlying the input.
+\bibitem{S} T.\ Sanders, \href{https://arxiv.org/abs/1011.0107}{\emph{On the Bogolyubov--Ruzsa lemma}}, Anal.\ PDE \textbf{5} (2012), Lemma 6.3. Local annihilation framework used by \cite{Q}.
+\end{thebibliography}
+\end{document}

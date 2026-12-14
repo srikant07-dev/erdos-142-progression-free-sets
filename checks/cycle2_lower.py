@@ -163,7 +163,7 @@ def loss(x,case):
     if case==2:return high
     def bound(s):
         y=max(s,h/x)
-        if y>=cmin: return Q(".102")/(2*C**3)
+        assert y < cmin  # s is 0 or 1 and x*cmin > h
         # If s<h/x, integrate (u-s)/u^3 between h/x and c.
         if s>=h/x: return Q(".102")/(2*C*C*s)
         return Q(".102")*((1/y-1/cmin)-s*(1/y**2-1/cmin**2)/2)/(C-s)**2
@@ -177,7 +177,7 @@ def avg(case):
     step=[Q(0)]
     for t in w:step.append(step[-1]+t/n)
     def integ(x):
-        k=min(n,int(n*x))
+        k=min(n,floor(n*x))
         return step[k]+w[k]*(x-Q(k,n))
     # Divide by z. For step minorant, minimum at breakpoint in z or 0+.
     grid=set([Bmax]+[4*(h-Q(i,n)) for i in range(320)]+[2*(Q(i,n)-h) for i in range(321,n+1)])

@@ -34,7 +34,7 @@ The one-state comparison concerns the operators
 The switching estimate in the supplement bounds the norm on $1$ of a product for a predetermined sequence $(s_i)_{i=1}^n$ by
 $C_0\rho^n\exp(-.001\sum_i(\max(0,s_i)-c)^2)$, where $|c-1.590885030788|<10^{-11}$ and the stationary rate lies between the first entry of the table and $.580042914029400616$. The construction using a perspective of a convex function is treated in the accompanying one-state notes. In the untrimmed model a different displacement is chosen for convexity. Its numerical tests do not imply a universal necessity theorem for concave displacements.
 
-For the original fixed two-state operator the enclosure of \cite{Don} uses lower and upper rates $.58050965794$ and $.58050965873$. Our calculation for that input also admits $.5805096579441$ after a trim of $10^{-15}$. A separate coarser enclosure uses $8192\cdot128$ cells and gives $.5804199$ after trimming. The rate in Theorem~\ref{thm:lower} exceeds the stated upper endpoint for the original operator because the operator has changed.
+For the original fixed two-state operator the enclosure of \cite{Don} uses lower and upper rates $.58050965794$ and $.58050965873$. Our calculation for that input also admits $.5805096579441$ after a trim of $10^{-15}$. An earlier comparison on $8192\cdot128$ cells gave $.5804199$ after trimming. This historical calculation is not bundled or used in the proof. The rate in Theorem~\ref{thm:lower} exceeds the stated upper endpoint for the original operator because the operator has changed.
 
 \subsection{Scope of the checks}
 The principal numerical inputs are exact integers or rational bounds. Logarithms in the coefficient checks are enclosed by
@@ -70,7 +70,7 @@ The \dossier{scale_stability/FiveTerms.tex}{five-term construction} supplies the
 We consulted the challenge declarations and checked two companion modules, \href{https://github.com/0thernes/erdos-142-ten-frontiers/blob/30528345af76f4597fff1fab317832fef6ad5cdd/TenFrontiers/ElsholtzRothTower.lean}{\file{ElsholtzRothTower.lean}} and \href{https://github.com/0thernes/erdos-142-ten-frontiers/blob/30528345af76f4597fff1fab317832fef6ad5cdd/TenFrontiers/FourierFreeDensityIncrement.lean}{\file{FourierFreeDensityIncrement.lean}}. The first supplied a finite counting comparison (10,522 of 64,000 points), the second a check on the use of a variance surplus for a density increment. These comparisons are independent of the proof of Theorem~\ref{thm:upper}. They supply neither the translated moment estimate nor a Lean proof of the theorems of this paper.
 
 \paragraph{Other methods.}
-We use classical Fourier analysis, regular Bohr sets and large-spectrum arguments as in \cite{Sanders,BS}, sampling in the tradition of \cite{CS}, and iterated sifting as in \cite{KM,BS,R}. The geometric transfer is in the tradition of the torus and sphere constructions in \cite{GW,EHPS}. The bounds on the vertical sections use \cite{Tao,CD}. The label arguments also use Farkas' lemma, the incidence-matrix determinant bound proved above, and Euler circuits. We make no claim that the separate ingredients originate here.
+We use classical Fourier analysis, regular Bohr sets and large-spectrum arguments as in \cite{Sanders,BS,BSimp}, sampling in the tradition of \cite{CS}, and iterated sifting as in \cite{KM,BS,BSimp,R}. The geometric transfer is in the tradition of the torus and sphere constructions in \cite{GW,EHPS}. The bounds on the vertical sections use \cite{Tao,CD}. The label arguments also use Farkas' lemma, the incidence-matrix determinant bound proved above, and Euler circuits. We make no claim that the separate ingredients originate here.
 
 \clearpage
 \markboth{References}{}
@@ -79,7 +79,10 @@ We use classical Fourier analysis, regular Bohr sets and large-spectrum argument
 \raggedright
 \bibitem{problem} T. F. Bloom (ed.), \href{https://www.erdosproblems.com/142}{Erd\H{o}s Problem \#142}, Erd\H{o}s Problems database.
 \bibitem{formal} Google DeepMind and contributors, \href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/142.lean}{Formal Conjectures, Erd\H{o}s Problem 142}. Formal problem statement.
+\bibitem{SubQ} c0ldzy17, \emph{A subquarter upper bound for sets without three-term arithmetic progressions}, GitHub manuscript and Lean proof, 2026, revision cc026e03.
+\bibitem{Lewis} Z.~J. Lewis, \emph{Repeated smoothing and a bound for three-term arithmetic progressions}, GitHub manuscript with selected Lean checks, 2026, revision 29afc11f.
 \bibitem{BS} T. F. Bloom and O. Sisask, \emph{The Kelley--Meka bounds for sets free of three-term arithmetic progressions}, \arxiv{2302.07211}.
+\bibitem{BSimp} T. F. Bloom and O. Sisask, \emph{An improvement to the Kelley--Meka bounds on three-term arithmetic progressions}, \arxiv{2309.02353}.
 \bibitem{CS} E. Croot and O. Sisask, \emph{A probabilistic technique for finding almost-periods of convolutions}, \arxiv{1003.2978}.
 \bibitem{EHPS} C. Elsholtz, Z. Hunter, L. Proske and L. Sauermann, \emph{Improving Behrend's construction: Sets without arithmetic progressions in integers and over finite fields}, \arxiv{2406.12290}.
 \bibitem{GW} B. Green and J. Wolf, \emph{A note on Elkin's improvement of Behrend's construction}, \arxiv{0810.0732}.

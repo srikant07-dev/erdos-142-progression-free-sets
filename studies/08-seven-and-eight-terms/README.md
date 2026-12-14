@@ -1,6 +1,6 @@
 # Seven and eight terms
 
-[All studies](../../docs/STUDY_INDEX.md) · [Paper, §§13](../../paper/Erdos142-Unified.pdf) · [Reproduction](../../REPLICATION.md)
+[All studies](../../docs/STUDY_INDEX.md) · [Paper, §13](../../paper/Erdos142-Unified.pdf) · [Reproduction](../../REPLICATION.md)
 
 ## How much of the circle can two intervals occupy?
 
@@ -14,4 +14,3 @@ The enumeration checks winding patterns. The asymptotic transfer requires the pr
 
 - [cycle5_seven.md](../../supplement/cycle5_seven.md)
 - [cycle5_seven.py](../../checks/cycle5_seven.py)
-- [FrontierCarry.lean](../../lean/FrontierCarry.lean)

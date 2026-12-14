@@ -1,5 +1,7 @@
 # Red-Team Audit 2 (`sift-scheduler`): Tilted Sift, Harmonic Schedule, Two-Sided $L^p$ Flatness, and Global Accounting
 
+> Historical review. Quoted wording, line numbers and command paths refer to the reviewed revision. See the [equation crosswalk and current checks](../VERIFICATION.md#equation-crosswalk).
+
 **Scope:** Independent scratch verification of [cycle5_fifth_root.md](../supplement/cycle5_fifth_root.md) (§§3, 7) and [fifth_root.tex](../paper/fifth_root.tex) (§§4, 7), compared against the alternative schedule in [cycle5_tensor_review.md](cycle5_tensor_review.md). Exact rational and combinatorial checks are implemented in [audit5_sift_schedule.py](../checks/audit5_sift_schedule.py).
 
 **Verdict:** **PASS (no mathematical breaks found).** Every inequality, edge case ($M=2$, $j=1$, zero pairs $F(x-y)=0$, empty outcomes $s=0$, radius loss accumulation at rank $M^4 \ln(2M)$, and integer inversion), and asymptotic bound holds rigorously. A few minor presentational discrepancies and implicit steps between `.md`, `.tex`, and `cycle5_tensor_review.md` are recorded below.

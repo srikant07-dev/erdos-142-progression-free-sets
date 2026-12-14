@@ -1,6 +1,6 @@
 \documentclass[11pt]{article}
 \usepackage[a4paper,margin=23mm]{geometry}
-\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
 
 \setlength{\parskip}{4pt plus 1pt}
 \setlength{\emergencystretch}{2em}
@@ -38,7 +38,7 @@ For an integer $N \ge 1$, let $r_3(N)$ denote the maximum cardinality of a subse
 \]
 More generally, in any finite abelian group $G$ of odd order $n$, any nonempty subset $A \subseteq G$ of density $\alpha_0 = |A|/n$ with only constant three-term arithmetic progressions satisfies $\ln n \ll M^5 \ln^2(2M)$, where $M = \max(2, \ln(2/\alpha_0))$.
 
-This proposed estimate improves the exponent from $1/6$ in the recent density-increment bound of Raghavan to $1/5$ (up to a $(\ln\ln N)^{2/5}$ factor). Our proof keeps both detector endpoints inside a single regular Bohr parent and bypasses the single-shift assertion in Theorem~4.9 of Raghavan via a padded autocorrelation boost. Along a decreasing harmonic schedule of moment orders, a tilted selection argument controls both a positive moment and an inverse moment of the normalized autocorrelation $F$ on the same survivor square $E^2$, forcing two-sided $L^p$ flatness around the selected moment norm $\sigma$. Crucially, viewing $F(x-y) = \langle v_x, v_y\rangle$ as a real Hilbert-space Gram kernel and applying tensor Cauchy--Schwarz yields $L^p$ concentration of $F(x-y+w)$ around \emph{every individual translated mean} $H(w)$, without any union bound over shifts. This enables an exponentially rare one-difference empirical sampling step whose sample length shrinks by a factor of $p$, reducing the total rank accumulated over the iteration from $O(M^5)$ to $O(M^4 \ln(2M))$.
+This fifth-root argument complements stronger subquarter estimates available in the literature. Our proof keeps both detector endpoints inside a single regular Bohr parent and bypasses the single-shift assertion in Theorem~4.9 of Raghavan via a padded autocorrelation boost. Along a decreasing harmonic schedule of moment orders, a tilted selection argument controls both a positive moment and an inverse moment of the normalized autocorrelation $F$ on the same survivor square $E^2$, forcing two-sided $L^p$ flatness around the selected moment norm $\sigma$. Crucially, viewing $F(x-y) = \langle v_x, v_y\rangle$ as a real Hilbert-space Gram kernel and applying tensor Cauchy--Schwarz yields $L^p$ concentration of $F(x-y+w)$ around \emph{every individual translated mean} $H(w)$, without any union bound over shifts. This enables an exponentially rare one-difference empirical sampling step whose sample length shrinks by a factor of $p$, reducing the total rank accumulated over the iteration from $O(M^5)$ to $O(M^4 \ln(2M))$.
 \end{abstract}
 
 \section{Introduction and Main Results}
@@ -50,12 +50,12 @@ Over the past seven decades, upper and lower bounds on $r_3(N)$ have been dramat
 
 \begin{table}[ht]
 \centering
-\caption{Quantitative comparison of bounds on $r_3(N)$ (logarithms natural unless noted; $c,c'>0$ absolute constants, $N$ sufficiently large).}
+\caption{Selected historical bounds on $r_3(N)$ (logarithms natural unless noted; $c,c'>0$ absolute constants, $N$ sufficiently large).}
 \label{tab:comparison}
 \vspace{4pt}
 \small
 \renewcommand{\arraystretch}{1.18}
-\begin{tabular}{@{}p{.255\linewidth}p{.407\linewidth}p{.28\linewidth}@{}}
+\begin{tabular}{@{}p{.255\linewidth}p{.407\linewidth}>{\raggedright\arraybackslash}p{.28\linewidth}@{}}
 \toprule
 \raggedright \textbf{Reference} & \raggedright \textbf{Bound on $r_3(N)$} & \textbf{Key Method} \\
 \midrule
@@ -82,7 +82,7 @@ Over the past seven decades, upper and lower bounds on $r_3(N)$ have been dramat
 \end{table}
 
 \subsection{Main Theorem}
-Our proposed estimate improves the upper-bound exponent in the quasipolynomial regime from $1/6$ to $1/5$, up to a double-logarithmic factor.
+Stronger bounds for triples appear in \cite{SubQ,Lewis}. For every fixed $s<1/4$ these works give $r_3(N)\le N\exp(-c_s(\ln N)^s)$ for sufficiently large $N$ depending on $s$. The first repository includes an end-to-end Lean proof. The second formalizes selected deductions. Our interest here is the translated Gram estimate and its use in rare sampling. The construction rows are selected benchmarks and do not exhaust the 2026 constructions.
 
 \begin{theorem}\label{thm:main}
 Let $G$ be a finite abelian group of odd order $n$, and let $A \subseteq G$ be a nonempty subset of density $\alpha_0 = |A|/n$ containing only constant three-term arithmetic progressions. Set $M = \max(2, \ln(2/\alpha_0))$. Then
@@ -101,14 +101,14 @@ In the sifting framework of Kelley--Meka \cite{KM23}, Bloom--Sisask \cite{BS23},
 In typical density-increment arguments reaching exponent $1/6$:
 \begin{itemize}
  \item Sifting $U$ to a subset $E \subseteq U$ with $h = \ln(|U|/|E|) = O(M^2)$ loses $O(M^2)$ log-density relative to $U$.
- \item Empirical almost-periodicity sampling (following Croot--Sisask \cite{CS10}) uses constant-probability approximations around a high-density core $P$, requiring sample tuples of length $\ell \asymp h \asymp M^2$. This produces a shift set $Y \subseteq S$ of log-deficit $h_Y \ll h^2 \asymp M^4$, adding $O(M^4)$ Bohr characters for a constant factor density gain.
- \item Repeating over $O(M)$ steps (or balancing against an adaptive cutoff across $O(M)$ log-density) accumulates total rank $O(M^5)$ (or $O(M^5/\ln M)$) and total log-reciprocal-radius $O(M \ln(2M))$, giving $\ln n \ll M^6$ (or $M^6 \ln(2M)$) and thus exponent $1/6$.
+ \item Empirical almost-periodicity sampling (following Croot--Sisask \cite{CS10}) uses constant-probability approximations around a high-density core $P$, using tuples of length $\ell=O(1+h)=O(M^2)$. This produces a shift set $Y \subseteq S$ of log-deficit $h_Y \ll (1+h)^2 \ll M^4$, adding $O(M^4)$ Bohr characters for a constant factor density gain.
+ \item Repeating over $O(M)$ steps (or balancing against an adaptive cutoff across $O(M)$ log-density) accumulates total rank $O(M^5)$ (or $O(M^5/\ln M)$) and total log-reciprocal-radius $O(M \ln(2M))$, giving $\ln n \ll M^6\ln(2M)$ (or $M^6$ with the adaptive cutoff) and thus exponent $1/6$.
 \end{itemize}
 
 To break past $O(M^5)$ total rank, we combine four structural refinements inside a completely self-contained argument (relying on no external Bohr or spectral lemmas):
 \begin{enumerate}
  \item \textbf{Single-parent padded autocorrelation boost (Section~\ref{sec:prep}).} Both endpoints of the autocorrelation and all subsequent sifts remain inside a single regular Bohr set $U$. Using the Fourier-positive weight $\nu = \mu_U^\circ * \mu_U$ and the $(1+g)^{16p_0}$ moment boost avoids the sum-versus-difference conflation and avoids the single-shift assertion in Theorem~4.9 of \cite{Rag26}.
- \item \textbf{Tilted inverse-moment sifting along a harmonic schedule (Section~\ref{sec:sift}).} Tilting the random intersection of $q$ translates of $A'$ by $s^2/\E[s^2]$ simultaneously controls the survival fraction $|E|/|X| \ge (aT)^q/4$ and the \emph{inverse moment} $\E_{E^2}[(T/F)^q] \le 4$. Iterating along the decreasing harmonic schedule $q_j \ge \max(2^{50}, M/(j\ln(2M)))$ keeps $\sum_{i=0}^j q_i = O(M)$ (preserving $h = O(M^2)$) until $\|F\|_{q_{j+1}(E_j^2)} \le (1+\epsilon)\sigma_j$. At termination, $\sigma_j \ge (1+2^{-7})(1+\epsilon)^{j-1}$ while $F/\sigma_j$ is two-sided $L^p$-flat ($\|F/\sigma_j - 1\|_{p,E^2} \le 5\epsilon$) at order $p \asymp \epsilon q_{j+1} \asymp M/(j\ln(2M))$.
+ \item \textbf{Tilted inverse-moment sifting along a harmonic schedule (Section~\ref{sec:sift}).} Tilting the random intersection of $q$ translates of $A'$ by $s^2/\E[s^2]$ simultaneously controls the survival fraction $|E|/|X| \ge (aT)^q/4$ and the \emph{inverse moment} $\E_{E^2}[(T/F)^q] \le 4$. Iterating along the decreasing harmonic schedule $q_j \ge \max(2^{50}, M/(j\ln(2M)))$ keeps $\sum_{i=0}^j q_i = O(M)$ (preserving $h = O(M^2)$) until $\|F\|_{q_{j+1}(E_j^2)} \le (1+\epsilon)\sigma_j$. At termination, $\sigma_j \ge (1+2^{-7})(1+\epsilon)^{j-1}$ while $F/\sigma_j$ is two-sided $L^p$-flat ($\|F/\sigma_j - 1\|_{p,E^2} \le 5\epsilon$) at order $p \ge \max\{64,\epsilon M/(2(j+1)\ln(2M))\}$.
  \item \textbf{Concentration around every translated mean via Gram tensor Cauchy--Schwarz (Section~\ref{sec:tensor}).} Writing $F(x-y) = \langle v_x, v_y\rangle$ in $L^2(G)$ with $v_x(t) = \sqrt{\beta}\mu_{A'}(t+x)$ and viewing translation by $w$ as an isometry $T_w$, tensor Cauchy--Schwarz yields
  \[
   \E|\langle v_x - v_{x'}, v_{y-w}\rangle|^p
@@ -121,14 +121,14 @@ To break past $O(M^5)$ total rank, we combine four structural refinements inside
 
 \section{Conventions, Bohr Sets, and Regularity}\label{sec:bohr}
 
-Throughout, $G$ is a finite abelian group of odd order $n$, equipped with the uniform probability measure $\Prob(S) = |S|/n$ and expectation $\E_x$ over uniform $x \in G$. For any nonempty finite set $S \subseteq G$, we write $\E_{x \in S}$ for the uniform average over $S$, and independent expectations for repeated variables unless stated otherwise. The normalized indicator of $D \subseteq G$ is $\mu_D = 1_D / \Prob(D)$. Convolution is Haar-normalized: $(f*g)(x) = \E_y f(y)g(x-y)$, and $f^\circ(x) = f(-x)$ for real-valued $f$, so that $(f^\circ*g)(x) = \E_y f(y)g(y+x)$. Characters $g \in \widehat{G}$ act homomorphically into the unit circle, with Fourier coefficients $\widehat{f}(g) = \E_x f(x)\overline{g(x)}$, Fourier inversion $f(x) = \sum_{g\in\widehat{G}} \widehat{f}(g)g(x)$, Parseval's identity $\E_x |f(x)|^2 = \sum_{g\in\widehat{G}} |\widehat{f}(g)|^2$, and $\widehat{f*g} = \widehat{f}\,\widehat{g}$. For $p \ge 1$ and a probability measure $\nu$ (or uniform measure on $S$), $\|f\|_{p,\nu} = (\E_\nu |f|^p)^{1/p}$.
+We write the dual additively, so $(g+h)(x)=g(x)h(x)$ and $(2^{-1}g)(x)=g(x/2)$. Throughout, $G$ is a finite abelian group of odd order $n$, equipped with the uniform probability measure $\Prob(S) = |S|/n$ and expectation $\E_x$ over uniform $x \in G$. For any nonempty finite set $S \subseteq G$, we write $\E_{x \in S}$ for the uniform average over $S$, and independent expectations for repeated variables unless stated otherwise. The normalized indicator of $D \subseteq G$ is $\mu_D = 1_D / \Prob(D)$. Convolution is Haar-normalized: $(f*g)(x) = \E_y f(y)g(x-y)$, and $f^\circ(x) = f(-x)$ for real-valued $f$, so that $(f^\circ*g)(x) = \E_y f(y)g(y+x)$. Characters $g \in \widehat{G}$ act homomorphically into the unit circle, with Fourier coefficients $\widehat{f}(g) = \E_x f(x)\overline{g(x)}$, Fourier inversion $f(x) = \sum_{g\in\widehat{G}} \widehat{f}(g)g(x)$, Parseval's identity $\E_x |f(x)|^2 = \sum_{g\in\widehat{G}} |\widehat{f}(g)|^2$, and $\widehat{f*g} = \widehat{f}\,\widehat{g}$. For $p \ge 1$ and a probability measure $\nu$ (or uniform measure on $S$), $\|f\|_{p,\nu} = (\E_\nu |f|^p)^{1/p}$.
 
 \begin{definition}[Bohr sets and regularity]\label{def:bohr}
-A \emph{Bohr set} $B = B(\Lambda, r)$ of \emph{rank} $d = |\Lambda| \ge 1$ and \emph{radius} $r \in (0,1]$ is defined by a finite list $\Lambda$ of characters in $\widehat{G}$ (possibly with repetitions, always containing the trivial character $1$) via
+A \emph{Bohr set} $B = B(\Lambda, r)$ of \emph{rank} $d = |\Lambda| \ge 1$ and \emph{radius} $r \in (0,1]$ is defined by a finite list $\Lambda$ of characters in $\widehat{G}$ (possibly with repetitions, always containing the trivial character $x\mapsto1$) via
 \[
  B(\Lambda, r) = \bigl\{x \in G : |1 - g(x)| \le r \text{ for all } g \in \Lambda\bigr\}.
 \]
-For $s > 0$, the dilation $B_s$ denotes $B(\Lambda, sr)$. Because $n$ is odd, the map $x \mapsto 2x$ is a bijection on $G$; we write $2B = \{2x : x \in B\} = B(2^{-1}\Lambda, r)$, where $(2^{-1}g)(x) = g(x/2)$ denotes the unique square root character in $\widehat{G}$. Note that $2B$ has the same rank, cardinality, and regularity as $B$, and is distinct from $B_2$. By the triangle inequality, $B_s + B_t \subseteq B_{s+t}$, and each $B_s$ is symmetric ($-B_s = B_s$).
+For $s > 0$, allowing the defining inequalities also at $sr>1$, the dilation $B_s$ denotes $B(\Lambda, sr)$. Because $n$ is odd, the map $x \mapsto 2x$ is a bijection on $G$; we write $2B = \{2x : x \in B\} = B(2^{-1}\Lambda, r)$, where $(2^{-1}g)(x) = g(x/2)$ denotes the unique square root character in $\widehat{G}$. Note that $2B$ has the same rank, cardinality, and regularity as $B$, and is distinct from $B_2$. By the triangle inequality, $B_s + B_t \subseteq B_{s+t}$, and each $B_s$ is symmetric ($-B_s = B_s$).
 
 A Bohr set $B$ of rank $d$ is \emph{regular} if for every $u \in \R$ with $|u| \le 1/(100d)$,
 \[
@@ -184,7 +184,7 @@ by regularity of $B$ (noting $\lambda \le 10^{-12}/d \le 1/(100d)$). Thus there 
 \[
  \delta_i(x_0) \ge \left(\frac{2}{1+10^{-10}} - (1+2^{-12})\right)\alpha \ge (1 - 2^{-11})\alpha.
 \]
-Recentering at $x_0$ gives $A' = (A-x_0) \cap B_1^*$, $a = \delta_1(x_0) \ge (1-2^{-11})\alpha$, and $\gamma = |A' \cap B_2^*|/|B_2^*| = \delta_2(x_0) \ge (1-2^{-11})\alpha$. Since $\alpha \ge \alpha_0$, $\ln(1/a), \ln(1/\gamma) \le \ln(2/\alpha_0) \le M$.
+Since $B_2^*\subseteq (B_1^*)_\lambda\subseteq B_1^*$, restricting to the wider slice preserves every point of the narrower slice. Recentering at $x_0$ gives $A' = (A-x_0) \cap B_1^*$, $a = \delta_1(x_0) \ge (1-2^{-11})\alpha$, and $\gamma = |A' \cap B_2^*|/|B_2^*| = \delta_2(x_0) \ge (1-2^{-11})\alpha$. Since $\alpha \ge \alpha_0$, $\ln(1/a), \ln(1/\gamma) \le \ln(2/\alpha_0) \le M$.
 
 In case~(2a), expanding the Haar-normalized inner product gives
 \[
@@ -229,7 +229,7 @@ Next, let $D_+ = D_{1 + 1/(400d)}$. For every $z \in D$ and $w \in \supp\nu \sub
 \[
  \E_{z \in D} \big(\beta(f*f)(z)\big)^{p_0} \le 2 \E_{x \in D_+} \E_{w \sim \nu} \big(\beta(f*f)(x+w)\big)^{p_0}.
 \]
-For each fixed $x$, Fourier inversion gives $(f*f)(x+w) = \sum_{\chi} \widehat{f}(\chi)^2 \chi(x)\chi(w)$. Setting $g = \beta(f^\circ * f)$, we have $\widehat{g}(\chi) = \beta|\widehat{f}(\chi)|^2 \ge 0$, and $\widehat{\nu}(\chi) \ge 0$. Expanding the $p_0$-th power and applying the triangle inequality termwise against $\widehat{\nu}(\chi_1\cdots \chi_{p_0}) \ge 0$ shows
+For each fixed $x$, Fourier inversion gives $(f*f)(x+w) = \sum_{\chi} \widehat{f}(\chi)^2 \chi(x)\chi(w)$. Setting $g = \beta(f^\circ * f)$, we have $\widehat{g}(\chi) = \beta|\widehat{f}(\chi)|^2 \ge 0$, and $\widehat{\nu}(\chi) \ge 0$. Expanding the $p_0$-th power and applying the triangle inequality termwise against $\widehat{\nu}(\chi_1+\cdots+\chi_{p_0}) \ge 0$ shows
 \[
  \E_{w \sim \nu} \big(\beta(f*f)(x+w)\big)^{p_0} \le \E_{w \sim \nu} g(w)^{p_0},
 \]
@@ -264,7 +264,13 @@ Tilt the probability measure by the nonnegative weight $s^2 / \E[s^2]$ (which as
 \[
  \E_{\mathrm{tilt}}\!\left[\frac{1}{s}\right] = \frac{\E[s]}{\E[s^2]} = (aT)^{-q},
 \]
-and, expanding $\E[s^2 (T/F)^q] = \E_{x,y\in X}[1_{F(x-y)>0} \Prob(x,y \in E) (T/F(x-y))^q]$, the factor $F(x-y)^q$ cancels on $\{F > 0\}$, giving
+where the reciprocal is evaluated on the tilted support. Set the inner average below to zero when the intersection is empty. Then
+\[
+ \E[1_{s>0}s^2\,\E_{x,y\in E}(T/F(x-y))^q]
+ =\frac{1}{|X|^2}\sum_{\substack{x,y\in X\\ F(x-y)>0}}
+ \Prob(x,y\in E)(T/F(x-y))^q .
+\]
+Here the factor $F(x-y)^q$ cancels on $\{F > 0\}$, giving
 \[
  \E_{\mathrm{tilt}}\,\E_{x,y \in E}\!\left[\left(\frac{T}{F(x-y)}\right)^q\right] = \frac{(a^2\beta T)^q}{\E[s^2]} \Pr_{x,y\in X}\bigl[F(x-y) > 0\bigr] \le 1.
 \]
@@ -351,14 +357,14 @@ Because $T_{-w}$ is an orthogonal transformation, $\langle v_{y-w}, v_{y'-w}\ran
 \[
  \|F(x-y+w) - F(x'-y+w)\|_{p, E^3} \le \sqrt{20\epsilon(1+\epsilon)}\,\sigma.
 \]
-Holding $x, y$ fixed and averaging over $x' \in E$ by Jensen's inequality bounds $\|F(x-y+w) - \E_{x'\in E} F(x'-y+w)\|_{p, E^2} \le \sqrt{20\epsilon(1+\epsilon)}\,\sigma$. Interchanging the roles of $x$ and $y$ (using $F(x-y+w) = \langle v_{x+w}, v_y\rangle$ and isometry of $T_w$) likewise yields $\|\E_{x'\in E} F(x'-y+w) - H(w)\|_{p, E} \le \sqrt{20\epsilon(1+\epsilon)}\,\sigma$. By the triangle inequality and $\epsilon = 2^{-44}$,
+Holding $x, y$ fixed and averaging over $x' \in E$ by Jensen's inequality bounds $\|F(x-y+w) - \E_{x'\in E} F(x'-y+w)\|_{p, E^2} \le \sqrt{20\epsilon(1+\epsilon)}\,\sigma$. Interchanging the roles of $x$ and $y$ (using $F(x-y+w) = \langle v_{x+w}, v_y\rangle$ and isometry of $T_w$) and averaging the resulting difference over independent $x^\prime,y^\prime$ by Jensen yields $\|\E_{x'\in E} F(x'-y+w) - H(w)\|_{p, E} \le \sqrt{20\epsilon(1+\epsilon)}\,\sigma$. By the triangle inequality and $\epsilon = 2^{-44}$,
 \[
  \|F(x-y+w) - H(w)\|_{p, E^2} \le 2\sqrt{20\epsilon(1+\epsilon)}\,\sigma < 2^{-15}\sigma. \qedhere
 \]
 \end{proof}
 
 \begin{remark}
-In the companion formalization file \texttt{Cycle5Tensor.lean} (checked under Lean~4.36.0 with standard axioms only), the underlying finite-sum algebraic identities and Cauchy--Schwarz step---namely \texttt{tensor\_representation}, \texttt{moment\_identity}, \texttt{tensor\_cauchy}, and \texttt{difference\_cauchy}---are checked for natural powers $p$. The first two use a commutative ring, the last two a linearly ordered commutative ring. In particular, \texttt{difference\_cauchy} bounds the square of a weighted moment of a one-sided difference. The passage to absolute moments for even $p$, Minkowski on $E^4$, and the two replacements followed by Jensen are analytic steps in this proof.
+\raggedright The companion file \texttt{Cycle5Tensor.lean} (checked under Lean~4.36.0 with standard axioms only) verifies the underlying finite-sum algebraic identities and Cauchy--Schwarz step---namely \texttt{tensor\_representation}, \texttt{moment\_identity}, \texttt{tensor\_cauchy}, and \texttt{difference\_cauchy}---for natural powers $p$. The first two use a commutative ring, the last two a linearly ordered commutative ring. In particular, \texttt{difference\_cauchy} bounds the square of a weighted moment of a one-sided difference. The passage to absolute moments for even $p$, Minkowski on $E^4$, and the two replacements followed by Jensen are analytic steps in this proof.
 \end{remark}
 
 \section{Exponentially Rare One-Difference Sampling}\label{sec:sampling}
@@ -417,7 +423,7 @@ Finally, for any $t, t' \in Y$ and $x \in E$, substitution gives $f_{\vec{z}-t}(
 \section{Greedy Signed-Sum Phase Lemma and Density Increment}\label{sec:phase}
 
 \begin{lemma}[Local phase cover and regular Bohr refinement]\label{lem:phase}
-Let $Y \subseteq S$ be as in Lemma~\ref{lem:sampling}, where $S$ is a regular Bohr set of rank $d = \operatorname{rank}(U)$ and radius $r_S$. Put
+Let $Y \subseteq S$ be as in Lemma~\ref{lem:sampling}, where $S$ is a regular Bohr set of rank $d = \operatorname{rank}(U)$ and radius $r_S\le 1$. Put
 \[
  \Omega = \bigl\{g \in \widehat{G} : |\E_Y g| \ge 1/2\bigr\}.
 \]
@@ -444,7 +450,7 @@ Using $\ln(1+u) \ge u - u^2$ for $|u| \le 1/2$ and Jensen's inequality,
 \[
  \E_Y \Phi \ge \exp\!\left(\sum_{i=1}^m \E_Y \ln\!\left(1 + \frac{1}{4}\operatorname{Re}(\omega_i g_i)\right)\right) \ge \exp\!\left(\sum_{i=1}^m \left(\frac{1}{8} - \frac{1}{16}\right)\right) = e^{m/16}.
 \]
-On the other hand, expanding $\Phi(y) = \prod_{i=1}^m (1 + \frac{1}{8}\omega_i g_i(y) + \frac{1}{8}\overline{\omega_i g_i(y)})$ expresses $\Phi - 1$ as a sum of $3^m - 1$ nonempty signed combinations of $\{g_1, \dots, g_m\}$ with coefficients of total $L^1$ weight $(1+1/4)^m - 1$. Since every nonempty signed combination lies outside $\Gamma$,
+On the other hwith the inner average defined as zero on empty outcomes. Expanding $\Phi(y) = \prod_{i=1}^m (1 + \frac{1}{8}\omega_i g_i(y) + \frac{1}{8}\overline{\omega_i g_i(y)})$ expresses $\Phi - 1$ as a sum of $3^m - 1$ nonempty signed combinations of $\{g_1, \dots, g_m\}$ with coefficients of total $L^1$ weight $(1+1/4)^m - 1$. Since every nonempty signed combination lies outside $\Gamma$,
 \[
  \E_Z \Phi \le 1 + 2^{-m}\left(1 + \frac{1}{4}\right)^m = 1 + \left(\frac{5}{8}\right)^m \le 2.
 \]
@@ -462,7 +468,7 @@ By Lemma~\ref{lem:bohr-reg}, choose a regular radius $r_V \in [r_0/2, r_0]$ to f
 \[
  |1 - g(v)| \le |1 - \chi(v)| + \sum_{i=1}^r |1 - g_i(v)| \le 2^{-15} + r \cdot \frac{2^{-15}}{m} \le 2^{-14}.
 \]
-Because $r_S / r_V \le 2 r_S / r_0 \ll m(d+1)^2 \ll (d+1)^2 M^4$, the log-radius loss is $O(\ln(2 + (d+1)M))$.
+Since $\rad(R)\ge r_S/(800m(d+1))$, we have $r_0\ge 2^{-24}r_S/(800m(d+1)^2)$. Recall $h_Y\ll M^4$. Because $r_S / r_V \le 2 r_S / r_0 \ll m(d+1)^2 \ll (d+1)^2 M^4$, the log-radius loss is $O(\ln(2 + (d+1)M))$.
 \end{proof}
 
 \begin{proposition}[Completed density increment]\label{prop:increment}
@@ -531,7 +537,7 @@ and taking logarithms yields
 \]
 establishing \eqref{eq:group-bound}.
 
-Finally, for an integer $N \ge 3$ and a maximal 3-AP-free subset $S \subseteq [1,N]$ of size $r_3(N)$, embed $S$ into the odd cyclic group $G = \Z/(2N+1)\Z$. Any congruence $x + z \equiv 2y \pmod{2N+1}$ with $x,y,z \in [1,N]$ satisfies $|x+z-2y| \le 2N - 2 < 2N+1$, so it holds as an integer equality, forcing $x=y=z$. Thus $S$ is 3-AP-free in $G$ with density $\alpha_0 = r_3(N)/(2N+1)$, whence $M = \max(2, \ln((4N+2)/r_3(N))) = O(\ln N)$. If $M > \ln N$, then $r_3(N) < (4N+2)/N < 5$ and \eqref{eq:int-bound} is trivial for large $N$. Otherwise $2 \le M \le \ln N$, so $\ln(2M) \ll \ln\ln N$, and \eqref{eq:group-bound} gives
+Finally, for an integer $N \ge 3$ and a maximal 3-AP-free subset $S \subseteq [1,N]$ of size $r_3(N)$, embed $S$ into the odd cyclic group $G = \Z/(2N+1)\Z$. Any congruence $x + z \equiv 2y \pmod{2N+1}$ with $x,y,z \in [1,N]$ satisfies $|x+z-2y| \le 2N - 2 < 2N+1$, so it holds as an integer equality, forcing $x=y=z$. Thus $S$ is 3-AP-free in $G$ with density $\alpha_0 = r_3(N)/(2N+1)$, whence $M = \max(2, \ln((4N+2)/r_3(N))) = O(\ln N)$. By \eqref{eq:group-bound}, $M\to\infty$ as $N\to\infty$, so eventually $M>2$. If $M > \ln N$, then $r_3(N) < (4N+2)/N < 5$ and \eqref{eq:int-bound} is trivial for large $N$. Otherwise $2 \le M \le \ln N$, so $\ln(2M) \ll \ln\ln N$, and \eqref{eq:group-bound} gives
 \[
  \ln N \ll \ln(2N+1) \ll M^5 (\ln\ln N)^2 \implies M \gg \left(\frac{\ln N}{(\ln\ln N)^2}\right)^{1/5},
 \]
@@ -541,13 +547,13 @@ which rearranges to \eqref{eq:int-bound}.
 \section{Concluding Remarks, Verification, and Attribution}
 
 \paragraph{Open Gap Toward Erd\H{o}s Problem \#142.}
-The proposed estimate in Theorem~\ref{thm:main} has exponent $1/5$, compared with $1/6$ in Theorem~1.4 of \cite{Rag26}. Both have logarithmic losses. The construction exponent is $1/2$ \cite{Beh46,EHPS24,ER26}. Nevertheless, the true exponent in $\ln(N/r_3(N))$ remains unknown, and Erd\H{o}s Problem \#142---asking for a relative-error asymptotic equivalent $r_k(N) = (1+o(1))F_k(N)$ for every fixed $k \ge 3$---remains open even for $k=3$. Our method gives no improvement for progression lengths $k \ge 4$.
+The proposed estimate in Theorem~\ref{thm:main} has exponent $1/5$, compared with $1/6$ in Theorem~1.4 of \cite{Rag26}. Both have logarithmic losses. The subquarter estimates \cite{SubQ,Lewis} are stronger. The construction exponent is $1/2$ \cite{Beh46,EHPS24,ER26}. Nevertheless, the true exponent in $\ln(N/r_3(N))$ remains unknown, and Erd\H{o}s Problem \#142---asking for a relative-error asymptotic equivalent $r_k(N) = (1+o(1))F_k(N)$ for every fixed $k \ge 3$---remains open even for $k=3$. Our method gives no improvement for progression lengths $k \ge 4$.
 
 \paragraph{Formal and Computational Verification.}
 This is an AI-assisted research manuscript prepared for independent mathematical review. The finite-sum tensor representation and Cauchy--Schwarz inequalities of Section~\ref{sec:tensor} have been formally verified in Lean~4.36.0 in the companion file \texttt{Cycle5Tensor.lean} (using only the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}), and the finite arithmetic, tilted inverse-moment identities, and numerical margin bounds in Sections~\ref{sec:sift}--\ref{sec:phase} have been checked in exact rational arithmetic in \texttt{cycle5\_fifth\_check.py}. The full asymptotic iteration and Theorem~\ref{thm:main} are paper proofs and await external peer review and end-to-end formalization.
 
 \paragraph{Acknowledgments and Attribution.}
-This proof builds directly on the sifting and density-increment architecture of Kelley--Meka \cite{KM23}, Bloom--Sisask \cite{BS20,BS23}, and Raghavan \cite{Rag26}, together with classical Bohr regularity \cite{Bou99,TV06}, Sanders' Bogolyubov--Ruzsa and $L^p$ almost-periodicity methods \cite{San11,San12b}, and Croot--Sisask sampling \cite{CS10}. Earlier internal working notes on single-parent sifting, one-difference rare sampling, and harmonic stopping motivated Sections~\ref{sec:prep}--\ref{sec:sampling}.
+This proof builds directly on the sifting and density-increment architecture of Kelley--Meka \cite{KM23}, Bloom--Sisask \cite{BS20,BSex,BS23}, and Raghavan \cite{Rag26}, together with classical Bohr regularity \cite{Bou99,TV06}, Sanders' Bogolyubov--Ruzsa and $L^p$ almost-periodicity methods \cite{San11,San12b}, and Croot--Sisask sampling \cite{CS10}. Earlier internal working notes on single-parent sifting, one-difference rare sampling, and harmonic stopping motivated Sections~\ref{sec:prep}--\ref{sec:sampling}.
 
 \begin{thebibliography}{99}
 
@@ -566,6 +572,13 @@ T.~F. Bloom and O.~Sisask,
 \emph{Breaking the logarithmic barrier in Roth's theorem on arithmetic progressions},
 preprint, arXiv:2007.03528 (2020).
 
+\bibitem{BSex}
+T.~F. Bloom and O.~Sisask,
+\emph{The Kelley--Meka bounds for sets free of three-term arithmetic progressions},
+preprint, arXiv:2302.07211 (2023).
+
+\bibitem{SubQ} c0ldzy17, \emph{A subquarter upper bound for sets without three-term arithmetic progressions}, GitHub manuscript and Lean proof, 2026, revision cc026e03.
+\bibitem{Lewis} Z.~J. Lewis, \emph{Repeated smoothing and a bound for three-term arithmetic progressions}, GitHub manuscript with selected Lean checks, 2026, revision 29afc11f.
 \bibitem{BS23}
 T.~F. Bloom and O.~Sisask,
 \emph{An improvement to the Kelley--Meka bounds on three-term arithmetic progressions},
@@ -654,7 +667,7 @@ J. Lond. Math. Soc. \textbf{28} (1953), 104--109.
 \bibitem{San11}
 T.~Sanders,
 \emph{On Roth's theorem on progressions},
-arXiv:1011.0104.
+\emph{Ann. of Math.} (2) \textbf{174} (2011), 619--636, arXiv:1011.0104.
 
 \bibitem{San12a}
 T.~Sanders,

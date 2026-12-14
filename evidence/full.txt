@@ -87,7 +87,7 @@ Running python -E -B audit5_phase_gain.py
 [1/5] Checking exact rational margins in Section 6...
   -> All exact rational margins passed.
 [2/5] Checking Section 7 rank and log-reciprocal-radius recursion...
-  -> Rank O(M^4 ln(2M)) and log-inv-radius O(M ln(2M)) verified.
+  -> Rank O(M^4 ln(2M)) and log-inv-radius O(M ln(2M)) sample checks passed.
 [3/5] Checking exact Fourier identity H(w), Parseval, and maximizing translate in Z/nZ...
   -> Exact H(w) Fourier identity, Parseval, and translate density verified.
 [4/5] Checking counterexample when V is asymmetric (-V != V)...
@@ -107,4 +107,8 @@ PASS: Gram tensor exact rational identities (42 group/shift checks) + odd-p canc
 PASS: Non-Gram counterexamples break both (6) and (7) while satisfying all non-Gram hypotheses
 PASS: Section 5/6 sampling combinatorics (l=1, l=2 exhaustive, binomial tails, tiny |E|, Bohr d=2)
 ALL AUDIT5 TENSOR & SAMPLING CHECKS PASSED
+Running python -E -B experimental/check_bounds.py
+PASS: common-shift tilt, pairing, mixture and both cost inequalities in 36 rational examples
+PASS: baseline order updates for 4028 rational inputs
+PASS: adaptive order updates and selection losses for 12288 rational inputs
 PASS full

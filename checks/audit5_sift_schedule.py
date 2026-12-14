@@ -3,7 +3,7 @@ and §§4, 7 of fifth_root.tex (tilted sift, harmonic schedule, two-sided Lp
 flatness, global rank/radius accounting, and integer embedding/inversion).
 
 Uses exact Fraction / integer arithmetic for all proof-step checks.
-Run with: python -B erdos142/audit5_sift_schedule.py
+Run with: python -B checks/audit5_sift_schedule.py
 """
 from fractions import Fraction as F
 from itertools import combinations, product

@@ -6,15 +6,15 @@
 
 Fix an odd base \(q\ge3\). Allow any subset of digits and any assignment of r labels to these digits. A layer consists of **all** d-digit words from the alphabet with prescribed counts of each label, including leading zeros when those digits are allowed. A union of layers is safe if every ordinary three-term progression of its integers becomes affine in each of the d low digits of \(2x\bmod q^d\). Define
 \[
- B=\begin{cases}5&r=2,\\ r3^{r-1}&\text{otherwise},\end{cases}
+ B=\begin{cases}5&r=2,\\ r(r+1)2^{r-2}&\text{otherwise},\end{cases}
  \quad K=r(2B-1),\qquad \tau=\lceil q/2\rceil/q.
 \]
 The density of a safe union in \([0,q^d)\) is at most
 \[
- (d+1)^r\sum_{i=0}^{\min(K,d)}\binom di \tau^{d-i}
- \le (d+1)^r(K+1)(2d)^K\tau^d .
+ 2^r\sum_{i=0}^{\min(K,d)}\binom di \tau^{d-i}
+ \le 2^r(K+1)(2d)^K\tau^d .
 \]
-This yields the sharp exponential rate \(\tau\) for fixed r as d tends to infinity, uniformly in odd q. The same bound on the exponential rate holds for \(r^2 3^r\log(2d)=o(d)\). In particular the limiting rate as both d and q grow is at most \(1/2\) in this regime.
+This yields the sharp exponential rate \(\tau\) for fixed r as d tends to infinity, uniformly in odd q. The same bound on the exponential rate holds for \(r^3 2^r=o(d)\). In particular the limiting rate as both d and q grow is at most \(1/2\) in this regime.
 
 ## Two digits suffice to close a carry
 
@@ -37,7 +37,7 @@ The factor \(t/q\) is essential. A bound on the original low label discrepancy a
 
 Put \(g(t)=2t\bmod q\) in least nonnegative representatives. It is injective because q is odd. For **every** vector a of real prices on labels, order A by \((a\cdot f(t),g(t))\). At the maximum y there are \(|A|-1>(q-1)/2\) smaller elements. The set of smaller elements intersects its reflection in y because both avoid y. Thus some modular triple has \(a\cdot v<0\) or \(a\cdot v=0\) and \(\Delta g<0\). Here the lexicographic ordering works for arbitrary real prices, including ties.
 
-Consequently \(a\cdot v\ge 1_{\Delta g<0}\) for all triples is infeasible. By the [finite alternative and minor argument](cycle5_balanced.md) there is a zero sum of at most B columns, with repetition, containing at least one negative-tag triple. Indeed the rank is at most \(r-1\), and now each column is a sum of at most three signed incidence columns, so the minors for t supported columns are bounded by \(3^{t-1}\). For two labels the scalar magnitudes are at most 3. A negative-tag zero works alone, otherwise pair a tagged column with one of opposite sign. The least positive integer ratio has sum at most 5, attained as a ratio bound at magnitudes 2 and 3.
+Consequently \(a\cdot v\ge 1_{\Delta g<0}\) for all triples is infeasible. By the [finite alternative and minor argument](cycle5_balanced.md) there is a zero sum of at most B columns, with repetition, containing at least one negative-tag triple. Indeed the rank is at most \(r-1\), and a vertex with \(t\le r\) supported columns has rank \(t-1\). Expand a maximal minor by multilinearity. Each column contributes two low-digit incidence choices and one correction parallel to \(e(u)-e(u+1)\). Two corrections make the determinant zero. Incidence minors have magnitude at most one by expansion along a sparse column, or vanish when all columns sum to zero. Thus the minor is bounded by \(2^{t-1}+(t-1)2^{t-2}=(t+1)2^{t-2}\), including the empty minor for \(t=1\). Summing the absolute cofactors costs at most \(r(r+1)2^{r-2}\). For two labels the scalar magnitudes are at most 3. A negative-tag zero works alone, otherwise pair a tagged column with one of opposite sign. The least positive integer ratio has sum at most 5, attained as a ratio bound at magnitudes 2 and 3.
 
 Place an undirected edge between endpoint labels for **each digit position** of each selected block. The total zero discrepancy implies every degree is twice the middle count at that label. Orient along Euler circuits. We may swap the endpoints at the low position independently of the high position, because each swap preserves its endpoint sum and the low tag. The three histograms now agree and each uses at most \(2B\) of any label.
 
@@ -45,7 +45,11 @@ Concatenate the blocks in base \(q^2\), placing a negative-tag block first at th
 
 ## Count, sharpness and boundary of the claim
 
-Thus \(|A|\le\lceil q/2\rceil\). At most K positions use the remaining labels. Choose their positions and allow arbitrary digits there, bounding the other positions by \(|A|\) choices each. There are at most \((d+1)^r\) histograms, which proves the estimate.
+Thus \(|A|\le\lceil q/2\rceil\). At most K positions use the remaining labels. Choose their positions and allow arbitrary digits there, bounding the other positions by \(|A|\) choices each. Group layers by the subset of labels used at least \(2B\) times. Each of the at most \(2^r\) subsets determines the same frequent alphabet for all layers in its group, so the preceding count covers their union. For \(1\le K\le d\), the logarithm of the ratio of the sum bound to \(\tau^d\) is at most
+\[
+ r\ln2+\ln(K+1)+K\ln(2ed/K)
+\]
+by the binomial bound and monotonicity of \(x\ln(2ed/x)\) up to \(d\). This is \(o(d)\) since \(K=O(r^3 2^r)=o(d)\).
 
 For sharpness use the initial \(\lceil q/2\rceil\) digits and one label. An integer midpoint has ordinary digit midpoints at every position since the first discrepancy is a multiple of q with absolute value at most \(q-1\), and one then strips off the lowest digit. Doubling incurs no carries. This construction has density exactly \(\tau^d\).
 

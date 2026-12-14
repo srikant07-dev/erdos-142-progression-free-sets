@@ -11,7 +11,7 @@ python verify.py tower
 python verify.py lean
 ```
 
-The full suite includes the quick suite. The tower replay scans the original 4,227,201 nodes separately. Use Lean 4.36.0 with the standard library. With both toolchains available, `python verify.py all` runs every suite. The Python checks use assertions. Keep them enabled when running individual scripts.
+The full suite includes the quick suite and [experimental calculations](experimental/check_bounds.py). The Lean suite checks four local modules, the experimental lemmas and the upstream tower certificate with warnings treated as errors. The tower replay scans the original 4,227,201 nodes separately. Use Lean 4.36.0 with the standard library. With both toolchains available, `python verify.py all` runs every suite. The Python checks use assertions. Keep them enabled when running individual scripts.
 
 ## Inputs and expected results
 

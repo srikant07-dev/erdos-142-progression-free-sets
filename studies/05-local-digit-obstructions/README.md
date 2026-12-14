@@ -1,6 +1,6 @@
 # Local digit obstructions
 
-[All studies](../../docs/STUDY_INDEX.md) · [Paper, §§11](../../paper/Erdos142-Unified.pdf) · [Reproduction](../../REPLICATION.md)
+[All studies](../../docs/STUDY_INDEX.md) · [Paper, §11](../../paper/Erdos142-Unified.pdf) · [Reproduction](../../REPLICATION.md)
 
 ## How dense can a locally tested alphabet be?
 

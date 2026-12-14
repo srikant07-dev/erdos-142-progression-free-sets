@@ -2,7 +2,7 @@
 
 13 December 2026. Internal proof. This extends the [five-term construction](https://github.com/0thernes/erdos-142-frontier-dossier/blob/9a79fe57fe9f820a6bf9f22bde6a8094e817b2ce/lab/scale_stability/FiveTerms.tex) using the idea of longer words from the general draft (earlier working note). The prefix subtraction and auxiliary quadratic encoding are due to the five-term source. The changed support, local test, optimality argument and bounds below are given separately so they can be checked without relying on other claims in the draft.
 
-For \(k=7,8\), let \(L=\log_2 N,\ a=\log_2(48/31)\). Then
+For \(k=7,8\) and sufficiently large \(N\), let \(L=\log_2 N,\ a=\log_2(48/31)\). Then
 \[
  r_k(N)\gg N L^{-\nu_k}2^{-6a^{1/3}L^{1/3}},
  \qquad \nu_7=1/3,\quad \nu_8=1/6.

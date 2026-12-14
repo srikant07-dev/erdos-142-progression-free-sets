@@ -34,7 +34,10 @@ jobs:
         run: |
           conda install -y -c conda-forge tectonic
           python scripts/build_paper.py
+          git diff --exit-code -- paper/Erdos142-Unified.tex
       - uses: actions/upload-artifact@v4
         with:
           name: manuscripts
-          path: paper/*.pdf
+          path: |
+            paper/*.pdf
+            experimental/adaptive.pdf

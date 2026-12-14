@@ -1,11 +1,16 @@
 """
-Red-Team Audit 4 (phase-incrementer): Exact rational and combinatorial checks
+Red-Team Audit 4 (phase-incrementer): Rational checks and numerical diagnostics
 for Section 6 (Fourier energy on Omega, greedy signed-sum phase lemma, regular
 common radius V, Parseval & net density increment) and Section 7 (rank/radius
 inheritance) of cycle5_fifth_root.md and fifth_root.tex.
 
-Run with: python -B erdos142/audit5_phase_gain.py
+Bohr membership, phase and Riesz-product examples use numerical tolerances.
+They are diagnostics only. The paper supplies the analytic inequalities.
+Run with: python -B checks/audit5_phase_gain.py
 """
+
+if not __debug__:
+    raise RuntimeError("Run without -O. This check requires assertions.")
 
 from fractions import Fraction
 import cmath
@@ -55,8 +60,9 @@ def test_exact_margins():
     # For u in [-1/2, 0]: u <= 0, 2u+1 >= 0, 1+u > 0 => f'(u) <= 0 => f(u) >= f(0) = 0.
     # For u in [0, 1/2]: u >= 0, 2u+1 > 0, 1+u > 0 => f'(u) >= 0 => f(u) >= f(0) = 0.
     for num in range(-50, 51):
-        u = num / 100.0
-        assert math.log(1.0 + u) >= u - u * u - 1e-15
+        u = Fraction(num, 100)
+        derivative = u*(2*u+1)/(1+u)
+        assert u*derivative >= 0
 
     # Exact rational check of e^{m/16 - h_Y} > 4 for m = ceil(64*(h_Y + 2))
     for h_y in [Fraction(0), Fraction(1, 10), Fraction(1), Fraction(10), Fraction(1000)]:
@@ -108,36 +114,29 @@ def test_exact_margins():
 
 def test_section7_accounting():
     print("[2/5] Checking Section 7 rank and log-reciprocal-radius recursion...")
-    # Simulate worst-case recursion across M = 20, 50, 200 to verify NO hidden M^2 or sqrt(d)
+    # Integer bounds for two sample recursions, using log(2M) >= 1.
     eps = Fraction(1, 2**44)
-    c1 = math.log(1 + float(eps))
+    assert eps/(1+eps) > 0  # lower bound on log(1+eps)
     for M in [20, 50, 200]:
-        d = 1
-        log_inv_r = 0.0
-        # Suppose case (2b) happens at stages with sum j_t <= M / c1, plus O(M) case (1) steps.
-        # Test extreme distributions of j_t: many j_t = 1 vs one huge j_t = floor(M/c1).
+        # Normalize the sample budget to sum j = M.
+        # Test extreme distributions of j_t: many j_t = 1 vs one huge j_t = M.
         for j_list in [[1] * M, [M]]:
             d = 1
-            log_inv_r = 0.0
+            radius_ratio = 1
             for j in j_list:
                 # From Sec 3: h <= C_h * M^2
-                h = 200.0 * (M**2)
-                # From Sec 3: Q >= M / ((j+1) * ln(2M)), p >= eps * Q / 2
-                Q = max(2**50, M / ((j + 1) * math.log(2 * M)))
-                p = max(64.0, float(eps) * Q / 2.0)
-                # From Sec 5: h_Y << 1 + h + (1+h)^2 / p
-                h_Y = 1.0 + h + ((1.0 + h) ** 2) / p
-                m = math.ceil(64.0 * (h_Y + 2.0))
-                # Step radius loss: B -> B1* -> B2* -> U -> S -> R -> R' -> V
-                # r_t / r_V <= C_abs * m * (d + 1)^6
-                step_ratio = 1e42 * m * ((d + 1) ** 6)
-                log_inv_r += math.log(step_ratio)
+                h = 200*M**2
+                # The order floor suffices for these small M.
+                p = 64
+                h_Y = 1+h+Fraction((1+h)**2,p)
+                m = math.ceil(64*(h_Y+2))
+                radius_ratio *= 10**42*m*(d+1)**6
                 d += m - 1  # added rank < m
             # Check final bounds: d << M^4 ln(2M), log_inv_r << M ln(2M)
             # Note: in [M], total steps = 1 so log_inv_r << ln(M); in [1]*M, steps = M
-            assert d <= 1e18 * (M**4) * math.log(2 * M)
-            assert log_inv_r <= 200.0 * len(j_list) * math.log(2 * M) + 1e4
-    print("  -> Rank O(M^4 ln(2M)) and log-inv-radius O(M ln(2M)) verified.")
+            assert d <= 10**18 * M**4
+            assert radius_ratio <= (2*M)**(200*len(j_list))
+    print("  -> Rank O(M^4 ln(2M)) and log-inv-radius O(M ln(2M)) sample checks passed.")
 
 
 def bohr_set(n: int, chars: list[int], r: float) -> set[int]:
@@ -204,6 +203,7 @@ def test_concrete_group_fourier_and_parseval():
     chars = [0, 1]  # trivial character 0 + frequency 1, rank d = 2
     r_V = 0.35
     V = bohr_set(n, chars, r_V)
+    assert len(V) > 1
     assert 0 in V and all((-v) % n in V for v in V)  # symmetry
 
     # Arbitrary A' and E in Z/nZ
@@ -227,16 +227,16 @@ def test_concrete_group_fourier_and_parseval():
                 total += F_exact((x - y + w) % n)
         return total / (len(E) ** 2)
 
-    # Check Fourier expansion H(w) = sum_g W_g * x_g^2 * g(w)
-    W = [float(beta) * (abs(char_exp(n, A_prime, g)) ** 2) for g in range(n)]
-    xg = [abs(char_exp(n, E, g)) for g in range(n)]
-    for w in range(n):
-        h_fourier = sum(
-            W[g] * (xg[g] ** 2) * cmath.exp(2j * math.pi * ((g * w) % n) / n)
-            for g in range(n)
-        )
-        assert abs(h_fourier.imag) < 1e-11
-        assert abs(h_fourier.real - float(H_exact(w))) < 1e-11
+    # Evaluate the sum over all characters exactly by orthogonality.
+    # For a residue z, sum_g exp(2*pi*i*g*z/n) is n at zero and 0 elsewhere.
+    from collections import Counter
+    def spectral_sum(B):
+        coeff = Counter((x-y+u-v) % n for x in A_prime for y in A_prime
+                        for u in B for v in B)
+        return [beta * Fraction(n*coeff[-w % n], len(A_prime)**2*len(B)**2)
+                for w in range(n)]
+
+    assert spectral_sum(E) == [H_exact(w) for w in range(n)]
 
     # Check Parseval: beta * ||mu_{A'} * mu_V||_2^2 = sum_g W_g * |E_V g|^2
     # Also check exact identity |(A' - x1) cap V| / |V| = a * beta * (mu_{A'} * mu_V)(x1)
@@ -253,8 +253,7 @@ def test_concrete_group_fourier_and_parseval():
         assert rel_dens == a * beta * conv_exact
 
     l2_sq = sum(v * v for v in conv_vals.values()) / n
-    l2_fourier = sum(W[g] * (abs(char_exp(n, V, g)) ** 2) for g in range(n))
-    assert abs(float(beta * l2_sq) - l2_fourier) < 1e-11
+    assert beta*l2_sq == spectral_sum(V)[0]
 
     # Verify mean 1 of mu_{A'} * mu_V => ||mu_{A'} * mu_V||_infty >= ||mu_{A'} * mu_V||_2^2
     mean_conv = sum(conv_vals.values()) / n

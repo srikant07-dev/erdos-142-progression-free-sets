@@ -1,6 +1,6 @@
 # Four-term progressions
 
-[All studies](../../docs/STUDY_INDEX.md) · [Paper, §§15.1](../../paper/Erdos142-Unified.pdf) · [Reproduction](../../REPLICATION.md)
+[All studies](../../docs/STUDY_INDEX.md) · [Paper, §15.1](../../paper/Erdos142-Unified.pdf) · [Reproduction](../../REPLICATION.md)
 
 ## What changes when every antipodal label is occupied?
 

@@ -1,5 +1,7 @@
 # Red-Team Audit 4 (`phase-incrementer`): Section 6 & Step Inheritance
 
+> Historical review. Quoted wording, line numbers and command paths refer to the reviewed revision. See the [equation crosswalk and current checks](../VERIFICATION.md#equation-crosswalk).
+
 **Scope audited:** `erdos142/cycle5_fifth_root.md` (§6 and §2/§7 interfaces) and `erdos142/fifth_root.tex` (§6–§7, `lem:phase`, `prop:increment`, and `thm:main` rank/radius accounting).  
 **Verification script:** `erdos142/audit5_phase_gain.py` (run with `python -B erdos142/audit5_phase_gain.py`; all assertions passed).
 

@@ -25,7 +25,7 @@ def search(q,r,labs,u):
     zero=(0,)*(2*r-2)
     paths={zero:()}
     # First block must have a negative defect in the least significant digit.
-    limit=5 if r==2 else r*3**(r-1)
+    limit=5 if r==2 else r*(r+1)*2**r//4
     for n in range(1,limit+1):
         newer={}
         for (change,bad),move in moves.items():
@@ -45,6 +45,42 @@ def search(q,r,labs,u):
                     newer[nxt]=path+(move,)
         paths=newer
     raise AssertionError((q,r,labs,u))
+
+# Check the subset grouping by summing exact multinomial counts.
+# These examples have d > K. Only groups with a small frequent alphabet
+# enter the bound. The paper proves that safety forces this condition.
+from math import comb
+from fractions import Fraction
+
+def histograms(d, r):
+    if r == 1:
+        yield (d,)
+        return
+    for k in range(d+1):
+        for tail in histograms(d-k, r-1):
+            yield (k,)+tail
+
+for q,r,d in [(3,1,4),(3,2,256),(5,3,512)]:
+    limit = 5 if r == 2 else r*(r+1)*2**r//4
+    K = r*(2*limit-1)
+    assert d > K
+    tau = Fraction((q+1)//2, q)
+    groups = Counter()
+    widths = Counter(x % r for x in range(q))
+    total = 0
+    for hist in histograms(d,r):
+        remaining, ways = d, 1
+        for i,num in enumerate(hist):
+            ways *= comb(remaining,num)*widths[i]**num
+            remaining -= num
+        total += ways
+        frequent = frozenset(i for i in range(r) if hist[i] >= 2*limit)
+        if sum(widths[i] for i in frequent) <= (q+1)//2:
+            assert sum(hist[i] for i in range(r) if i not in frequent) <= K
+            groups[frequent] += ways
+    assert total == q**d and len(groups) <= 2**r
+    bound = sum(comb(d,i)*tau**(d-i) for i in range(K+1))
+    assert all(count <= q**d*bound for count in groups.values())
 
 for r,qs in [(2,(3,5,7,9)),(3,(3,5,7))]:
     counts=Counter()

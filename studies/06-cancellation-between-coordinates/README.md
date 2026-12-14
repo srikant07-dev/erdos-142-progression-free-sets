@@ -1,6 +1,6 @@
 # Cancellation between coordinates
 
-[All studies](../../docs/STUDY_INDEX.md) · [Paper, §§12](../../paper/Erdos142-Unified.pdf) · [Reproduction](../../REPLICATION.md)
+[All studies](../../docs/STUDY_INDEX.md) · [Paper, §12](../../paper/Erdos142-Unified.pdf) · [Reproduction](../../REPLICATION.md)
 
 ## Can a whole digit-count class avoid the obstruction?
 

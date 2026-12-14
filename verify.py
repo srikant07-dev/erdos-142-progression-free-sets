@@ -16,11 +16,11 @@ full = quick + ["cycle5_balanced", "cycle5_integer_carry", "cycle5_seven",
                 "audit5_tensor_sampling"]
 
 def run(args, cwd=root):
-    print("Running", *args, flush=True)
+    print("Running", *("python" if x == sys.executable else str(x).replace(chr(92), "/") for x in args), flush=True)
     subprocess.run(args, cwd=cwd, check=True)
 
 def integrity():
-    lines = (root/"SHA256SUMS").read_text().splitlines()
+    lines = (root/"SHA256SUMS").read_text(encoding="utf-8").splitlines()
     for line in lines:
         digest, name = line.split("  ", 1)
         if hashlib.sha256((root/name).read_bytes()).hexdigest() != digest:
@@ -28,8 +28,12 @@ def integrity():
     for doc in root.rglob("*.md"):
         if ".git" in doc.parts:
             continue
-        for link in re.findall(r"\]\(([^)]+)\)", doc.read_text(encoding="utf-8")):
-            if link.startswith(("https://","http://","#")):
+        body = doc.read_text(encoding="utf-8")
+        links = re.findall(r"\]\(\s*(<[^>]+>|[^\s)]+)", body)
+        links += re.findall(r"^ {0,3}\[[^\]\n]+\]:[ \t]*(<[^>]+>|\S+)", body, re.M)
+        for link in links:
+            link = link.strip("<>")
+            if link.startswith(("https://","http://","mailto:","#")):
                 continue
             target = (doc.parent/link.split("#")[0]).resolve()
             if not target.is_relative_to(root) or not target.exists():
@@ -50,10 +54,14 @@ if __name__ == "__main__":
     if mode in ("all","quick","full"):
         for name in quick if mode == "quick" else full:
             run([sys.executable, "-E", "-B", name+".py"], checks)
+        if mode != "quick":
+            run([sys.executable, "-E", "-B", "experimental/check_bounds.py"])
     if mode in ("lean","all"):
         run(["lean","--version"])
         for f in sorted((root/"lean").glob("*.lean")):
             run(["lean","-DwarningAsError=true",str(f.relative_to(root))])
+        for extra in ("experimental/QuarterReview.lean", "checks/.replay_9a79fe57/Certificate.lean"):
+            run(["lean", "-DwarningAsError=true", extra])
     if mode in ("tower","all"):
         run([sys.executable,"-I","-B","independent_dual.py","new_witness.bin","Certificate.lean"],checks/".replay_9a79fe57")
     print("PASS", mode)

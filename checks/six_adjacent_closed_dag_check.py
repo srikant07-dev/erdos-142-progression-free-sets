@@ -3,6 +3,10 @@ Does not resume or modify the search. Uses the established exact basis generator
 and profile constants, but independently checks every node's proof obligation:
 valid upper bound or covering clause with strictly smaller verified children.
 """
+if not __debug__:
+    raise RuntimeError("Run without -O. This check requires assertions.")
+
+from pathlib import Path
 import gzip,json,hashlib
 from functools import lru_cache
 from itertools import combinations
@@ -12,7 +16,7 @@ import six_adjacent_reduced_worker_search as R
 S=R.S
 
 def load(path):
-    with gzip.open(path,'rt',encoding='utf8') as f:return json.load(f)
+    with gzip.open(Path(__file__).with_name(path),'rt',encoding='utf8') as f:return json.load(f)
 def main():
     old=load('six_adjacent_reduced_worker_21689_checkpoint.json.gz')
     rec=load('six_adjacent_reduced_worker_checkpoint.json.gz')
@@ -107,15 +111,15 @@ def main():
             if not len(Y) or not len(Z):kind='empty'
             elif dual(X,Y.max(axis=0)*Z.max(axis=0))<=6*R.TARGET:kind='planar'
             else:
-                val=-1;w=None
+                val=-1
                 for x in X:
                     V=(Y*x)@Z.T
                     j,k=np.unravel_index(np.argmax(V),V.shape)
-                    if int(V[j,k])>val:val=int(V[j,k]);w=(x,Y[j],Z[k])
+                    if int(V[j,k])>val:val=int(V[j,k])
                 if val<=R.TARGET:
                     kind='exact';leaf=max(leaf,val)
                 else:
-                    u=np.concatenate([S.A@v for v in w]);covered=False
+                    covered=False
                     for c in cuts:
                         # Any strictly tightening disjunction suffices, even
                         # when a different tied maximizer violates another one.

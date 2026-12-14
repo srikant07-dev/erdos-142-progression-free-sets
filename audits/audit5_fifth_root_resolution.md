@@ -1,5 +1,7 @@
 # Independent Scratch Audit Resolution: Fifth-Root Upper Bound for Erdős #142
 
+> Historical review. Quoted wording, line numbers and command paths refer to the reviewed revision. See the [equation crosswalk and current checks](../VERIFICATION.md#equation-crosswalk).
+
 **Targets Audited (read-only):**
 - [`cycle5_fifth_root.md`](../supplement/cycle5_fifth_root.md) (§§1–7)
 - [`fifth_root.tex`](../paper/fifth_root.tex) (§§1–8)
